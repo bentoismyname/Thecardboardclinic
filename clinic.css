@@ -237,19 +237,8 @@ header .navlinks a,header .navlinks button{font-size:12.5px !important}
 }
 
 /* portfolio gallery */
-.ba-gallery{justify-self:center;width:min(100%,460px)}
-.ba-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:0}
-.ba-track::-webkit-scrollbar{display:none}
-.ba-case{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:18px 10px 0}
-.ba-case .ba-slider{width:100% !important;max-height:62vh;margin:0 auto}
 .ba-case figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:13px;color:#56605e}
 .ba-case figcaption b{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111a19}
-.ba-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
-.ba-nav button{width:40px;height:40px;border:1px solid #111a19;background:#fff;color:#111a19;cursor:pointer;font-size:16px}
-.ba-nav button:hover:not(:disabled){background:#111a19;color:#fff}
-.ba-nav button:disabled{opacity:.3;cursor:default}
-.ba-count{font-size:12px;font-weight:600;letter-spacing:.12em;color:#111a19;font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
-@media(max-width:860px){.ba-gallery{width:min(100%,380px)}}
 
 /* combined price list + calculator */
 .pricing-area .calculator{display:none !important}
@@ -312,7 +301,6 @@ header .navlinks a,header .navlinks button{font-size:12.5px !important}
 .pf-tag{margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#175c59;padding:6px 14px}
 .pf-before{background:#efe7dc}
 .pf-after{background:#e1eee9}
-.ba-nav.is-single{display:none}
 @media(max-width:860px){
   .pf-cases{grid-template-columns:1fr;gap:20px}
   .pf-case{padding:20px 16px 18px}

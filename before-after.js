@@ -1,4 +1,4 @@
-/* Portfolio: a swipeable row of before/after cases. Each case has its own drag bar. */
+/* Portfolio: each before/after case has its own drag bar. */
 (()=>{'use strict';
 const sliders=[...document.querySelectorAll('.ba-slider')];
 sliders.forEach(el=>{
@@ -19,17 +19,6 @@ if(first&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
     setTimeout(()=>requestAnimationFrame(step),900)},{threshold:.5});
   io.observe(first);
 }
-// arrows + counter
-const track=document.getElementById('baTrack'),prev=document.getElementById('baPrev'),next=document.getElementById('baNext'),count=document.getElementById('baCount');
-if(!track||!prev||!next||!count)return;
-const cases=()=>[...track.querySelectorAll('.ba-case')];
-const pad=n=>String(n).padStart(2,'0');
-const current=()=>{const w=track.clientWidth||1;return Math.round(track.scrollLeft/w)};
-const update=()=>{const n=cases().length,i=Math.min(n-1,current());count.textContent=`${pad(i+1)} / ${pad(n)}`;prev.disabled=i<=0;next.disabled=i>=n-1;
-  document.querySelector('.ba-nav')?.classList.toggle('is-single',n<2)};
-prev.addEventListener('click',()=>track.scrollBy({left:-track.clientWidth}));
-next.addEventListener('click',()=>track.scrollBy({left:track.clientWidth}));
-track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});addEventListener('resize',update);update();
 })();
 
 /* Reviews: arrow buttons + progress bar for the side-scrolling cards */
