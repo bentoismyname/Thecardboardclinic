@@ -52,7 +52,7 @@ dict(
 <li><strong>Every card is different.</strong> Card stock, coating, holofoil and the age of the dent all change the result, which is why we look at photos first.</li>
 <li><strong>Time matters.</strong> Good results come from slow, controlled work, not a quick press.</li>
 </ul>
-<p>You can see real before and after results, photographed in hand, on our <a href="/#portfolio">portfolio page</a>.</p>
+<p>You can see real before and after results, photographed in hand, on our <a href="/portfolio/">portfolio page</a>.</p>
 
 <div class="bl-note"><strong>Thinking about grading?</strong> Grading companies make their own decisions, and some treatments may lead a grader to treat a card as altered. Read <a href="/blog/card-restoration-and-grading/">our guide to restoration and grading</a> before you decide, and ask us about your specific card.</div>
 
@@ -114,7 +114,7 @@ dict(
 <li>Put it in a soft sleeve and a rigid toploader so the crease does not get worse.</li>
 <li>Take photos of the front, the back, and the crease with light from the side, then <a href="WA_LINK">send them to us on WhatsApp</a> for a free first assessment.</li>
 </ul>
-<p>See real results on our <a href="/#portfolio">portfolio page</a> and starting prices on our <a href="/#pricing">pricing page</a>.</p>
+<p>See real results on our <a href="/portfolio/">portfolio page</a> and starting prices on our <a href="/#pricing">pricing page</a>.</p>
 """,
  faq=[
   ("Can a creased Pokémon card be fixed?", "Many creases can be softened a lot, and light surface creases can often be made hard to see. Hard creases usually leave a faint trace, and whitening where the ink has cracked cannot be reversed."),
@@ -254,10 +254,10 @@ def head(title, desc, url, image, extra_ld):
 </head>
 <body>
 <header class="bl-head"><div class="wrap"><a href="/" aria-label="Cardboard Clinic home"><img src="/assets/logo.png" width="208" height="73" alt="Cardboard Clinic"></a>
-<nav class="bl-nav"><a class="bl-hide" href="/#pricing">Pricing</a><a class="bl-hide" href="/#portfolio">Portfolio</a><a class="on" href="/blog/">Blog</a><a class="bl-login" href="/#portal">Log in</a></nav></div></header>
+<nav class="bl-nav"><a class="bl-hide" href="/#pricing">Pricing</a><a class="bl-hide" href="/portfolio/">Portfolio</a><a class="on" href="/blog/">Blog</a><a class="bl-login" href="/#portal">Log in</a></nav></div></header>
 """
 
-FOOT = f"""<footer class="bl-foot"><div class="wrap"><span>© 2026 Cardboard Clinic · Trading card repair in Singapore</span><span><a href="/">Home</a> · <a href="/#pricing">Pricing</a> · <a href="/#portfolio">Portfolio</a> · <a href="/blog/">Blog</a> · <a href="{WA}">WhatsApp 9822 1113</a></span></div></footer>
+FOOT = f"""<footer class="bl-foot"><div class="wrap"><span>© 2026 Cardboard Clinic · Trading card repair in Singapore</span><span><a href="/">Home</a> · <a href="/#pricing">Pricing</a> · <a href="/portfolio/">Portfolio</a> · <a href="/blog/">Blog</a> · <a href="{WA}">WhatsApp 9822 1113</a></span></div></footer>
 </body></html>
 """
 

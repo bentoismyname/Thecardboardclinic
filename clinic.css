@@ -616,7 +616,7 @@ html body .cc-link:hover{background:#1f7a4a;transform:translateY(-1px)}
 .pf-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,13,.82) 0%,rgba(10,14,13,.55) 45%,rgba(10,14,13,0) 75%),linear-gradient(0deg,rgba(10,14,13,.6),rgba(10,14,13,0) 50%);z-index:1}
 .pf-hero>*:not(img){position:relative;z-index:2;max-width:520px}
 .pf-hero .eyebrow{color:#9fd6b5 !important}
-.pf-hero h2{color:#fff !important}
+.pf-hero :is(h1,h2){color:#fff !important}
 .pf-hero p{color:rgba(255,255,255,.82) !important}
 @media(max-width:760px){.pf-hero{min-height:420px}.pf-hero-img{object-position:center 30%}.pf-hero::after{background:linear-gradient(0deg,rgba(10,14,13,.88) 0%,rgba(10,14,13,.5) 55%,rgba(10,14,13,.1) 100%)}}
 @media(min-width:761px){
