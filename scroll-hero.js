@@ -37,7 +37,7 @@ function playShine(){const now=Date.now();if(reduce||now-shineAt<1800)return;shi
 function render(p){if(isResting(p)&&!isResting(lastP)&&lastP>p)setTimeout(playShine,250); // scrolled back up to the card
 lastP=p;
   const W=stage.clientWidth,H=stage.clientHeight,mobile=W<=1000;
-  const ch=mobile?H*.4:Math.min(H*.6,540), cw=ch*.7104;
+  const ch=mobile?H*.4:Math.min(H*.6,540), cw=ch*600/825;
   [worn,wrap,shadow].forEach(el=>el.style.setProperty('--cw',cw+'px'));
   const sr=stage.getBoundingClientRect();
 
