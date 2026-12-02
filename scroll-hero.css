@@ -1,12 +1,12 @@
 /* Cardboard Clinic — one continuous scroll:
    worn card → zoom into it → restored card comes out → headline → flies to the middle → opens into its six layers */
 .cc-scroll{position:relative;height:950vh;background:#f6f8f7}
-.cc-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;font-family:Inter,'DM Sans',system-ui,sans-serif;color:#111a19;
+.cc-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;font-family:'DM Sans',system-ui,sans-serif;color:#111a19;
   background:radial-gradient(110% 80% at 55% 10%,#ffffff 0%,#f6f8f7 50%,#e9eeec 100%)}
 
 /* intro headline (no box) */
 .cc-intro-copy{position:absolute;left:50%;top:7vh;transform:translateX(-50%);text-align:center;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;z-index:4}
-.cc-intro-copy h2{font-family:Inter,'DM Sans',system-ui,sans-serif;color:#111a19;font-weight:600;font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:0}
+.cc-intro-copy h2{font-family:'DM Sans',system-ui,sans-serif;color:#111a19;font-weight:600;font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:0}
 .cc-intro-copy p{color:#4a5452;font-size:clamp(14px,1.3vw,18px);margin:10px 0 0}
 
 /* Illustrative worn card */
@@ -37,7 +37,7 @@
 
 /* hero copy, reference typography */
 .cc-copy{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 38px));top:50%;max-width:560px;opacity:0;z-index:5}
-.cc-copy h1{font-family:Inter,'DM Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,66px);line-height:1.04;letter-spacing:-.035em;color:#111a19;margin:0 0 22px}
+.cc-copy h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,66px);line-height:1.04;letter-spacing:-.035em;color:#111a19;margin:0 0 22px}
 .cc-copy p{font-size:16px;line-height:1.6;color:#4a5452;margin:0 0 30px;max-width:440px}
 .cc-link{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#111a19;text-decoration:none;letter-spacing:-.01em}
 .cc-link span{transition:transform .2s}.cc-link:hover span{transform:translateX(4px)}
@@ -46,7 +46,7 @@
 /* six layers */
 .cl-head{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 38px));top:calc(var(--cc-hdr,80px) + 4vh);z-index:5;opacity:0}
 .cl-eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7572}
-.cl-head h2{font-family:Inter,'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 0}
+.cl-head h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 0}
 .cl-head h2 span{color:#9aa29f;font-weight:300}
 .cl-scene{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 40%;pointer-events:none;z-index:4}
 .cl-stack{position:absolute;left:0;top:0;width:var(--cw,220px);aspect-ratio:1800/2533;transform-style:preserve-3d;will-change:transform;visibility:hidden}
@@ -74,9 +74,9 @@ body.cc-home .cc-scroll{margin-top:calc(-1*var(--cc-hdr,100px))}
 body.cc-home header{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .35s ease,background .3s ease,border-color .3s ease}
 body.cc-home.cc-intro header{opacity:0;pointer-events:none}
 body.cc-home.cc-past header{background:rgba(246,248,247,.92);border-bottom-color:#e4e7e0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-header .navlinks a,header .navlinks button{font-family:Inter,'DM Sans',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:-.005em;color:#1d2726}
+header .navlinks a,header .navlinks button{font-family:'DM Sans',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:-.005em;color:#1d2726}
 header .navlinks a:hover{color:#000}
-header .nav-actions .btn,header .nav-actions .btn.outline{font-family:Inter,'DM Sans',system-ui,sans-serif;background:#111a19;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:14px;font-weight:500;min-height:0}
+header .nav-actions .btn,header .nav-actions .btn.outline{font-family:'DM Sans',system-ui,sans-serif;background:#111a19;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:14px;font-weight:500;min-height:0}
 header .nav-actions .btn:hover,header .nav-actions .btn.outline:hover{background:#000;color:#fff}
 header .brand-logo{width:150px;max-height:56px}
 header .nav{min-height:80px}
@@ -94,7 +94,7 @@ header .nav{min-height:80px}
   .cc-loupe span{font-size:10px;white-space:normal;line-height:1.25;margin-top:6px}
   .cc-lens{border-width:2px}
   .cc-copy{left:20px;right:20px;top:auto;bottom:6vh;max-width:none}
-  .cc-copy h1{font-size:38px;margin:0 0 14px}
+  .cc-copy h2{font-size:38px;margin:0 0 14px}
   .cc-copy p{font-size:15px;margin-bottom:20px}
   .cc-copy p br{display:none}
   header .brand-logo{width:118px;max-height:44px}
@@ -110,8 +110,8 @@ header .nav{min-height:80px}
 
 /* before / after slider */
 .ba-section{background:#f6f8f7;padding:110px 0;border-top:1px solid #e6e3da}
-.ba-inner{max-width:1240px;margin:0 auto;padding:0 38px;display:grid;gap:36px;font-family:Inter,'DM Sans',system-ui,sans-serif}
-.ba-copy h2{font-family:Inter,'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 20px}
+.ba-inner{max-width:1240px;margin:0 auto;padding:0 38px;display:grid;gap:36px;font-family:'DM Sans',system-ui,sans-serif}
+.ba-copy h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 20px}
 .ba-copy h2 span{color:#9aa29f;font-weight:300}
 .ba-copy p{font-size:16px;line-height:1.65;color:#4a5452;max-width:430px;margin:0 0 28px}
 .ba-note{display:block;margin-top:26px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:#8a9390}
@@ -137,9 +137,9 @@ header .nav{min-height:80px}
 }
 
 /* reviews: side-scrolling cards */
-.rv-section{background:#eef2f0;padding:100px 0 80px;font-family:Inter,'DM Sans',system-ui,sans-serif;overflow:hidden}
+.rv-section{background:#eef2f0;padding:100px 0 80px;font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
 .rv-head{text-align:center;padding:0 20px;margin-bottom:56px}
-.rv-head h2{font-family:Inter,'DM Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);letter-spacing:-.035em;line-height:1.05;color:#111a19;margin:0}
+.rv-head h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);letter-spacing:-.035em;line-height:1.05;color:#111a19;margin:0}
 .rv-body{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;padding-left:max(24px,calc((100vw - 1240px)/2 + 38px))}
 .rv-quote{display:block;font-family:Georgia,serif;font-size:96px;line-height:.6;color:#9aa29f;height:46px}
 .rv-side p{font-size:22px;line-height:1.3;letter-spacing:-.02em;color:#111a19;margin:18px 0 28px;font-weight:500}

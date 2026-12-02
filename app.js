@@ -124,7 +124,10 @@ async function publishPortfolio(form){
  persist();renderPortfolio();
 }
 
-function renderReviews(){const list=reviews.filter(x=>x.is_published);const initial=n=>esc(String(n||'?').trim().charAt(0).toUpperCase());$('#reviewList').innerHTML=list.length?list.map(x=>`<article class="rv-card"><p class="rv-text">${esc(x.review_text)}</p><div class="rv-who"><span class="rv-avatar" aria-hidden="true">${initial(x.display_name)}</span><span><strong>${esc(x.display_name)}</strong><small>${esc(x.review_source||'Previously received review')}</small></span></div></article>`).join(''):`<article class="rv-card rv-empty"><p class="rv-text">Collector reviews will appear here once clients give permission to share them.</p><div class="rv-who"><span class="rv-avatar" aria-hidden="true">CC</span><span><strong>Cardboard Clinic</strong><small>No example or invented reviews are shown</small></span></div></article>`;document.dispatchEvent(new Event('reviews:rendered'))}
+function renderReviews(){
+  const published=reviews.filter(review=>review.is_published);
+  $('#reviewList').innerHTML=published.length?published.map(review=>`<article class="review-card"><span class="eyebrow">Collector review</span><p class="quote">“${esc(review.review_text)}”</p><strong>${esc(review.display_name)}</strong><small>${esc(review.review_source||'Previously received review')}</small></article>`).join(''):`<div class="review-placeholder"><strong>Collector feedback will appear here.</strong></div>`;
+}
 function route(){const defaultView=/^\/portfolio\/?$/.test(location.pathname)?'portfolio':'home';const hash=location.hash.replace('#','')||defaultView;const view=['portal','admin','portfolio','privacy','terms'].includes(hash)?hash:'public';['public','portal','admin','portfolio','privacy','terms'].forEach(k=>$(`#${k}View`).hidden=k!==view);$('#navlinks').classList.remove('open');$('#mobileNav').setAttribute('aria-expanded','false');if(view==='portal')renderPortal();if(view==='admin')renderAdmin();if(view!=='public'||hash==='home')window.scrollTo({top:0,behavior:'instant'});else setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth'}),50)}
 const realEmail=()=>LIVE?String(user?.email||'').toLowerCase():String(demoActor?.email||'').toLowerCase();
 let authMode='signin';

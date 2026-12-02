@@ -20,20 +20,3 @@ if(first&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
   io.observe(first);
 }
 })();
-
-/* Reviews: arrow buttons + progress bar for the side-scrolling cards */
-(()=>{'use strict';
-const track=document.getElementById('reviewList'),prev=document.getElementById('rvPrev'),next=document.getElementById('rvNext'),bar=document.getElementById('rvBar');
-if(!track||!prev||!next||!bar)return;
-const step=()=>{const c=track.querySelector('.rv-card');return c?c.getBoundingClientRect().width+20:300};
-const update=()=>{const max=track.scrollWidth-track.clientWidth;const vis=track.scrollWidth?track.clientWidth/track.scrollWidth:1;
-  bar.style.width=Math.max(12,Math.min(100,vis*100))+'%';
-  bar.style.transform=`translateX(${max>0?(track.scrollLeft/max)*(100/Math.min(1,vis)-100):0}%)`;
-  prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=max-2;};
-prev.addEventListener('click',()=>track.scrollBy({left:-step()}));
-next.addEventListener('click',()=>track.scrollBy({left:step()}));
-track.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
-document.addEventListener('reviews:rendered',()=>requestAnimationFrame(update));
-new MutationObserver(update).observe(track,{childList:true});
-update();
-})();
