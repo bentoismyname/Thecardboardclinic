@@ -3,12 +3,12 @@
 (()=>{'use strict';
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const root=document.getElementById('publicView'),pf=document.getElementById('portfolioView');if(!root)return;
-const TEXT='.eyebrow,.cl-eyebrow,h2,.rv-quote,.rv-side p,.section-intro p,.ba-copy p,.ba-copy .cc-link,.ba-note,.restored-inner p,.queue-grid > div:first-child p,.queue-grid > div:first-child .btn,.rv-foot';
-const CARDS='.pf-case,.service-card,.price-layout > *,.queue-card,.portfolio-grid > *,.step,.faq details,.rv-card,.ba-slider,.restored-number,.restored-inner > div:last-child';
+const TEXT='.eyebrow,.cl-eyebrow,h2,.section-intro p,.restored-inner p,.queue-grid > div:first-child p,.queue-grid > div:first-child .btn';
+const CARDS='.pf-case,.service-card,.price-layout > *,.queue-card,.portfolio-grid > *,.step,.faq details,.review-card,.restored-number,.restored-inner > div:last-child';
 const sections=[...root.querySelectorAll(':scope > section')].filter(s=>s.id!=='home').concat(pf?[pf]:[]);
 function mark(sec){
   let i=0;
-  const text=[...sec.querySelectorAll(TEXT)].filter(el=>!el.closest('.panel,.service-card,.queue-card,.rv-card,.step,details'));
+  const text=[...sec.querySelectorAll(TEXT)].filter(el=>!el.closest('.panel,.service-card,.queue-card,.review-card,.step,details'));
   // keep reading order: label, heading, then the rest
   text.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   text.forEach(el=>{if(el.dataset.rv)return;el.dataset.rv='text';el.style.setProperty('--rv-d',(i++*110)+'ms')});

@@ -1,6 +1,6 @@
 import {mkdir,copyFile,cp,rm,readFile,writeFile} from 'node:fs/promises';
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-for(const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','before-after.js','reveal.js','buttons.js','robots.txt','sitemap.xml']) await copyFile(file,'dist/'+file);
+for(const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml']) await copyFile(file,'dist/'+file);
 await cp('assets','dist/assets',{recursive:true});
 await cp('blog','dist/blog',{recursive:true});
 await mkdir('dist/admin',{recursive:true});

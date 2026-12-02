@@ -45,7 +45,7 @@
 
 /* six layers */
 .cl-head{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 38px));top:calc(var(--cc-hdr,80px) + 4vh);z-index:5;opacity:0}
-.cl-eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7572}
+.cl-eyebrow{font-family:var(--text);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7572}
 .cl-head h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 0}
 .cl-head h2 span{color:#9aa29f;font-weight:300}
 .cl-scene{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 40%;pointer-events:none;z-index:4}
@@ -61,13 +61,13 @@
 .cl-labels{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none;z-index:5}
 .cl-labels li{position:absolute;left:0;top:0;width:240px;opacity:0}
 .cl-labels li[data-side="left"]{text-align:right}
-.cl-labels b{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:400;font-size:10px;letter-spacing:.12em;color:#8a9390}
+.cl-labels b{display:block;font-family:var(--text);font-weight:400;font-size:10px;letter-spacing:.12em;color:#8a9390}
 .cl-labels strong{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em;color:#111a19;margin:3px 0 4px;padding-bottom:6px;border-bottom:1px solid #cfd4d0}
-.cl-labels small{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;line-height:1.55;color:#6b7572}
+.cl-labels small{display:block;font-family:var(--text);font-size:11px;line-height:1.55;color:#6b7572}
 .cl-specs{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 38px));bottom:5vh;display:grid;grid-template-columns:repeat(2,auto);gap:14px 44px;margin:0;z-index:5;opacity:0}
-.cl-specs dt{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a9390}
-.cl-specs dd{margin:3px 0 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#111a19}
-.cl-hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a9390;opacity:0;white-space:nowrap;z-index:5}
+.cl-specs dt{font-family:var(--text);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a9390}
+.cl-specs dd{margin:3px 0 0;font-family:var(--text);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#111a19}
+.cl-hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-family:var(--text);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a9390;opacity:0;white-space:nowrap;z-index:5}
 
 /* header: hidden during the intro, transparent over the hero, dark pill like the reference */
 body.cc-home .cc-scroll{margin-top:calc(-1*var(--cc-hdr,100px))}
@@ -114,7 +114,7 @@ header .nav{min-height:80px}
 .ba-copy h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.035em;color:#111a19;margin:14px 0 20px}
 .ba-copy h2 span{color:#9aa29f;font-weight:300}
 .ba-copy p{font-size:16px;line-height:1.65;color:#4a5452;max-width:430px;margin:0 0 28px}
-.ba-note{display:block;margin-top:26px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:#8a9390}
+.ba-note{display:block;margin-top:26px;font-family:var(--text);font-size:11px;letter-spacing:.04em;color:#8a9390}
 .ba-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
 .ba-case{margin:0;min-width:0}
 .ba-slider{position:relative;width:100%;aspect-ratio:900/1257;border-radius:4.5%/3.2%;
@@ -160,7 +160,7 @@ header .nav{min-height:80px}
 .rv-who strong{display:block;font-size:14px;font-weight:600;color:#111a19}
 .rv-who small{display:block;font-size:11px;color:#8a9390;margin-top:2px}
 .rv-empty{flex-basis:360px}
-.rv-foot{text-align:center;margin:28px 20px 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:#8a9390}
+.rv-foot{text-align:center;margin:28px 20px 0;font-family:var(--text);font-size:11px;letter-spacing:.04em;color:#8a9390}
 @media(max-width:860px){
   .rv-section{padding:72px 0 60px}
   .rv-head{margin-bottom:32px}
