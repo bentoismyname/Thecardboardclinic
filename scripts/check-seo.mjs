@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+
+const site = 'https://www.thecardboardclinic.com';
+const read = path => readFileSync('dist/' + path, 'utf8');
+const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const pages = new Map();
+for (const file of readdirSync('dist', {recursive: true})) {
+  if (!file.endsWith('index.html') || file === 'admin/index.html') continue;
+  pages.set(site + '/' + file.slice(0, -'index.html'.length), read(file));
+}
+assert.deepEqual(urls.sort(), [...pages.keys()].sort(), 'Sitemap must list each public page exactly once');
+assert.ok(read('robots.txt').includes('Sitemap: ' + site + '/sitemap.xml'));
+assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/\s*$/m);
+assert.match(read('admin/index.html'), /name="robots" content="noindex/);
+
+const titles = new Set(), descriptions = new Set();
+for (const [url, html] of pages) {
+  function one(pattern) {
+    const matches = [...html.matchAll(pattern)];
+    assert.equal(matches.length, 1, `${url} expected one ${pattern}`);
+    return matches[0][1];
+  }
+  const meta = name => one(new RegExp(`<meta (?:name|property)="${name}" content="([^"]+)"`, 'g'));
+  const title = one(/<title>([^<]+)<\/title>/g);
+  const description = meta('description');
+  assert.ok(!titles.has(title) && !descriptions.has(description), 'Duplicate search snippet on ' + url);
+  titles.add(title);
+  descriptions.add(description);
+  one(/<h1\b[^>]*>([\s\S]+?)<\/h1>/g);
+  assert.equal(one(/<link rel="canonical" href="([^"]+)"/g), url);
+  assert.doesNotMatch(meta('robots'), /noindex|nofollow/);
+  assert.equal(meta('og:url'), url);
+  assert.equal(meta('og:title'), title);
+  assert.equal(meta('twitter:title'), title);
+  assert.equal(meta('og:image'), meta('twitter:image'));
+  assert.equal(meta('og:image:alt'), meta('twitter:image:alt'));
+  const image = new URL(meta('og:image'));
+  assert.equal(image.origin, site);
+  assert.ok(existsSync('dist' + image.pathname), image.href);
+
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, data]) => {
+      const schema = JSON.parse(data);
+      assert.equal(schema['@context'], 'https://schema.org');
+      return schema['@graph'] || schema;
+    });
+  const types = new Set(schemas.map(schema => schema['@type']));
+  const path = new URL(url).pathname;
+  const expected = {
+    '/': ['WebSite', 'LocalBusiness', 'Service'],
+    '/portfolio/': ['ImageGallery'],
+    '/blog/': ['Blog']
+  }[path] || ['BlogPosting', 'BreadcrumbList'];
+  for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
+  assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+
+  const base = new URL(html.match(/<base href="([^"]+)"/)?.[1] || url, url);
+  for (const [, ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+    const target = new URL(ref, base);
+    if (target.origin !== site) continue;
+    const page = pages.get(site + target.pathname);
+    if (page && target.hash) {
+      const id = target.hash.slice(1);
+      assert.ok(page.includes(`id="${id}"`) || page.includes(`id="${id}View"`), `${url} → ${ref}`);
+    } else {
+      assert.ok(page || (target.pathname.includes('.') && existsSync('dist' + target.pathname)), `${url} → ${ref}`);
+    }
+  }
+}
+const portfolio = pages.get(site + '/portfolio/');
+assert.match(portfolio, /<main id="portfolioView"/);
+assert.doesNotMatch(portfolio, /id="(?:public|admin|portal)View"/);
+assert.match(portfolio, /<img src="assets\/cases\//);
+console.log(`Passed SEO checks for ${pages.size} pages, their metadata, structured data, links and sitemap.`);

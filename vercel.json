@@ -2,5 +2,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "echo no-install-needed",
-  "framework": null
+  "framework": null,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:directory/index.html", "destination": "/:directory/", "permanent": true },
+    { "source": "/blog/:slug/index.html", "destination": "/blog/:slug/", "permanent": true }
+  ]
 }

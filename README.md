@@ -4,7 +4,15 @@ Trading card assessment, care and restoration website, refreshed with the approa
 
 ## Run
 
-No install step or build dependencies are required. Serve the project directory with a static web server, or run `npm run build` and serve `dist/`. Run `npm run check` for the core pricing, counter and consent checks.
+No install step or build dependencies are required. Run `npm run build` and serve `dist/` to preview all routes, including the portfolio. Run `npm run check` to test pricing, the counter and consent, rebuild the site and check public pages for SEO errors.
+
+## Search and social previews
+
+The production host is `https://www.thecardboardclinic.com`. Keep links and canonical URLs on that host with a trailing slash for each page. The homepage metadata lives in `index.html`. The build uses the marked gallery in that file to create `/portfolio/` with its own title, preview and structured data.
+
+Edit posts in `scripts/blog.py`, then run `python3 -I scripts/blog.py` and commit the generated `blog/` files and `sitemap.xml`. Add any new standalone public routes to the sitemap list in that script. The SEO checks compare the sitemap with the built pages and verify headings, metadata, structured data, internal links and image paths.
+
+The staff sign-in shortcut at `/admin/` has a `noindex` tag and stays out of the sitemap. Leave that shortcut crawlable so search engines can read the tag. Access to records still depends on authentication and database permissions.
 
 ## Features retained from v6
 

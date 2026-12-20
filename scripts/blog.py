@@ -1,23 +1,28 @@
-"""Builds the static blog pages in blog/ from the posts below.
-Run: python3 -I scripts/blog.py   (from the project folder), then commit blog/.
+"""Builds the static blog pages in blog/ and the public sitemap.
+Run: python3 -I scripts/blog.py   (from the project folder), then commit blog/ and sitemap.xml.
 To add a post, append to POSTS and run again."""
 import html, json, os, re
+from datetime import date
 
 SITE = "https://www.thecardboardclinic.com"
 WA = "https://wa.me/6598221113"
-PUBLISHED = "2026-11-27"
 
 POSTS = [
 dict(
  slug="can-a-dented-pokemon-card-be-fixed",
  title="Can a Dented Pokémon Card Be Fixed?",
- seo_title="Can a Dented Pokémon Card Be Fixed? Card Dent Repair in Singapore",
- desc="Dents, dings and pressure marks on Pokémon and other trading cards: what causes them, what home fixes risk, and what professional dent reduction can realistically do.",
+ published="2026-11-27",
+ modified="2026-12-19",
+ seo_title="Can a Dented Pokémon Card Be Fixed? | Cardboard Clinic",
+ desc="See a Pokémon card before and after dent reduction. Learn which pressure marks can improve, why deep dents may stay and how to photograph the damage.",
  kicker="Dents",
  image="/assets/cases/case-02-before.webp",
+ alt="Dent near the edge of a Pokémon card before treatment",
+ size=(534, 788),
+ after_alt="Same Pokémon card edge after dent reduction",
  pair=("/assets/cases/case-02-before.webp", "/assets/cases/case-02-after.webp", "A real customer card with an edge dent, before and after treatment at Cardboard Clinic."),
  body="""
-<p class="bl-lede">A dent is one of the most common problems we see on Pokémon and other trading cards, and one of the most fixable. Here is what a dent actually is, why home fixes often make it worse, and what you can realistically expect from professional dent reduction in Singapore.</p>
+<p class="bl-lede">A shallow dent in a Pokémon card can often be made less visible. If the pressure broke the paper fibres, a mark may remain. Tilt the card under a lamp and look at the dent from the side. That’s the angle we’d like to see in your photo.</p>
 
 <h2>What a dent really is</h2>
 <p>A trading card is not a single sheet. It is several thin layers pressed together: a protective coating, the printed front, paper stock, a dark core layer and the printed back. When something presses into the card, such as a fingernail, the edge of a toploader or a heavy box, the paper fibres in those layers are squashed together. The ink and coating usually stay intact, but the surface now has a low spot that catches the light.</p>
@@ -73,13 +78,18 @@ dict(
 dict(
  slug="creased-trading-card-repair",
  title="Creased Trading Card? What Can and Can't Be Fixed",
- seo_title="Creased Trading Card Repair: What Can and Can't Be Fixed | Singapore",
- desc="Light creases, hard creases, whitening and layer separation on Pokémon and other trading cards: what crease repair can improve, what it can't, and how to decide.",
+ published="2026-11-27",
+ modified="2026-12-19",
+ seo_title="Can You Repair a Creased Trading Card? | Cardboard Clinic",
+ desc="Compare a Pokémon card before and after crease reduction. Learn how to spot a surface crease, a hard fold and whitening from cracked ink.",
  kicker="Creases",
  image="/assets/cases/case-03-before.webp",
+ alt="Fine crease below the Pokémon logo before treatment",
+ size=(534, 788),
+ after_alt="Same area below the Pokémon logo after crease reduction",
  pair=("/assets/cases/case-03-before.webp", "/assets/cases/case-03-after.webp", "A real customer card with a surface crease, before and after treatment at Cardboard Clinic."),
  body="""
-<p class="bl-lede">A crease is the damage collectors dread most. The good news is that many creases can be softened a great deal. The honest news is that some parts of a crease cannot be undone. Knowing which is which helps you decide whether treatment is worth it.</p>
+<p class="bl-lede">A light surface crease can often be softened. A hard fold usually leaves a line, especially if the ink has cracked. Look closely at the colour along the crease. If you see white where there used to be print, flattening the card won’t bring that colour back.</p>
 
 <h2>Dent or crease?</h2>
 <p>A dent is a low spot where the paper has been squashed. A crease is a line where the card has been folded, even slightly, so the layers have been bent past the point where they spring back. Hold the card at an angle to a light. A dent looks like a soft dip. A crease looks like a line, often with a ridge on one side and a valley on the other.</p>
@@ -126,13 +136,17 @@ dict(
 dict(
  slug="store-trading-cards-singapore-humidity",
  title="How to Store Trading Cards in Singapore's Humidity",
- seo_title="How to Store Trading Cards in Singapore's Humidity (and Stop Warping)",
- desc="Singapore's humid weather makes Pokémon and other trading cards curl, warp and stick. Here is how to store your collection so it stays flat and clean.",
+ published="2026-11-27",
+ modified="2026-12-19",
+ seo_title="How to Store Trading Cards in Singapore’s Humidity",
+ desc="Learn why foil cards curl in Singapore’s humidity, how to use sleeves and dry boxes, and what to do if a trading card has already warped.",
  kicker="Storage",
  image="/assets/collector-workbench.webp",
+ alt="Illustration of a collector holding a card in a rigid protective holder",
+ size=(736, 482),
  pair=None,
  body="""
-<p class="bl-lede">Most of the warped and curled cards we see in Singapore were never dropped or bent. They were simply stored in the wrong place. Our weather is warm and humid all year, and paper soaks up moisture from the air. Here is how to keep your collection flat, clean and safe.</p>
+<p class="bl-lede">In Singapore, start with a soft sleeve and a rigid holder, then store your cards somewhere with steady humidity. If your foil cards curl every time you move them between an air-conditioned room and a humid one, the change in moisture may be the reason.</p>
 
 <h2>Why humidity is the enemy</h2>
 <p>Paper takes in moisture when the air is damp and gives it back when the air is dry. As it does, it swells and shrinks. A trading card is made of several layers that do not all react at the same speed, so when humidity changes, one side of the card moves more than the other and the card curls.</p>
@@ -177,13 +191,17 @@ dict(
 dict(
  slug="card-restoration-and-grading",
  title="Card Restoration and Grading: What Collectors Should Know",
- seo_title="Card Restoration and Grading (PSA, BGS, CGC): What Collectors Should Know",
- desc="Thinking of repairing a Pokémon or sports card before grading? Here is what restoration can and can't do, how graders may view treated cards, and how to decide.",
+ published="2026-11-27",
+ modified="2026-12-19",
+ seo_title="Can Card Restoration Affect Grading? | Cardboard Clinic",
+ desc="Considering repairs before sending a Pokémon or sports card to PSA, BGS or CGC? Learn why treatment may affect grading and what to ask before you decide.",
  kicker="Grading",
  image="/assets/portfolio-hero.webp",
+ alt="A card under a digital microscope at the Cardboard Clinic workbench",
+ size=(1672, 941),
  pair=None,
  body="""
-<p class="bl-lede">One of the first questions collectors ask us is: if you fix my card, will it grade higher? The honest answer is that nobody can promise that. Here is what restoration can and cannot do, how grading companies may see a treated card, and how to make a sensible decision.</p>
+<p class="bl-lede">Repairing a card can change how it looks without improving its grade. A grader may consider some treatments an alteration or decline to grade the card. Before you decide, ask yourself whether you’d still want the repair if the card stayed in your binder.</p>
 
 <div class="bl-note">Cardboard Clinic is an independent service. We are not affiliated with PSA, BGS, CGC or any card publisher, and grading companies make their own decisions.</div>
 
@@ -233,7 +251,10 @@ dict(
 
 def esc(s): return html.escape(s, quote=True)
 
-def head(title, desc, url, image, extra_ld):
+def head(title, desc, url, image, alt, size, extra_ld, published=None):
+    kind = "article" if published else "website"
+    published_tag = f'<meta property="article:published_time" content="{published}">' if published else ""
+    card = "summary_large_image" if size[0] > size[1] else "summary"
     return f"""<!DOCTYPE html>
 <html lang="en-SG">
 <head>
@@ -242,9 +263,11 @@ def head(title, desc, url, image, extra_ld):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Cardboard Clinic"><meta property="og:locale" content="en_SG">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/share-icon.jpg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/assets/share-icon.jpg">
+<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Cardboard Clinic"><meta property="og:locale" content="en_SG">{published_tag}
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{image}"><meta property="og:image:width" content="{size[0]}"><meta property="og:image:height" content="{size[1]}"><meta property="og:image:alt" content="{esc(alt)}">
+<meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}{image}"><meta name="twitter:image:alt" content="{esc(alt)}">
 <meta name="theme-color" content="#175c59">
 <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,13 +285,15 @@ FOOT = f"""<footer class="bl-foot"><div class="wrap"><span>© 2026 Cardboard Cli
 """
 
 def org():
-    return {"@type": "Organization", "name": "Cardboard Clinic", "url": SITE + "/", "logo": SITE + "/assets/logo.png"}
+    return {"@type": "Organization", "@id": SITE + "/#business", "name": "Cardboard Clinic", "url": SITE + "/", "logo": SITE + "/assets/logo.png"}
 
 def article(p, others):
     url = f"{SITE}/blog/{p['slug']}/"
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-         "image": SITE + p["image"], "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+         "@id": url + "#article", "url": url, "isPartOf": {"@id": SITE + "/blog/#blog"},
+         "image": SITE + p["image"], "datePublished": p["published"],
+         "dateModified": p.get("modified", p["published"]), "articleSection": p["kicker"],
          "author": org(), "publisher": org(), "mainEntityOfPage": url, "inLanguage": "en-SG"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
@@ -280,18 +305,21 @@ def article(p, others):
     pair = ""
     if p["pair"]:
         b, a, cap = p["pair"]
-        pair = f'<figure class="bl-fig pair"><img src="{b}" alt="Before treatment" loading="lazy"><img src="{a}" alt="After treatment" loading="lazy"><figcaption>{esc(cap)} Left: before. Right: after. Results vary by card.</figcaption></figure>'
-    hero_img = "" if p["pair"] else f'<figure class="bl-fig"><img src="{p["image"]}" alt="" loading="lazy"></figure>'
+        pair = f'<figure class="bl-fig pair"><img src="{b}" alt="{esc(p["alt"])}" loading="lazy"><img src="{a}" alt="{esc(p["after_alt"])}" loading="lazy"><figcaption>{esc(cap)} Left: before. Right: after. Results vary by card.</figcaption></figure>'
+    hero_img = "" if p["pair"] else f'<figure class="bl-fig"><img src="{p["image"]}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" fetchpriority="high"></figure>'
     body = p["body"] + (pair if p.get("pair_after") else "") + p["body2"]
     body = body.replace("WA_LINK", WA)
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
     more = "".join(f'<li><a href="/blog/{o["slug"]}/">{esc(o["title"])}</a></li>' for o in others)
     words = len(re.sub(r"<[^>]+>", " ", body).split())
-    return head(p["seo_title"], p["desc"], url, p["image"], ld) + f"""<main class="bl-art">
+    display_date = p.get("modified", p["published"])
+    date_label = "Updated " if display_date != p["published"] else ""
+    formatted_date = date.fromisoformat(display_date).strftime("%d %b %Y")
+    return head(p["seo_title"], p["desc"], url, p["image"], p["alt"], p["size"], ld, p["published"]) + f"""<main class="bl-art">
 <p class="bl-crumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › {esc(p['kicker'])}</p>
 <span class="bl-eyebrow">{esc(p['kicker'])}</span>
 <h1>{esc(p['title'])}</h1>
-<p class="bl-meta">By Cardboard Clinic · {max(3, round(words/220))} min read</p>
+<p class="bl-meta">By Cardboard Clinic · {date_label}<time datetime="{display_date}">{formatted_date}</time> · {max(3, round(words/220))} min read</p>
 {hero_img}{body}
 <section class="bl-faq"><h2>Common questions</h2>{faq}</section>
 <section class="bl-cta"><h2>Got a card that needs some help?</h2><p>Send clear photos of the front, back and the problem area. The first photo assessment is free, and you get a clear price before any work starts.</p><a class="bl-btn" href="{WA}">WhatsApp us · 9822 1113</a><a class="bl-btn alt" href="/#pricing">See prices</a></section>
@@ -301,25 +329,31 @@ def article(p, others):
 
 def index():
     url = f"{SITE}/blog/"
-    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Cardboard Clinic Blog", "url": url, "publisher": org(),
-           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": PUBLISHED} for p in POSTS]}]
-    cards = "".join(f'<a class="bl-card" href="/blog/{p["slug"]}/"><img src="{p["image"]}" alt="" loading="lazy"><div><small>{esc(p["kicker"])}</small><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></div></a>' for p in POSTS)
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog", "name": "Cardboard Clinic Blog",
+           "url": url, "publisher": org(), "inLanguage": "en-SG", "isPartOf": {"@id": SITE + "/#website"},
+           "blogPost": [{"@type": "BlogPosting", "@id": f"{url}{p['slug']}/#article", "headline": p["title"],
+                         "url": f"{url}{p['slug']}/", "datePublished": p["published"], "image": SITE + p["image"]} for p in POSTS]}]
+    cards = "".join(f'<a class="bl-card" href="/blog/{p["slug"]}/"><img src="{p["image"]}" alt="{esc(p["alt"])}" loading="lazy"><div><small>{esc(p["kicker"])}</small><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></div></a>' for p in POSTS)
     return head("Trading Card Care Blog | Cardboard Clinic Singapore",
                 "Guides on fixing dented and creased trading cards, storing cards in Singapore's humidity, and what restoration means for grading.",
-                url, "/assets/og-image.jpg", ld) + f"""<main class="wrap">
-<section class="bl-hero"><span class="bl-eyebrow">Card care blog</span><h1>Guides for collectors who care about their cards.</h1><p>Honest advice on dents, creases, storage and grading from a trading card repair clinic in Singapore.</p></section>
+                url, "/assets/og-image.jpg", "Illustration of gloved hands cleaning a Pokémon card at the workbench", (1200, 675), ld) + f"""<main class="wrap">
+<section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading.</p></section>
 <section class="bl-grid">{cards}</section>
 </main>
 """ + FOOT
 
-root = os.getcwd()
 os.makedirs("blog", exist_ok=True)
 open("blog/index.html", "w").write(index())
 for p in POSTS:
     os.makedirs(f"blog/{p['slug']}", exist_ok=True)
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
-urls = [("", "weekly", "1.0"), ("blog/", "weekly", "0.8")] + [(f"blog/{p['slug']}/", "monthly", "0.7") for p in POSTS]
+# Publication dates belong to the posts, not the live homepage or portfolio.
+urls = ["", "portfolio/", "blog/"]
+entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
+for p in POSTS:
+    lastmod = p.get("modified", p["published"])
+    entries.append(f"  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{lastmod}</lastmod></url>")
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{PUBLISHED}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, c, pr in urls) + "</urlset>\n")
+    "\n".join(entries) + "\n</urlset>\n")
 print("built", len(POSTS), "posts")

@@ -17,7 +17,7 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
 .bl-eyebrow{font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .bl-hero h1{font-size:clamp(34px,5vw,56px);margin:14px 0 12px;max-width:820px}
 .bl-hero p{font-size:18px;max-width:680px;margin:0;color:var(--muted)}
-.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:20px 0 80px}
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding:20px 0 80px}
 .bl-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .bl-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(20,40,38,.09)}
 .bl-card img{aspect-ratio:16/10;object-fit:contain;width:100%;background:linear-gradient(160deg,#e7eee9,#f3efe7);padding:14px}
@@ -28,7 +28,7 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
 .bl-art{max-width:740px;margin:0 auto;padding:40px 20px 70px}
 .bl-crumb{font-size:14px;color:var(--muted);margin-bottom:22px}
 .bl-crumb a{color:var(--muted)}
-.bl-art h1{font-size:clamp(32px,4.6vw,48px);margin:12px 0 14px}
+.bl-art h1{font-size:clamp(32px,4.6vw,48px);margin:12px 0 14px;text-wrap:balance}
 .bl-meta{font-size:14px;color:var(--muted);margin-bottom:28px}
 .bl-lede{font-size:19px;color:var(--ink2)}
 .bl-art h2{font-size:28px;margin:46px 0 12px}
@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
 .bl-art ul,.bl-art ol{padding-left:22px}
 .bl-art li{margin:6px 0}
 .bl-fig{margin:30px 0}
-.bl-fig img{width:100%;border:1px solid var(--line);background:#fff}
+.bl-fig img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
 .bl-fig.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bl-fig figcaption{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:8px}
 .bl-note{background:#eef5f0;border-left:3px solid var(--accent);padding:16px 20px;margin:28px 0;font-size:15px}
