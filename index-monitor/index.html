@@ -20,11 +20,13 @@
 <main>
   <p>Website operations</p>
   <h1>Cardboard Clinic Index Monitor</h1>
-  <p>Cardboard Clinic uses this private tool to check whether Google has indexed seven pages on <a href="https://www.thecardboardclinic.com/">the clinic’s website</a>.</p>
+  <p>Cardboard Clinic uses this private tool to track indexing and Google Search performance for <a href="https://www.thecardboardclinic.com/">the clinic’s website</a>.</p>
   <h2>What it checks</h2>
   <p>Each morning, a Google Apps Script reads URL Inspection results and the sitemap report from Google Search Console. It compares the results with the last successful check.</p>
+  <p>Once a week, the script reads Google Search Console’s performance report for the website. It compares seven days of finalized data with the preceding seven days.</p>
   <h2>When it sends email</h2>
   <p>The site owner receives an email when all seven pages are indexed, when a new issue appears or gets worse, or when the monitor cannot complete a check. The monitor also flags pages still awaiting indexing a week after the initial requests.</p>
+  <p>The owner also receives a weekly email with clicks, impressions, average search position and up to ten top search queries.</p>
   <h2>Who can use it</h2>
   <p>Only the site owner runs the monitor. Visitors do not need to sign in or grant access to a Google account. The monitor cannot edit the website or request indexing.</p>
 </main>
