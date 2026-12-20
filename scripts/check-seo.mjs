@@ -62,10 +62,25 @@ for (const [url, html] of pages) {
   const expected = {
     '/': ['WebSite', 'LocalBusiness', 'Service'],
     '/portfolio/': ['ImageGallery'],
+    '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/blog/': ['Blog']
   }[path] || ['BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+  if (types.has('WebPage') && types.has('Service')) {
+    const service = schemas.find(s => s['@type'] === 'Service');
+    assert.equal(service.url, url);
+    assert.equal(service.areaServed.name, 'Singapore');
+    assert.equal(service.provider['@id'], site + '/#business');
+    assert.ok(html.includes('<h1>' + service.serviceType + ' <em>in Singapore</em></h1>'));
+    assert.ok(html.includes('href="https://wa.me/6598221113?text='));
+    for (const from of ['/', '/portfolio/', '/blog/']) {
+      assert.ok(pages.get(site + from).includes(`href="${path}"`), `${from} missing ${path}`);
+    }
+    for (const photo of service.image) assert.ok(html.includes('src="' + new URL(photo).pathname + '"'));
+    assert.ok(html.includes('href="/#pricing"') && html.includes('data-service='));
+  }
   const post = schemas.find(schema => schema['@type'] === 'BlogPosting');
   if (post) {
     assert.equal(post.url, url);

@@ -821,6 +821,7 @@ label.pick-row{cursor:pointer}
 
 #before-after,#faq{background:#f3f0e8}
 #before-after .section-intro{margin-bottom:0}
+#before-after .section-intro p a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 #before-after .hero-action{margin-top:8px}
 #before-after .eyebrow,#faq .eyebrow{
   color:#376b62 !important;font-size:13px !important;font-weight:800 !important;

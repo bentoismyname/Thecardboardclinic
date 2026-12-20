@@ -12,6 +12,8 @@ The production host is `https://www.thecardboardclinic.com`. Keep links and cano
 
 Edit posts in `scripts/blog.py`, then run `python3 -I scripts/blog.py` and commit the generated `blog/` files and `sitemap.xml`. Add any new standalone public routes to the sitemap list in that script. The SEO checks compare the sitemap with the built pages and verify headings, metadata, structured data, internal links and image paths.
 
+The build renders the Singapore cleaning and restoration pages from `scripts/services.mjs`. Their copy and case photos are static. `service-prices.js` reads active public base rates and leaves the estimator link available if rates cannot load.
+
 The staff sign-in shortcut at `/admin/` has a `noindex` tag and stays out of the sitemap. Leave that shortcut crawlable so search engines can read the tag. Access to records still depends on authentication and database permissions.
 
 ## Features retained from v6

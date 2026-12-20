@@ -70,7 +70,7 @@ dict(
 <ol>
 <li>Take clear photos of the front and the back, plus a close-up of the dent with a light coming in from the side so the dent shows up.</li>
 <li><a href="WA_LINK">Send them to us on WhatsApp</a>. The first photo assessment is free.</li>
-<li>We tell you honestly whether treatment is likely to help, and give you a clear price before any work starts. For an estimate, enter the card’s ungraded value in the <a href="/#pricing">repair cost calculator</a> and choose dent reduction or corner lift reduction.</li>
+<li>We tell you honestly whether treatment is likely to help, and give you a clear price before any work starts. Review our <a href="/pokemon-card-restoration-singapore/">restoration options in Singapore</a>. For an estimate, enter the card’s ungraded value in the <a href="/#pricing">repair cost calculator</a> and choose dent reduction or corner lift reduction.</li>
 </ol>
 """,
  faq=[
@@ -133,7 +133,7 @@ dict(
 <li>Put it in a soft sleeve and a rigid toploader so the crease does not get worse.</li>
 <li>Take photos of the front, the back, and the crease with light from the side, then <a href="WA_LINK">send them to us on WhatsApp</a> for a free first assessment.</li>
 </ul>
-<p>Compare a <a href="/portfolio/#surface-crease">surface crease before and after repair</a>. For an estimate, select minor crease reduction in the <a href="/#pricing">SGD calculator</a>. If the layers have started to separate, ask us to assess the split first.</p>
+<p>Compare a <a href="/portfolio/#surface-crease">surface crease before and after repair</a>. For an estimate, select minor crease reduction in the <a href="/#pricing">SGD calculator</a>. If the layers have started to separate, ask for a <a href="/pokemon-card-restoration-singapore/">restoration assessment</a> first.</p>
 """,
  faq=[
   ("Can a creased Pokémon card be fixed?", "Many creases can be softened a lot, and light surface creases can often be made hard to see. Hard creases usually leave a faint trace, and whitening where the ink has cracked cannot be reversed."),
@@ -188,7 +188,7 @@ dict(
 <h2 id="warped-cards">Can a warped Pokémon card be repaired?</h2>
 <p>Look along the long edge without pressing the card flat. A smooth bow across the whole foil card and a sharp bend across one corner call for different assessments. If the bend has a distinct ridge or a white line, compare it with these <a href="/blog/creased-trading-card-repair/">signs of a crease</a>.</p>
 <p>For a curl, photograph the card edge-on against a straight reference such as the edge of a table. Note whether other foil cards in the same binder have curled, and whether you recently moved the binder between air conditioning and a warmer room. These details help us decide whether to start with storage changes.</p>
-<p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. We assess each card individually. You can <a href="/#pricing">estimate the cost of warping treatment</a> using its current ungraded value.</p>
+<p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. We assess each card individually. Review the <a href="/pokemon-card-restoration-singapore/">restoration options for warped cards</a> and <a href="/#pricing">estimate the cost of warping treatment</a> using its current ungraded value.</p>
 """,
  pair_after=False,
  body2="",
@@ -223,7 +223,7 @@ dict(
 <p>Yes, treatment can affect whether PSA assigns a numerical grade. Under <a href="https://www.psacard.com/gradingstandards">PSA’s grading standards</a>, two categories are particularly relevant when you’re considering a repair.</p>
 <ul>
 <li><strong>N5, Altered Stock.</strong> PSA lists work such as pressing a crease, restoring paper, removing scratches and increasing surface gloss. An improved appearance can still leave a card ineligible for a numerical grade.</li>
-<li><strong>N7, Evidence of Cleaning.</strong> Examples include whitening a border or using a solution to lift certain stains. Before agreeing to <a href="/portfolio/#surface-cleaning">surface cleaning</a>, ask what the mark is and how the proposed treatment could affect the finish.</li>
+<li><strong>N7, Evidence of Cleaning.</strong> Examples include whitening a border or using a solution to lift certain stains. Before agreeing to <a href="/pokemon-card-cleaning-singapore/">surface cleaning</a>, ask what the mark is and how the proposed treatment could affect the finish.</li>
 </ul>
 <p>If a numerical grade is your priority, check the grader’s current rules before anyone works on the card. Ask for a record of any previous work and disclose it when submitting. BGS and CGC set their own standards.</p>
 
@@ -351,7 +351,8 @@ def index():
 <section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading.</p>
 <nav class="bl-topics" aria-label="Common card care questions">
 <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Lifted corners</a>
-<a href="/portfolio/#surface-cleaning">Surface cleaning</a>
+<a href="/pokemon-card-cleaning-singapore/">Pokémon card cleaning</a>
+<a href="/pokemon-card-restoration-singapore/">Card restoration</a>
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
 <a href="/#pricing">Repair costs in SGD</a>
@@ -367,7 +368,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "portfolio/", "blog/"]
+urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 for p in POSTS:
     lastmod = p.get("modified", p["published"])

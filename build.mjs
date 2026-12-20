@@ -1,8 +1,9 @@
 import {mkdir, copyFile, cp, rm, readFile, writeFile} from 'node:fs/promises';
+import {buildServices} from './scripts/services.mjs';
 
 await rm('dist', {recursive: true, force: true});
 await mkdir('dist', {recursive: true});
-for (const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml']) {
+for (const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js']) {
   await copyFile(file, 'dist/' + file);
 }
 await cp('assets', 'dist/assets', {recursive: true});
@@ -13,6 +14,10 @@ await writeFile('dist/admin/index.html', '<!doctype html><meta charset="utf-8"><
 
 // Share the header, gallery and footer with /#portfolio, without copying the other views.
 const homepage = await readFile('index.html', 'utf8');
+for (const {path,html} of buildServices(homepage)) {
+  await mkdir('dist' + path, {recursive:true});
+  await writeFile('dist' + path + 'index.html', html);
+}
 function section(name) {
   const start = `<!-- Start ${name} -->`;
   const end = `<!-- End ${name} -->`;
