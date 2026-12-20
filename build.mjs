@@ -54,6 +54,7 @@ const schema = {
 const portfolioPage = homepage
   .replace(section('views'), `\n<main id="portfolioView" class="app-view pf-page">${gallery}</main>\n`)
   .replace('<head>', '<head>\n<base href="/">')
+  .replace(/<meta name="google-site-verification"[^>]*>\n/g, '')
   .replace('href="#process">Skip to content', 'href="/portfolio/#cases">Skip to content')
   .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   .replace(/<meta (name|property)="([^"]+)" content="[^"]*">/g, (tag, attr, key) =>
