@@ -27,8 +27,8 @@ const gallery = section('gallery')
 
 const home = 'https://www.thecardboardclinic.com/';
 const url = home + 'portfolio/';
-const title = 'Trading Card Repair Before and After | Cardboard Clinic';
-const description = 'Compare photos of Pokémon card dents, creases and surface haze before and after treatment at Cardboard Clinic in Singapore. See which marks may remain.';
+const title = 'Pokémon Card Restoration Before and After | Cardboard Clinic';
+const description = 'See Pokémon cards before and after dent reduction, crease repair and surface cleaning in Singapore. Compare close-up photos and learn which marks can remain.';
 const image = home + 'assets/portfolio-hero.webp';
 const alt = 'A card under a digital microscope at the Cardboard Clinic workbench';
 const metadata = {

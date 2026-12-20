@@ -66,6 +66,13 @@ for (const [url, html] of pages) {
   }[path] || ['BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+  const post = schemas.find(schema => schema['@type'] === 'BlogPosting');
+  if (post) {
+    assert.equal(post.url, url);
+    assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${post.dateModified}</lastmod>`), url);
+    assert.ok(html.includes(`<time datetime="${post.dateModified}">`), url);
+    assert.ok(post.dateModified >= post.datePublished, url);
+  }
 
   const base = new URL(html.match(/<base href="([^"]+)"/)?.[1] || url, url);
   for (const [, ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
@@ -84,4 +91,9 @@ const portfolio = pages.get(site + '/portfolio/');
 assert.match(portfolio, /<main id="portfolioView"/);
 assert.doesNotMatch(portfolio, /id="(?:public|admin|portal)View"/);
 assert.match(portfolio, /<img src="assets\/cases\//);
+assert.doesNotMatch(portfolio, /Published restoration cases will appear here/);
+for (const anchor of ['edge-dent','surface-crease','surface-cleaning']) {
+  assert.ok(portfolio.includes(`class="pf-case" id="${anchor}"`), anchor);
+  assert.ok([...pages.values()].some(html => html.includes(`href="/portfolio/#${anchor}"`)), anchor);
+}
 console.log(`Passed SEO checks for ${pages.size} pages, their metadata, structured data, links and sitemap.`);

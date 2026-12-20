@@ -48,7 +48,16 @@ function priceFor(code,value){const t=treatment(code),band=valueTier(Number(valu
 function estimateTreatments(codes,value){const vals=codes.map(code=>priceFor(code,value));return vals.includes(null)?null:Math.round(vals.reduce((a,b)=>a+b,0)*100)/100}
 function setMessage(el,msg,error=false){const n=typeof el==='string'?$(el):el;if(!n)return;n.innerHTML=msg?`<div class="form-message ${error?'error':''}" role="status">${esc(msg)}</div>`:''}
 const gpPicked=new Set();let gpValue=350,gpPriority=false;
+function repairCostExample(rows){
+  if(!['surface','dent'].every(code=>rows.some(r=>r.code===code&&r.active!==false)))return '';
+  const amounts=[priceFor('surface',350),priceFor('dent',350)];
+  if(!amounts.every(n=>Number.isFinite(n)&&n>0))return '';
+  const [clean,dent]=amounts.map(n=>'S$'+n.toLocaleString('en-SG',{maximumFractionDigits:2}));
+  return `For a card worth S$350, surface cleaning starts at ${clean} and dent reduction starts at ${dent}. `;
+}
 function renderGlassPricing(rows){const grid=document.getElementById('gpGrid');if(!grid)return;
+const example=document.getElementById('repairCostExample');
+if(example)example.textContent=repairCostExample(rows);
 const fmt=n=>money(n).replace('.00','');
 grid.innerHTML=`<div class="gp-table">
 <div class="gp-tool"><label class="gp-value"><span>Your card's current value</span><span class="gp-input"><em>S$</em><input id="gpValue" type="number" inputmode="decimal" min="0" step="10" value="${gpValue}" aria-describedby="gpBand"></span></label><span class="gp-band" id="gpBand"></span><span class="gp-hint">Tick everything your card needs. Your estimate updates below.</span></div>
@@ -90,17 +99,16 @@ function portfolioImage(path){
  if(LIVE)return db.storage.from('portfolio-public').getPublicUrl(path).data.publicUrl;
  return /^data:image\/(?:jpeg|png|webp);base64,/.test(path)?path:'';
 }
-function renderPortfolio(entries=portfolio,list=$('#portfolioView .pf-cases')){
+function renderPortfolio(entries=portfolio,list=$('#portfolioView .pf-published')){
  if(!list)return;
  const published=entries.filter(entry=>entry.is_published);
  list.querySelectorAll('.pf-case[data-cms]').forEach(card=>card.remove());
  list.insertAdjacentHTML('afterbegin',published.map(p=>`<article class="pf-case" data-cms><header class="pf-head"><h3>${esc(p.card_name)}</h3><p>${esc(p.issue_summary)}</p></header><div class="pf-pair">${[['Before',p.before_path,'pf-before'],['After',p.after_path,'pf-after']].map(([label,path,cls])=>`<figure><img src="${esc(portfolioImage(path))}" alt="${esc(p.card_name)} ${label.toLowerCase()} treatment" loading="lazy"><figcaption class="pf-tag ${cls}">${label}</figcaption></figure>`).join('')}</div></article>`).join(''));
 }
 async function refreshPublishedPortfolio(preview=false){
-  const list=$(preview?'#homePortfolioCases':'#portfolioView .pf-cases');
+  const list=$(preview?'#homePortfolioCases':'#portfolioView .pf-published');
   const status=$(preview?'#homePortfolioStatus':'#portfolioStatus');
   const limit=3;
-  if(!preview&&$('#portfolioGrid'))$('#portfolioGrid').hidden=true;
   if(!LIVE){
     const published=portfolio.filter(entry=>entry.is_published);
     renderPortfolio(preview?published.slice(0,limit):published,list);
@@ -449,7 +457,20 @@ async function init(){
   $('#demoBanner').hidden=LIVE;
   $('#mobileNav').addEventListener('click',()=>{const x=$('#navlinks');x.classList.toggle('open');$('#mobileNav').setAttribute('aria-expanded',String(x.classList.contains('open')))});
   // The standalone portfolio shares navigation and published cases only.
-  if ($('main#portfolioView')) return refreshPublishedPortfolio();
+  if ($('main#portfolioView')) {
+    // Published cases load above the examples, moving fragment destinations.
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target?.matches('.pf-case'))return refreshPublishedPortfolio();
+    const visit=new AbortController();
+    for(const event of ['wheel','touchstart','keydown','pointerdown','hashchange']){
+      window.addEventListener(event,()=>visit.abort(),{passive:true,signal:visit.signal});
+    }
+    try{
+      await refreshPublishedPortfolio();
+      if(!visit.signal.aborted)target.scrollIntoView({behavior:'instant'});
+    }finally{visit.abort()}
+    return;
+  }
   bind();
 if(LIVE){await loadLive();db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{if(ev==='PASSWORD_RECOVERY'){authMode='newpass';location.hash='#portal';route();renderPortal()}else if(ev==='SIGNED_OUT'){user=null;isStaff=false;cases=[];renderPortal();renderAdmin()}else if(ev==='SIGNED_IN'&&s?.user&&s.user.id!==user?.id){user=s.user;await checkStaff();await refreshCases();route()}},0)})}else renderPublic();
 if(AUTH_BACK.ok||AUTH_BACK.err){if(AUTH_BACK.type==='recovery'&&user)authMode='newpass';history.replaceState(null,'',location.pathname+'#portal');}

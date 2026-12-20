@@ -1,6 +1,8 @@
 :root{--ink:#175c59;--ink2:#1f2b2e;--text:#3b4746;--muted:#6f7b79;--line:#e1e5df;--paper:#f7f5f0;--card:#fff;--accent:#2e7d4f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.bl-art [id]{scroll-margin-top:92px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--text);font:16px/1.75 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
 img{max-width:100%;display:block}
@@ -17,10 +19,15 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
 .bl-eyebrow{font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .bl-hero h1{font-size:clamp(34px,5vw,56px);margin:14px 0 12px;max-width:820px}
 .bl-hero p{font-size:18px;max-width:680px;margin:0;color:var(--muted)}
-.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding:20px 0 80px}
+.bl-topics{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px;font-weight:600}
+.bl-topics a{text-decoration-thickness:1px;text-underline-offset:4px}
+.bl-topics a:hover{color:#0a3937}
+.bl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:20px 0 80px}
+@media(max-width:1000px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.bl-grid{grid-template-columns:1fr}}
 .bl-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .bl-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(20,40,38,.09)}
-.bl-card img{aspect-ratio:16/10;object-fit:contain;width:100%;background:linear-gradient(160deg,#e7eee9,#f3efe7);padding:14px}
+.bl-card img{aspect-ratio:16/10;object-fit:contain;width:100%;height:auto;background:linear-gradient(160deg,#e7eee9,#f3efe7);padding:14px}
 .bl-card div{padding:20px 22px 24px}
 .bl-card h2{font-size:22px;margin:8px 0 8px}
 .bl-card p{margin:0;color:var(--muted);font-size:15px}

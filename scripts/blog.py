@@ -12,7 +12,7 @@ dict(
  slug="can-a-dented-pokemon-card-be-fixed",
  title="Can a Dented Pokémon Card Be Fixed?",
  published="2026-11-27",
- modified="2026-12-19",
+ modified="2026-12-20",
  seo_title="Can a Dented Pokémon Card Be Fixed? | Cardboard Clinic",
  desc="See a Pokémon card before and after dent reduction. Learn which pressure marks can improve, why deep dents may stay and how to photograph the damage.",
  kicker="Dents",
@@ -36,6 +36,11 @@ dict(
 <li><strong>Roller or print lines:</strong> lines from the factory. These are not damage and usually cannot be changed.</li>
 </ul>
 
+<h2 id="corner-repair">Can a lifted Pokémon card corner be repaired?</h2>
+<p>Look at the corner from the side before deciding it needs dent repair. A dent leaves a dip in the card. With a lifted corner, one layer sits above the others and may catch on the opening of a sleeve. A white speck on an otherwise flat corner can be a spot where the print has worn away.</p>
+<p>We can assess whether a lifted edge could sit flatter. If the print is missing, flattening the corner won’t restore the colour. If a line runs in from the corner and shows through on the back, check the <a href="/blog/creased-trading-card-repair/">examples of a folded or creased card</a>.</p>
+<div class="bl-note"><strong>For a corner assessment</strong> send a close-up looking along the edge and a second photo from above. Keep the card supported. If the corner catches in a sleeve, stop before pulling it through.</div>
+
 <h2>Why home fixes are risky</h2>
 <p>You will find plenty of videos showing cards being steamed, put in the fridge, ironed or left under a pile of books. Some of them work on some cards. Many of them quietly cause new problems, especially in Singapore's humidity.</p>
 <ul>
@@ -57,7 +62,7 @@ dict(
 <li><strong>Every card is different.</strong> Card stock, coating, holofoil and the age of the dent all change the result, which is why we look at photos first.</li>
 <li><strong>Time matters.</strong> Good results come from slow, controlled work, not a quick press.</li>
 </ul>
-<p>You can see real before and after results, photographed in hand, on our <a href="/portfolio/">portfolio page</a>.</p>
+<p>Compare the <a href="/portfolio/#edge-dent">edge dent before and after treatment</a> with the outline of your own card.</p>
 
 <div class="bl-note"><strong>Thinking about grading?</strong> Grading companies make their own decisions, and some treatments may lead a grader to treat a card as altered. Read <a href="/blog/card-restoration-and-grading/">our guide to restoration and grading</a> before you decide, and ask us about your specific card.</div>
 
@@ -65,7 +70,7 @@ dict(
 <ol>
 <li>Take clear photos of the front and the back, plus a close-up of the dent with a light coming in from the side so the dent shows up.</li>
 <li><a href="WA_LINK">Send them to us on WhatsApp</a>. The first photo assessment is free.</li>
-<li>We tell you honestly whether treatment is likely to help, and give you a clear price before any work starts. You can see starting prices on our <a href="/#pricing">pricing page</a>.</li>
+<li>We tell you honestly whether treatment is likely to help, and give you a clear price before any work starts. For an estimate, enter the card’s ungraded value in the <a href="/#pricing">repair cost calculator</a> and choose dent reduction or corner lift reduction.</li>
 </ol>
 """,
  faq=[
@@ -77,10 +82,10 @@ dict(
 ),
 dict(
  slug="creased-trading-card-repair",
- title="Creased Trading Card? What Can and Can't Be Fixed",
+ title="Can You Fix a Creased Pokémon Card?",
  published="2026-11-27",
- modified="2026-12-19",
- seo_title="Can You Repair a Creased Trading Card? | Cardboard Clinic",
+ modified="2026-12-20",
+ seo_title="Pokémon Card Crease Repair | Cardboard Clinic Singapore",
  desc="Compare a Pokémon card before and after crease reduction. Learn how to spot a surface crease, a hard fold and whitening from cracked ink.",
  kicker="Creases",
  image="/assets/cases/case-03-before.webp",
@@ -106,6 +111,10 @@ dict(
 """,
  pair_after=True,
  body2="""
+<h2>How to read the before-and-after photos</h2>
+<p>On the card above, use the logo as a reference point. Look just below it in both photos. The change to look for is how sharply the light picks out the line. A repair can soften that ridge while leaving a trace you can still see at another angle.</p>
+<p>For your own card, take a straight-on photo, then move the light to one side and take another from the same distance. Include the back of the card. If the line is clearly visible on both sides, mention that when you <a href="/#process">request a photo assessment</a>.</p>
+
 <h2>What crease repair actually does</h2>
 <p>Crease reduction uses the same principles as dent work: controlled moisture, careful, even pressure and patience. The aim is to relax the fold and bring the surface back to flat, so light no longer catches the line. It is slow work done in stages, with the card checked throughout.</p>
 <ul>
@@ -124,7 +133,7 @@ dict(
 <li>Put it in a soft sleeve and a rigid toploader so the crease does not get worse.</li>
 <li>Take photos of the front, the back, and the crease with light from the side, then <a href="WA_LINK">send them to us on WhatsApp</a> for a free first assessment.</li>
 </ul>
-<p>See real results on our <a href="/portfolio/">portfolio page</a> and starting prices on our <a href="/#pricing">pricing page</a>.</p>
+<p>Compare a <a href="/portfolio/#surface-crease">surface crease before and after repair</a>. For an estimate, select minor crease reduction in the <a href="/#pricing">SGD calculator</a>. If the layers have started to separate, ask us to assess the split first.</p>
 """,
  faq=[
   ("Can a creased Pokémon card be fixed?", "Many creases can be softened a lot, and light surface creases can often be made hard to see. Hard creases usually leave a faint trace, and whitening where the ink has cracked cannot be reversed."),
@@ -137,7 +146,7 @@ dict(
  slug="store-trading-cards-singapore-humidity",
  title="How to Store Trading Cards in Singapore's Humidity",
  published="2026-11-27",
- modified="2026-12-19",
+ modified="2026-12-20",
  seo_title="How to Store Trading Cards in Singapore’s Humidity",
  desc="Learn why foil cards curl in Singapore’s humidity, how to use sleeves and dry boxes, and what to do if a trading card has already warped.",
  kicker="Storage",
@@ -176,8 +185,10 @@ dict(
 <h2>Graded slabs are not immune</h2>
 <p>A slab protects against handling, but the card inside still responds to humidity over time, and condensation can form if a slab moves quickly from a cold room into warm air. Store slabs upright in a dry, steady place too.</p>
 
-<h2>If a card has already curled</h2>
-<p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. Warping and curling is something we assess and treat case by case, and the first photo assessment is free.</p>
+<h2 id="warped-cards">Can a warped Pokémon card be repaired?</h2>
+<p>Look along the long edge without pressing the card flat. A smooth bow across the whole foil card and a sharp bend across one corner call for different assessments. If the bend has a distinct ridge or a white line, compare it with these <a href="/blog/creased-trading-card-repair/">signs of a crease</a>.</p>
+<p>For a curl, photograph the card edge-on against a straight reference such as the edge of a table. Note whether other foil cards in the same binder have curled, and whether you recently moved the binder between air conditioning and a warmer room. These details help us decide whether to start with storage changes.</p>
+<p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. We assess each card individually. You can <a href="/#pricing">estimate the cost of warping treatment</a> using its current ungraded value.</p>
 """,
  pair_after=False,
  body2="",
@@ -190,10 +201,10 @@ dict(
 ),
 dict(
  slug="card-restoration-and-grading",
- title="Card Restoration and Grading: What Collectors Should Know",
+ title="Does Card Restoration Affect PSA Grading?",
  published="2026-11-27",
- modified="2026-12-19",
- seo_title="Can Card Restoration Affect Grading? | Cardboard Clinic",
+ modified="2026-12-20",
+ seo_title="Does Card Restoration Affect PSA Grading? | Cardboard Clinic",
  desc="Considering repairs before sending a Pokémon or sports card to PSA, BGS or CGC? Learn why treatment may affect grading and what to ask before you decide.",
  kicker="Grading",
  image="/assets/portfolio-hero.webp",
@@ -208,14 +219,13 @@ dict(
 <h2>Repair and grading are different goals</h2>
 <p>Repair is about the card itself: easing a dent, softening a crease, cleaning a surface, flattening a curl, so the card looks and sits right again. Grading is a third party's opinion of a card's condition and authenticity at a point in time. A card can look much better after treatment and still not receive the grade its owner hoped for.</p>
 
-<h2>How graders may view treated cards</h2>
-<p>Each grading company sets its own standards, and those standards can change. In general:</p>
+<h2 id="psa">What PSA says about pressing and cleaning</h2>
+<p>Yes, treatment can affect whether PSA assigns a numerical grade. Under <a href="https://www.psacard.com/gradingstandards">PSA’s grading standards</a>, two categories are particularly relevant when you’re considering a repair.</p>
 <ul>
-<li>Cards that show evidence of <strong>alteration</strong>, such as trimming, recolouring, added substances or certain kinds of surface work, may be marked as altered, given a qualifier, or not graded at all.</li>
-<li>Some treatments, such as pressing out a dent, are a debated grey area. Graders may or may not detect them, and may or may not treat them as alteration.</li>
-<li>Surface cleaning of loose dust and contamination is generally seen differently from treatments that change the card's structure, but the final call is always the grader's.</li>
+<li><strong>N5, Altered Stock.</strong> PSA lists work such as pressing a crease, restoring paper, removing scratches and increasing surface gloss. An improved appearance can still leave a card ineligible for a numerical grade.</li>
+<li><strong>N7, Evidence of Cleaning.</strong> Examples include whitening a border or using a solution to lift certain stains. Before agreeing to <a href="/portfolio/#surface-cleaning">surface cleaning</a>, ask what the mark is and how the proposed treatment could affect the finish.</li>
 </ul>
-<p>Before submitting a treated card, read the grading company's current published policies, and be honest about any work done if they ask.</p>
+<p>If a numerical grade is your priority, check the grader’s current rules before anyone works on the card. Ask for a record of any previous work and disclose it when submitting. BGS and CGC set their own standards.</p>
 
 <h2>What we will and won't do</h2>
 <ul>
@@ -242,7 +252,7 @@ dict(
  body2="",
  faq=[
   ("Will restoring my card get it a higher PSA grade?", "No grade can be guaranteed. Grading companies decide independently, and some treatments may lead a card to be marked as altered or not graded. Restoration is best when you want the card itself to look right."),
-  ("Can grading companies detect card pressing?", "Sometimes. Pressing is a grey area: it may or may not be detected, and graders may or may not treat it as alteration. Check the grading company's current policy before submitting a treated card."),
+  ("Can pressing a crease affect PSA grading?", "Yes. PSA lists crease pressing under N5, Altered Stock. If a numerical grade is your goal, review PSA’s current standards before agreeing to treatment."),
   ("Do you trim or recolour cards?", "No. We do not trim, recolour, repaint or add fillers to cards."),
   ("Can you remove a card from a graded slab?", "Yes, with the owner's consent. Removing a card from a slab carries a small risk and ends that grade permanently, so we explain this before doing it."),
  ],
@@ -305,7 +315,7 @@ def article(p, others):
     pair = ""
     if p["pair"]:
         b, a, cap = p["pair"]
-        pair = f'<figure class="bl-fig pair"><img src="{b}" alt="{esc(p["alt"])}" loading="lazy"><img src="{a}" alt="{esc(p["after_alt"])}" loading="lazy"><figcaption>{esc(cap)} Left: before. Right: after. Results vary by card.</figcaption></figure>'
+        pair = f'<figure class="bl-fig pair"><img src="{b}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" loading="lazy"><img src="{a}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["after_alt"])}" loading="lazy"><figcaption>{esc(cap)} Left: before. Right: after. Results vary by card.</figcaption></figure>'
     hero_img = "" if p["pair"] else f'<figure class="bl-fig"><img src="{p["image"]}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" fetchpriority="high"></figure>'
     body = p["body"] + (pair if p.get("pair_after") else "") + p["body2"]
     body = body.replace("WA_LINK", WA)
@@ -332,12 +342,20 @@ def index():
     ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog", "name": "Cardboard Clinic Blog",
            "url": url, "publisher": org(), "inLanguage": "en-SG", "isPartOf": {"@id": SITE + "/#website"},
            "blogPost": [{"@type": "BlogPosting", "@id": f"{url}{p['slug']}/#article", "headline": p["title"],
-                         "url": f"{url}{p['slug']}/", "datePublished": p["published"], "image": SITE + p["image"]} for p in POSTS]}]
-    cards = "".join(f'<a class="bl-card" href="/blog/{p["slug"]}/"><img src="{p["image"]}" alt="{esc(p["alt"])}" loading="lazy"><div><small>{esc(p["kicker"])}</small><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></div></a>' for p in POSTS)
-    return head("Trading Card Care Blog | Cardboard Clinic Singapore",
-                "Guides on fixing dented and creased trading cards, storing cards in Singapore's humidity, and what restoration means for grading.",
+                         "url": f"{url}{p['slug']}/", "datePublished": p["published"], "dateModified": p.get("modified", p["published"]),
+                         "image": SITE + p["image"]} for p in POSTS]}]
+    cards = "".join(f'<a class="bl-card" href="/blog/{p["slug"]}/"><img src="{p["image"]}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" loading="lazy"><div><small>{esc(p["kicker"])}</small><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></div></a>' for p in POSTS)
+    return head("Pokémon and Trading Card Care Guides | Cardboard Clinic",
+                "Compare dents, creases and lifted corners, learn how to store trading cards in Singapore’s humidity and check PSA’s rules before considering restoration.",
                 url, "/assets/og-image.jpg", "Illustration of gloved hands cleaning a Pokémon card at the workbench", (1200, 675), ld) + f"""<main class="wrap">
-<section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading.</p></section>
+<section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading.</p>
+<nav class="bl-topics" aria-label="Common card care questions">
+<a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Lifted corners</a>
+<a href="/portfolio/#surface-cleaning">Surface cleaning</a>
+<a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
+<a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
+<a href="/#pricing">Repair costs in SGD</a>
+</nav></section>
 <section class="bl-grid">{cards}</section>
 </main>
 """ + FOOT
