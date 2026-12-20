@@ -841,3 +841,10 @@ label.pick-row{cursor:pointer}
 #faq summary{padding:10px 2px;font-size:16px;font-weight:700;color:#244b46;cursor:pointer}
 #faq details p{margin:0;padding:0 2px 12px;color:#526d68}
 @media(max-width:720px){#faq .faq{grid-template-columns:1fr}}
+
+/* Published restoration cases on the homepage. */
+.home-portfolio{grid-column:1/-1;margin-top:clamp(28px,4vw,52px)}
+.repair-guides{row-gap:0}
+.home-portfolio:has(.portfolio-grid:empty):has([role="status"][hidden]){display:none}
+.home-portfolio .pf-case{min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){.repair-guides{row-gap:24px}.home-portfolio{margin-top:0}}
