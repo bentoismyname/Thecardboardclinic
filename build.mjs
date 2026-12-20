@@ -7,6 +7,7 @@ for (const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.
 }
 await cp('assets', 'dist/assets', {recursive: true});
 await cp('blog', 'dist/blog', {recursive: true});
+await cp('index-monitor', 'dist/index-monitor', {recursive: true});
 await mkdir('dist/admin', {recursive: true});
 await writeFile('dist/admin/index.html', '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Staff sign in</title><script>location.replace("/#admin")</script><a href="/#admin">Staff sign in</a>');
 

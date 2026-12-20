@@ -5,8 +5,20 @@ const site = 'https://www.thecardboardclinic.com';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const pages = new Map();
+// The owner-only monitor needs public OAuth disclosures outside the search index.
+const monitorDocs = ['index-monitor/', 'index-monitor/privacy/', 'index-monitor/terms/'];
+for (const path of monitorDocs) {
+  const doc = read(path + 'index.html');
+  assert.match(doc, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(doc, /@gmail\.com|<script\b/i);
+  for (const target of monitorDocs) {
+    assert.ok(doc.includes(`href="${site}/${target}"`), `Missing ${target} link in ${path}`);
+  }
+}
+assert.ok(existsSync('dist/index-monitor/monitor.css'));
 for (const file of readdirSync('dist', {recursive: true})) {
   if (!file.endsWith('index.html') || file === 'admin/index.html') continue;
+  if (monitorDocs.some(path => file === path + 'index.html')) continue;
   pages.set(site + '/' + file.slice(0, -'index.html'.length), read(file));
 }
 assert.deepEqual(urls.sort(), [...pages.keys()].sort(), 'Sitemap must list each public page exactly once');
