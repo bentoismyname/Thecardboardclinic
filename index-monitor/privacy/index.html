@@ -23,14 +23,15 @@
   <p>This policy covers the Cardboard Clinic Index Monitor, a private tool that checks the clinic’s website. It covers only the monitor’s handling of Google data.</p>
   <h2>What the monitor reads</h2>
   <p>Google’s read-only permission covers Search Console data for sites the account has verified. The script queries only www.thecardboardclinic.com. It checks seven public URLs and the sitemap for indexing status, crawl problems, Google’s chosen page URLs, warnings and errors.</p>
-  <p>For weekly reporting, the script also reads sitewide Google Search performance by date and search query, including clicks, impressions and average position.</p>
+  <p>For the weekly SEO report, the script reads sitewide totals and performance by date, page and search query from Google Search Console. It reads clicks, impressions and average search position, and calculates click-through rate (CTR) by dividing clicks by impressions.</p>
   <h2>How the monitor uses the data</h2>
-  <p>The script emails the site owner about indexing changes, delays and failed checks. It also sends the owner a weekly comparison of search performance and a list of top queries. It runs on Google Apps Script, calls Google’s APIs and sends mail through Google. It has no access to the contents of the owner’s inbox.</p>
+  <p>The script emails the site owner about indexing changes, delays and failed checks. Its weekly report compares search performance across two weeks and lists the top-performing pages and queries.</p>
+  <p>Rules in Google Apps Script use changes in average position, impressions and CTR to suggest improvements. The script sends the report and recommendations only to the site owner through Google. It has no access to the contents of the owner’s inbox.</p>
   <p>The monitor does not sell Google user data, use it for advertising or share it with other recipients. Its use of Google API data follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
   <h2>Storage and deletion</h2>
   <p>The script keeps the latest successful indexing summary in private script properties. It stores the date, page URLs, indexing history flags, current issues and sitemap counts. A successful check replaces that summary and clears any record of a monitoring interruption.</p>
-  <p>To prevent duplicate weekly emails, the script stores only the latest send date and reporting end date for the weekly report. It processes search queries and performance figures in memory and includes them in the owner’s email. Google may retain execution logs and emails separately.</p>
-  <p>The owner can remove either time trigger, delete the stored properties in Apps Script, revoke access in <a href="https://myaccount.google.com/connections">Google Account connections</a> and delete reports and alerts from their mailbox.</p>
+  <p>To prevent duplicate reports, the script records whether it has sent the first report with data, the latest send date and the reporting period’s end date. It processes page and query performance in memory. It does not save the report’s figures, queries or recommendations in script properties. Google may retain execution logs and emails separately.</p>
+  <p>The owner can remove scheduled triggers, delete the stored properties in Apps Script, revoke access in <a href="https://myaccount.google.com/connections">Google Account connections</a> and delete reports and alerts from their mailbox.</p>
 </main>
 <footer>
   <p>Questions about the monitor or its data? <a href="https://www.thecardboardclinic.com/">Contact Cardboard Clinic</a> through the website.</p>
