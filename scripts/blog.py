@@ -12,28 +12,24 @@ dict(
  slug="can-a-dented-pokemon-card-be-fixed",
  title="Can a Dented Pokémon Card Be Fixed?",
  published="2026-11-27",
- modified="2026-12-20",
- seo_title="Can a Dented Pokémon Card Be Fixed? | Cardboard Clinic",
- desc="See a Pokémon card before and after dent reduction. Learn which pressure marks can improve, why deep dents may stay and how to photograph the damage.",
+ modified="2026-12-21",
+ seo_title="Can a Dented Pokémon Card Be Fixed? Before & After",
+ desc="See a Pokémon card before and after dent repair. Learn how to spot a lifted corner and estimate the cost of dent reduction in Singapore.",
  kicker="Dents",
  image="/assets/cases/case-02-before.webp",
  alt="Dent near the edge of a Pokémon card before treatment",
  size=(534, 788),
  after_alt="Same Pokémon card edge after dent reduction",
- pair=("/assets/cases/case-02-before.webp", "/assets/cases/case-02-after.webp", "A real customer card with an edge dent, before and after treatment at Cardboard Clinic."),
+ after_image="/assets/cases/case-02-after.webp",
+ caption="Look just below the small ® beside the yellow lettering. The dark line in the blue area is less visible after dent reduction on this card.",
+ lede="A shallow dent in a Pokémon card can often be made less visible. A deep impact can break the paper fibres and leave a lasting mark. To see the shape of the dent, keep the card still and move a lamp to one side.",
  body="""
-<p class="bl-lede">A shallow dent in a Pokémon card can often be made less visible. If the pressure broke the paper fibres, a mark may remain. Tilt the card under a lamp and look at the dent from the side. That’s the angle we’d like to see in your photo.</p>
-
-<h2>What a dent really is</h2>
-<p>A trading card is not a single sheet. It is several thin layers pressed together: a protective coating, the printed front, paper stock, a dark core layer and the printed back. When something presses into the card, such as a fingernail, the edge of a toploader or a heavy box, the paper fibres in those layers are squashed together. The ink and coating usually stay intact, but the surface now has a low spot that catches the light.</p>
-<p>That is why a dent can look terrible under a lamp and almost disappear when you tilt the card. It is a change in shape, not missing material, and that is exactly why it can often be improved.</p>
-
-<h3>The common types</h3>
+<h2>Is it a dent, a crease or a surface mark?</h2>
+<p>Watch how the shadow changes as you move the light. Check both sides of the card without pressing on the mark.</p>
 <ul>
-<li><strong>Surface indents:</strong> small pressure marks on the face, often from writing on something placed on top of the card.</li>
-<li><strong>Edge dings:</strong> a dent along an edge, usually from the card being knocked or pushed into a sleeve or toploader.</li>
-<li><strong>Corner dents:</strong> a corner pushed in or bent slightly, often with the layers starting to lift.</li>
-<li><strong>Roller or print lines:</strong> lines from the factory. These are not damage and usually cannot be changed.</li>
+<li><strong>A small dip</strong> with a shadow at one edge suggests a dent. Look along the border for a second mark where the card may have taken a knock.</li>
+<li><strong>A narrow ridge</strong> running across the card may be a <a href="/blog/creased-trading-card-repair/">crease or fold</a>. Check whether the line also shows on the back.</li>
+<li><strong>A cloudy patch</strong> on a flat surface could be residue or wear. See <a href="/pokemon-card-cleaning-singapore/">which marks may respond to cleaning</a> before trying to rub it off.</li>
 </ul>
 
 <h2 id="corner-repair">Can a lifted Pokémon card corner be repaired?</h2>
@@ -41,42 +37,27 @@ dict(
 <p>We can assess whether a lifted edge could sit flatter. If the print is missing, flattening the corner won’t restore the colour. If a line runs in from the corner and shows through on the back, check the <a href="/blog/creased-trading-card-repair/">examples of a folded or creased card</a>.</p>
 <div class="bl-note"><strong>For a corner assessment</strong> send a close-up looking along the edge and a second photo from above. Keep the card supported. If the corner catches in a sleeve, stop before pulling it through.</div>
 
-<h2>Why home fixes are risky</h2>
-<p>You will find plenty of videos showing cards being steamed, put in the fridge, ironed or left under a pile of books. Some of them work on some cards. Many of them quietly cause new problems, especially in Singapore's humidity.</p>
-<ul>
-<li><strong>Water and steam</strong> can leave tide marks, cloud the surface coating or make the layers swell unevenly, which turns a small dent into a wavy card.</li>
-<li><strong>Heat</strong> can soften the coating and the holofoil. On holo and full-art cards that can mean a change in texture that is far more obvious than the original dent.</li>
-<li><strong>Heavy books</strong> spread pressure unevenly. The dent may soften, but the card can pick up a curl or new marks from the book's surface.</li>
-<li><strong>Too much at once.</strong> Most damage happens when someone tries several fixes in a row on the same card.</li>
-</ul>
-<p>If a card is worth more to you than a few dollars, it is worth getting an opinion before trying anything.</p>
+<h2>Can I press out a card dent at home?</h2>
+<p>A stack of books puts pressure on the whole card, including the raised edges around a dent. Steam can leave water marks, and heat can damage the finish on a foil card. Keep the card supported while you photograph it and avoid pressing the dent with a fingernail.</p>
+<p>Compare the outline of your dent with this <a href="/portfolio/#edge-dent">edge dent before and after treatment</a>. A similar shape can still have a different outcome depending on the depth of the impact and the condition of the coating.</p>
 
-<h2>What professional dent reduction can do</h2>
-<p>Professional dent reduction works with the card rather than against it: controlled moisture, gentle and even pressure, and plenty of time, with the card checked at every stage. The goal is to let the squashed fibres relax back toward their original shape without marking the surface or changing the card.</p>
-""",
- pair_after=True,
- body2="""
-<p>What to expect, honestly:</p>
-<ul>
-<li><strong>Reduced, not erased.</strong> Most dents can be made much less visible. Some disappear to the eye. Deep dents with broken fibres usually leave a trace.</li>
-<li><strong>Every card is different.</strong> Card stock, coating, holofoil and the age of the dent all change the result, which is why we look at photos first.</li>
-<li><strong>Time matters.</strong> Good results come from slow, controlled work, not a quick press.</li>
-</ul>
-<p>Compare the <a href="/portfolio/#edge-dent">edge dent before and after treatment</a> with the outline of your own card.</p>
+<h2 id="repair-cost">How much does Pokémon card dent repair cost in Singapore?</h2>
+<p>Check the <a href="/pokemon-card-restoration-singapore/#prices">starting rate for dent reduction</a>. For a closer estimate, enter the card’s current ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Dent / Indent Reduction</strong>.</p>
+<p>If the same knock left a dent and a lifted corner, send a photo showing both marks together. We’ll check whether the corner needs separate work before quoting.</p>
 
 <div class="bl-note"><strong>Thinking about grading?</strong> Grading companies make their own decisions, and some treatments may lead a grader to treat a card as altered. Read <a href="/blog/card-restoration-and-grading/">our guide to restoration and grading</a> before you decide, and ask us about your specific card.</div>
 
-<h2>How to get your dented card assessed</h2>
+<h2 id="assessment">How to photograph a dent for assessment</h2>
 <ol>
-<li>Take clear photos of the front and the back, plus a close-up of the dent with a light coming in from the side so the dent shows up.</li>
-<li><a href="WA_LINK">Send them to us on WhatsApp</a>. The first photo assessment is free.</li>
-<li>We tell you honestly whether treatment is likely to help, and give you a clear price before any work starts. Review our <a href="/pokemon-card-restoration-singapore/">restoration options in Singapore</a>. For an estimate, enter the card’s ungraded value in the <a href="/#pricing">repair cost calculator</a> and choose dent reduction or corner lift reduction.</li>
+<li>Take one full photo of the front and one of the back in even light.</li>
+<li>Move the lamp to the side until the dip casts a shadow. Take a close-up that includes the nearest edge or a recognisable part of the artwork.</li>
+<li><a href="WA_LINK">Send the photos on WhatsApp</a> for a free assessment. Include the card’s ungraded value if you know it. We’ll explain what could improve and confirm the price before work starts.</li>
 </ol>
 """,
  faq=[
   ("Can a dent in a Pokémon card be completely removed?", "Sometimes it becomes invisible to the eye, but more often it is reduced rather than erased. Deep dents where the paper fibres have broken usually leave a trace. We tell you what is realistic from photos before any work starts."),
   ("Is it safe to fix a card dent at home?", "Home methods such as steam, heat or heavy books can work on some cards, but they often cause water marks, coating damage or warping, especially in humid weather. If the card matters to you, get an opinion first."),
-  ("How much does card dent repair cost in Singapore?", "Dent reduction has a set starting price, and structural work is scaled to the card's current ungraded value. You can see the starting prices and an estimate calculator on our pricing page, and we confirm a clear price before any work."),
+  ("How much does card dent repair cost in Singapore?", "The estimate depends on the card’s current ungraded value. Check the dent reduction rate on our restoration page, then use the homepage calculator to estimate the cost in Singapore dollars."),
   ("Will fixing a dent help my card get a better grade?", "No grade is ever guaranteed. Grading companies decide independently, and some treatments may lead a card to be treated as altered. We explain the possible grading implications for your card before you agree to anything."),
  ],
 ),
@@ -84,59 +65,44 @@ dict(
  slug="creased-trading-card-repair",
  title="Can You Fix a Creased Pokémon Card?",
  published="2026-11-27",
- modified="2026-12-20",
- seo_title="Pokémon Card Crease Repair | Cardboard Clinic Singapore",
- desc="Compare a Pokémon card before and after crease reduction. Learn how to spot a surface crease, a hard fold and whitening from cracked ink.",
+ modified="2026-12-21",
+ seo_title="Can You Fix a Creased Pokémon Card? Before & After",
+ desc="Compare a Pokémon card before and after crease repair. See why a white line may remain and when to ask about minor or complex repairs in Singapore.",
  kicker="Creases",
  image="/assets/cases/case-03-before.webp",
  alt="Fine crease below the Pokémon logo before treatment",
  size=(534, 788),
  after_alt="Same area below the Pokémon logo after crease reduction",
- pair=("/assets/cases/case-03-before.webp", "/assets/cases/case-03-after.webp", "A real customer card with a surface crease, before and after treatment at Cardboard Clinic."),
+ after_image="/assets/cases/case-03-after.webp",
+ caption="Follow the bottom of the Pokémon logo in both photos. The fine crease beneath it catches less light after treatment. A trace may still show at another angle.",
+ lede="A light surface crease can often be softened. A hard fold usually leaves a line. If you see white where the print has cracked, flattening the card won’t bring that colour back.",
  body="""
-<p class="bl-lede">A light surface crease can often be softened. A hard fold usually leaves a line, especially if the ink has cracked. Look closely at the colour along the crease. If you see white where there used to be print, flattening the card won’t bring that colour back.</p>
-
-<h2>Dent or crease?</h2>
-<p>A dent is a low spot where the paper has been squashed. A crease is a line where the card has been folded, even slightly, so the layers have been bent past the point where they spring back. Hold the card at an angle to a light. A dent looks like a soft dip. A crease looks like a line, often with a ridge on one side and a valley on the other.</p>
+<h2>Is the line a crease or a dent?</h2>
+<p>Shine a light across the surface. A crease often has a ridge on one side of the line and a dip on the other. If you see a single low spot, compare it with <a href="/blog/can-a-dented-pokemon-card-be-fixed/">a dented Pokémon card</a>. Avoid running a finger along the mark.</p>
 
 <h2>The four kinds of crease</h2>
 <h3>1. Light surface creases</h3>
-<p>A faint line you mostly see under a light, with the coating and ink intact. These usually respond well to treatment and can often be made very hard to see.</p>
+<p>The line shows mainly under angled light and the print looks intact. Reducing the ridge can soften the shadow, as in the <a href="/portfolio/#surface-crease">surface crease example</a>.</p>
 <h3>2. Hard creases</h3>
-<p>A clear fold line you can see straight on and feel with a finger. These can usually be flattened and softened a lot, but the line rarely vanishes completely, because the fibres along the fold have been broken.</p>
+<p>You can see the fold straight on, sometimes on both faces of the card. Even if the ridge sits flatter after treatment, a line may remain where the paper fibres broke.</p>
 <h3>3. Creases with whitening or cracked ink</h3>
 <p>When a fold is sharp enough, the ink and coating crack and the white paper underneath shows through as a thin line. Flattening the crease can make it much less obvious, but the missing ink does not grow back. We will not repaint or recolour a card to hide it.</p>
 <h3>4. Layer separation</h3>
-<p>Bad folds and corner damage can split the card's layers apart, so the edge looks thick or the corner feels soft. This needs specialist work and an honest conversation about the likely result before anything is done.</p>
-""",
- pair_after=True,
- body2="""
-<h2>How to read the before-and-after photos</h2>
-<p>On the card above, use the logo as a reference point. Look just below it in both photos. The change to look for is how sharply the light picks out the line. A repair can soften that ridge while leaving a trace you can still see at another angle.</p>
-<p>For your own card, take a straight-on photo, then move the light to one side and take another from the same distance. Include the back of the card. If the line is clearly visible on both sides, mention that when you <a href="/#process">request a photo assessment</a>.</p>
+<p>Check the edge where the fold ends. If you see a gap between layers or a corner lifting away, avoid squeezing it shut. Take an edge-on photo so we can assess the split.</p>
 
-<h2>What crease repair actually does</h2>
-<p>Crease reduction uses the same principles as dent work: controlled moisture, careful, even pressure and patience. The aim is to relax the fold and bring the surface back to flat, so light no longer catches the line. It is slow work done in stages, with the card checked throughout.</p>
-<ul>
-<li><strong>What usually improves:</strong> the ridge and valley of the fold, how visible the line is at an angle, and how the card sits in a sleeve or toploader.</li>
-<li><strong>What usually stays:</strong> whitening where ink has cracked off, any colour loss, and a faint trace of a hard fold.</li>
-</ul>
+<h2 id="repair-cost">What does crease repair cost in Singapore?</h2>
+<p>Compare the <a href="/pokemon-card-restoration-singapore/#prices">rates for minor and complex crease reduction</a>. For a fine surface line, enter the card’s ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Minor Crease Reduction</strong>. For a deep fold or split layers, send photos first so we can check which rate applies.</p>
+<p>If you’re planning to submit the card for grading, read <a href="/blog/card-restoration-and-grading/#psa">how PSA treats crease pressing</a> before deciding whether the improvement in appearance is worth the cost.</p>
 
-<h2>Is it worth fixing?</h2>
-<p>That depends on what the card means to you. Some collectors want a favourite card to look and sit right again. Others care mostly about grading, which brings in different questions. Read <a href="/blog/card-restoration-and-grading/">our guide to restoration and grading</a> before you decide.</p>
-<p>A simple rule: if the crease bothers you every time you look at the card, and the photos suggest it is the treatable kind, it is usually worth asking.</p>
-
-<h2>Before you do anything</h2>
-<ul>
-<li>Do not try to bend the card back the other way. That often doubles the damage.</li>
-<li>Do not wet or iron the card.</li>
-<li>Put it in a soft sleeve and a rigid toploader so the crease does not get worse.</li>
-<li>Take photos of the front, the back, and the crease with light from the side, then <a href="WA_LINK">send them to us on WhatsApp</a> for a free first assessment.</li>
-</ul>
-<p>Compare a <a href="/portfolio/#surface-crease">surface crease before and after repair</a>. For an estimate, select minor crease reduction in the <a href="/#pricing">SGD calculator</a>. If the layers have started to separate, ask for a <a href="/pokemon-card-restoration-singapore/">restoration assessment</a> first.</p>
+<h2 id="assessment">How to photograph a crease for assessment</h2>
+<ol>
+<li>Keep the card flat on a clean surface. Avoid bending it back, wetting it or using an iron.</li>
+<li>Photograph the front and back straight on. Take a second close-up with the light coming from one side so the height of the ridge is visible.</li>
+<li><a href="WA_LINK">Send the photos on WhatsApp</a> for a free assessment. Mention whether the line shows on both sides or reaches the edge.</li>
+</ol>
 """,
  faq=[
-  ("Can a creased Pokémon card be fixed?", "Many creases can be softened a lot, and light surface creases can often be made hard to see. Hard creases usually leave a faint trace, and whitening where the ink has cracked cannot be reversed."),
+  ("Can a creased Pokémon card be fixed?", "A light crease may become less visible. A hard fold usually leaves a trace, and any colour lost where the ink cracked will still be missing."),
   ("Can you fix whitening on a crease?", "Flattening the crease can make whitening less obvious, but the missing ink does not come back. We do not repaint or recolour cards to hide it."),
   ("What is the difference between a dent and a crease?", "A dent is a squashed low spot in the paper. A crease is a fold line where the layers have been bent past the point of springing back, often with a ridge and a valley."),
   ("How long does crease repair take?", "It depends on the card and the crease. Treatment is done in stages with time to settle in between. Our queue page on the homepage shows current estimated waiting times."),
@@ -146,17 +112,15 @@ dict(
  slug="store-trading-cards-singapore-humidity",
  title="How to Store Trading Cards in Singapore's Humidity",
  published="2026-11-27",
- modified="2026-12-20",
+ modified="2026-12-21",
  seo_title="How to Store Trading Cards in Singapore’s Humidity",
  desc="Learn why foil cards curl in Singapore’s humidity, how to use sleeves and dry boxes, and what to do if a trading card has already warped.",
  kicker="Storage",
  image="/assets/collector-workbench.webp",
  alt="Illustration of a collector holding a card in a rigid protective holder",
  size=(736, 482),
- pair=None,
+ lede="In Singapore, start with a soft sleeve and a rigid holder, then store your cards somewhere with steady humidity. If your foil cards curl every time you move them between an air-conditioned room and a humid one, the change in moisture may be the reason.",
  body="""
-<p class="bl-lede">In Singapore, start with a soft sleeve and a rigid holder, then store your cards somewhere with steady humidity. If your foil cards curl every time you move them between an air-conditioned room and a humid one, the change in moisture may be the reason.</p>
-
 <h2>Why humidity is the enemy</h2>
 <p>Paper takes in moisture when the air is damp and gives it back when the air is dry. As it does, it swells and shrinks. A trading card is made of several layers that do not all react at the same speed, so when humidity changes, one side of the card moves more than the other and the card curls.</p>
 <ul>
@@ -165,7 +129,11 @@ dict(
 <li><strong>Long-term damp</strong> can lead to musty smells, surface spotting and sleeves sticking to the card.</li>
 </ul>
 
-<h2>The basics: sleeves, toploaders and binders</h2>
+<h2>What if a sleeve sticks to a card?</h2>
+<p>Stop if the sleeve resists or a corner starts to lift. Leave it in place and take one photo straight on and another with light coming from the side. If you can see a cloudy patch, include the edge of the patch in the close-up.</p>
+<p>Send the photos for a <a href="/pokemon-card-cleaning-singapore/">card cleaning assessment in Singapore</a> before peeling the sleeve away or rubbing the surface. A mark on the sleeve, residue on the card and wear to the finish can look similar through plastic.</p>
+
+<h2>Choosing sleeves, toploaders and binders</h2>
 <ul>
 <li>Use a soft <strong>penny sleeve</strong> first, then a <strong>toploader</strong> or semi-rigid holder for anything you care about.</li>
 <li>Choose acid-free, PVC-free sleeves and binder pages. Old PVC pages can leave residue on cards over time.</li>
@@ -190,8 +158,6 @@ dict(
 <p>For a curl, photograph the card edge-on against a straight reference such as the edge of a table. Note whether other foil cards in the same binder have curled, and whether you recently moved the binder between air conditioning and a warmer room. These details help us decide whether to start with storage changes.</p>
 <p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. We assess each card individually. Review the <a href="/pokemon-card-restoration-singapore/">restoration options for warped cards</a> and <a href="/#pricing">estimate the cost of warping treatment</a> using its current ungraded value.</p>
 """,
- pair_after=False,
- body2="",
  faq=[
   ("What humidity should trading cards be stored at?", "Many collectors aim for a moderate, steady level, roughly 45 to 55% relative humidity. Very dry storage can make cards brittle, and very damp storage leads to curl and spotting. Steady matters as much as the number."),
   ("Why do my holo Pokémon cards curl?", "The foil layer reacts to humidity differently from the paper behind it. When the paper swells in humid air and the foil does not, the card bows. Steady, moderately dry storage helps a lot."),
@@ -210,10 +176,8 @@ dict(
  image="/assets/portfolio-hero.webp",
  alt="A card under a digital microscope at the Cardboard Clinic workbench",
  size=(1672, 941),
- pair=None,
+ lede="Repairing a card can change how it looks without improving its grade. A grader may consider some treatments an alteration or decline to grade the card. Before you decide, ask yourself whether you’d still want the repair if the card stayed in your binder.",
  body="""
-<p class="bl-lede">Repairing a card can change how it looks without improving its grade. A grader may consider some treatments an alteration or decline to grade the card. Before you decide, ask yourself whether you’d still want the repair if the card stayed in your binder.</p>
-
 <div class="bl-note">Cardboard Clinic is an independent service. We are not affiliated with PSA, BGS, CGC or any card publisher, and grading companies make their own decisions.</div>
 
 <h2>Repair and grading are different goals</h2>
@@ -248,8 +212,6 @@ dict(
 </ol>
 <p>More reading: <a href="/blog/can-a-dented-pokemon-card-be-fixed/">can a dented card be fixed?</a> and <a href="/blog/creased-trading-card-repair/">what crease repair can and can't do</a>.</p>
 """,
- pair_after=False,
- body2="",
  faq=[
   ("Will restoring my card get it a higher PSA grade?", "No grade can be guaranteed. Grading companies decide independently, and some treatments may lead a card to be marked as altered or not graded. Restoration is best when you want the card itself to look right."),
   ("Can pressing a crease affect PSA grading?", "Yes. PSA lists crease pressing under N5, Altered Stock. If a numerical grade is your goal, review PSA’s current standards before agreeing to treatment."),
@@ -299,10 +261,13 @@ def org():
 
 def article(p, others):
     url = f"{SITE}/blog/{p['slug']}/"
+    images = [SITE + p["image"]]
+    if "after_image" in p:
+        images.append(SITE + p["after_image"])
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
          "@id": url + "#article", "url": url, "isPartOf": {"@id": SITE + "/blog/#blog"},
-         "image": SITE + p["image"], "datePublished": p["published"],
+         "image": images, "datePublished": p["published"],
          "dateModified": p.get("modified", p["published"]), "articleSection": p["kicker"],
          "author": org(), "publisher": org(), "mainEntityOfPage": url, "inLanguage": "en-SG"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -312,16 +277,20 @@ def article(p, others):
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]},
     ]
-    pair = ""
-    if p["pair"]:
-        b, a, cap = p["pair"]
-        pair = f'<figure class="bl-fig pair"><img src="{b}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" loading="lazy"><img src="{a}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["after_alt"])}" loading="lazy"><figcaption>{esc(cap)} Left: before. Right: after. Results vary by card.</figcaption></figure>'
-    hero_img = "" if p["pair"] else f'<figure class="bl-fig"><img src="{p["image"]}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" fetchpriority="high"></figure>'
-    body = p["body"] + (pair if p.get("pair_after") else "") + p["body2"]
-    body = body.replace("WA_LINK", WA)
+    width, height = p["size"]
+    first = f'<img src="{p["image"]}" width="{width}" height="{height}" alt="{esc(p["alt"])}" fetchpriority="high">'
+    if "after_image" in p:
+        hero_img = f"""<figure class="bl-fig pair" id="before-after">
+<div><span>Before</span>{first}</div>
+<div><span>After</span><img src="{p['after_image']}" width="{width}" height="{height}" alt="{esc(p['after_alt'])}"></div>
+<figcaption>{esc(p['caption'])} Results vary by card.</figcaption>
+</figure>"""
+    else:
+        hero_img = f'<figure class="bl-fig">{first}</figure>'
+    body = p["body"].replace("WA_LINK", WA)
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
     more = "".join(f'<li><a href="/blog/{o["slug"]}/">{esc(o["title"])}</a></li>' for o in others)
-    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    words = len(p["lede"].split()) + len(re.sub(r"<[^>]+>", " ", body).split())
     display_date = p.get("modified", p["published"])
     date_label = "Updated " if display_date != p["published"] else ""
     formatted_date = date.fromisoformat(display_date).strftime("%d %b %Y")
@@ -329,8 +298,10 @@ def article(p, others):
 <p class="bl-crumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › {esc(p['kicker'])}</p>
 <span class="bl-eyebrow">{esc(p['kicker'])}</span>
 <h1>{esc(p['title'])}</h1>
-<p class="bl-meta">By Cardboard Clinic · {date_label}<time datetime="{display_date}">{formatted_date}</time> · {max(3, round(words/220))} min read</p>
-{hero_img}{body}
+<p class="bl-meta">By Cardboard Clinic · {date_label}<time datetime="{display_date}">{formatted_date}</time> · <span>{max(3, round(words/220))} min read</span></p>
+<p class="bl-lede">{esc(p['lede'])}</p>
+{hero_img}
+{body}
 <section class="bl-faq"><h2>Common questions</h2>{faq}</section>
 <section class="bl-cta"><h2>Got a card that needs some help?</h2><p>Send clear photos of the front, back and the problem area. The first photo assessment is free, and you get a clear price before any work starts.</p><a class="bl-btn" href="{WA}">WhatsApp us · 9822 1113</a><a class="bl-btn alt" href="/#pricing">See prices</a></section>
 <section class="bl-more"><h2>More from the blog</h2><ul>{more}</ul></section>
@@ -345,6 +316,7 @@ def index():
                          "url": f"{url}{p['slug']}/", "datePublished": p["published"], "dateModified": p.get("modified", p["published"]),
                          "image": SITE + p["image"]} for p in POSTS]}]
     cards = "".join(f'<a class="bl-card" href="/blog/{p["slug"]}/"><img src="{p["image"]}" width="{p["size"][0]}" height="{p["size"][1]}" alt="{esc(p["alt"])}" loading="lazy"><div><small>{esc(p["kicker"])}</small><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></div></a>' for p in POSTS)
+    cards = cards.replace('loading="lazy"', 'fetchpriority="high"', 1)
     return head("Pokémon and Trading Card Care Guides | Cardboard Clinic",
                 "Compare dents, creases and lifted corners, learn how to store trading cards in Singapore’s humidity and check PSA’s rules before considering restoration.",
                 url, "/assets/og-image.jpg", "Illustration of gloved hands cleaning a Pokémon card at the workbench", (1200, 675), ld) + f"""<main class="wrap">

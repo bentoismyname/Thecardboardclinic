@@ -780,6 +780,8 @@ label.pick-row{cursor:pointer}
 }
 .hero h1{color:var(--ink) !important;font-size:clamp(40px,5.4vw,76px);font-weight:900 !important;line-height:1.06;text-wrap:balance}
 .hero p{color:#526d68;font-size:17px;line-height:1.75}
+.hero-copy p a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hero-copy p a:hover,.hero-copy p a:focus-visible{text-decoration-thickness:2px}
 .hero-photo{min-height:0;padding-bottom:0;align-self:center}
 .hero-photo>img{position:static;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px !important}
 .hero-foot{font-size:13px;gap:8px 16px}

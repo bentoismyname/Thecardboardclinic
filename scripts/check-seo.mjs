@@ -27,6 +27,7 @@ assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/\s*$/m);
 assert.match(read('admin/index.html'), /name="robots" content="noindex/);
 
 const titles = new Set(), descriptions = new Set();
+const services = new Map();
 for (const [url, html] of pages) {
   function one(pattern) {
     const matches = [...html.matchAll(pattern)];
@@ -68,8 +69,9 @@ for (const [url, html] of pages) {
   }[path] || ['BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+  if (types.has('Service')) services.set(url, schemas.find(s => s['@type'] === 'Service'));
   if (types.has('WebPage') && types.has('Service')) {
-    const service = schemas.find(s => s['@type'] === 'Service');
+    const service = services.get(url);
     assert.equal(service.url, url);
     assert.equal(service.areaServed.name, 'Singapore');
     assert.equal(service.provider['@id'], site + '/#business');
@@ -87,6 +89,18 @@ for (const [url, html] of pages) {
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${post.dateModified}</lastmod>`), url);
     assert.ok(html.includes(`<time datetime="${post.dateModified}">`), url);
     assert.ok(post.dateModified >= post.datePublished, url);
+    const figure = one(/<figure class="bl-fig[^"]*"[^>]*>([\s\S]*?)<\/figure>/g);
+    const photos = [...figure.matchAll(/<img src="([^"]+)"/g)].map(([, src]) => site + src);
+    assert.deepEqual(post.image, photos, url);
+    assert.equal(photos[0], meta('og:image'));
+    assert.doesNotMatch(figure, /loading="lazy"/);
+    if (['/blog/can-a-dented-pokemon-card-be-fixed/', '/blog/creased-trading-card-repair/'].includes(path)) {
+      assert.equal(new Set(photos).size, 2);
+      assert.match(figure, />Before<[\s\S]*>After</);
+      assert.ok(html.indexOf(figure) < html.indexOf('<h2'), url);
+      assert.ok(html.includes('href="/pokemon-card-restoration-singapore/#prices"'), url);
+      assert.ok(html.includes('href="/#pricing"'), url);
+    }
   }
 
   const base = new URL(html.match(/<base href="([^"]+)"/)?.[1] || url, url);
@@ -101,6 +115,19 @@ for (const [url, html] of pages) {
       assert.ok(page || (target.pathname.includes('.') && existsSync('dist' + target.pathname)), `${url} → ${ref}`);
     }
   }
+}
+const home = pages.get(site + '/');
+const hero = home.match(/<div class="hero-copy">([\s\S]*?)<\/section>/)[1];
+const related = services.get(site + '/').isRelatedTo;
+for (const [url, service] of services) {
+  if (url === site + '/') continue;
+  assert.ok(hero.includes(`href="${new URL(url).pathname}"`), url);
+  const reference = related.find(s => s.url === url);
+  assert.equal(reference?.['@id'], service['@id'], url);
+  assert.equal(reference?.name, service.name, url);
+}
+for (const view of ['admin', 'portal', 'privacy', 'terms', 'portfolio']) {
+  assert.ok(home.includes(`<section id="${view}View" data-nosnippet`), view);
 }
 const portfolio = pages.get(site + '/portfolio/');
 assert.match(portfolio, /<main id="portfolioView"/);

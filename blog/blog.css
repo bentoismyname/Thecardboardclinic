@@ -36,16 +36,20 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
 .bl-crumb{font-size:14px;color:var(--muted);margin-bottom:22px}
 .bl-crumb a{color:var(--muted)}
 .bl-art h1{font-size:clamp(32px,4.6vw,48px);margin:12px 0 14px;text-wrap:balance}
-.bl-meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.bl-meta{font-size:14px;color:var(--muted);margin-bottom:28px;text-wrap:balance}
+.bl-meta time,.bl-meta span{white-space:nowrap}
 .bl-lede{font-size:19px;color:var(--ink2)}
 .bl-art h2{font-size:28px;margin:46px 0 12px}
 .bl-art h3{font-size:20px;margin:30px 0 8px}
 .bl-art ul,.bl-art ol{padding-left:22px}
 .bl-art li{margin:6px 0}
+.bl-art p a[href="/#pricing"]{white-space:nowrap}
 .bl-fig{margin:30px 0}
 .bl-fig img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
-.bl-fig.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bl-fig figcaption{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:8px}
+.bl-fig.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bl-fig.pair span{display:block;background:var(--ink2);padding:6px 12px;color:white;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bl-fig.pair div+div span{background:var(--ink)}
+.bl-fig figcaption{grid-column:1/-1;font-size:15px;color:var(--text);margin-top:4px;line-height:1.6}
 .bl-note{background:#eef5f0;border-left:3px solid var(--accent);padding:16px 20px;margin:28px 0;font-size:15px}
 .bl-faq{margin-top:50px;border-top:1px solid var(--line);padding-top:10px}
 .bl-faq details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -67,7 +71,12 @@ h1,h2,h3{font-family:Nunito,'Trebuchet MS',sans-serif;color:var(--ink2);letter-s
  .bl-nav{gap:14px}.bl-nav a{font-size:14px}.bl-nav .bl-hide{display:none}
  .bl-head img{height:36px}
  .bl-hero{padding:40px 0 16px}
- .bl-fig.pair{grid-template-columns:1fr 1fr;gap:8px}
+ .bl-art{padding-top:24px}
+ .bl-crumb{margin:0 0 16px}
+ .bl-art>.bl-eyebrow{display:none}
+ .bl-meta{font-size:13px;margin:12px 0 18px}
+ .bl-lede{font-size:18px;line-height:1.6}
+ .bl-fig.pair{gap:8px;margin:22px 0}
 }
 
 .bl-fig.pair img{aspect-ratio:534/788;object-fit:cover}

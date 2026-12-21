@@ -161,7 +161,35 @@ function renderReviews(){
   const published=reviews.filter(review=>review.is_published);
   $('#reviewList').innerHTML=published.length?published.map(review=>`<article class="review-card"><span class="eyebrow">Collector review</span><p class="quote">“${esc(review.review_text)}”</p><strong>${esc(review.display_name)}</strong><small>${esc(review.review_source||'Previously received review')}</small></article>`).join(''):`<div class="review-placeholder"><strong>Collector feedback will appear here.</strong></div>`;
 }
-function route(){const defaultView=/^\/portfolio\/?$/.test(location.pathname)?'portfolio':'home';const hash=location.hash.replace('#','')||defaultView;const view=['portal','admin','portfolio','privacy','terms'].includes(hash)?hash:'public';['public','portal','admin','portfolio','privacy','terms'].forEach(k=>$(`#${k}View`).hidden=k!==view);$('#navlinks').classList.remove('open');$('#mobileNav').setAttribute('aria-expanded','false');if(view==='portal')renderPortal();if(view==='admin')renderAdmin();if(view==='portfolio')refreshPublishedPortfolio();if(view==='public')refreshPublishedPortfolio(true);if(view!=='public'||hash==='home')window.scrollTo({top:0,behavior:'instant'});else setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth'}),50)}
+// Loading the portfolio inserts cards above both the homepage prices and the gallery examples.
+// Re-align the destination only if the visitor hasn't started navigating or scrolling elsewhere.
+async function loadPortfolioAtAnchor(preview,target){
+  if(!target)return refreshPublishedPortfolio(preview);
+  const visit=new AbortController();
+  for(const event of ['wheel','touchstart','keydown','pointerdown','hashchange']){
+    window.addEventListener(event,()=>visit.abort(),{passive:true,signal:visit.signal});
+  }
+  try{
+    await refreshPublishedPortfolio(preview);
+    if(!visit.signal.aborted)target.scrollIntoView({behavior:'instant'});
+  }finally{visit.abort()}
+}
+function route(){
+  const defaultView=/^\/portfolio\/?$/.test(location.pathname)?'portfolio':'home';
+  const hash=location.hash.slice(1)||defaultView;
+  const view=['portal','admin','portfolio','privacy','terms'].includes(hash)?hash:'public';
+  ['public','portal','admin','portfolio','privacy','terms'].forEach(k=>$(`#${k}View`).hidden=k!==view);
+  $('#navlinks').classList.remove('open');
+  $('#mobileNav').setAttribute('aria-expanded','false');
+  if(view==='portal')renderPortal();
+  if(view==='admin')renderAdmin();
+  if(view==='portfolio')refreshPublishedPortfolio();
+  if(view==='public'){
+    const target=hash==='home'?null:document.getElementById(hash);
+    loadPortfolioAtAnchor(true,target?.closest('#publicView')?target:null);
+  }
+  if(view!=='public'||hash==='home')window.scrollTo({top:0,behavior:'instant'});
+}
 const realEmail=()=>LIVE?String(user?.email||'').toLowerCase():String(demoActor?.email||'').toLowerCase();
 let authMode='signin';
 function authField(label,name,type,auto,min){return `<label class="au-field"><span>${label}</span><input name="${name}" type="${type}" autocomplete="${auto}" required ${min?`minlength="${min}"`:''} placeholder="${label}"></label>`}
@@ -458,18 +486,8 @@ async function init(){
   $('#mobileNav').addEventListener('click',()=>{const x=$('#navlinks');x.classList.toggle('open');$('#mobileNav').setAttribute('aria-expanded',String(x.classList.contains('open')))});
   // The standalone portfolio shares navigation and published cases only.
   if ($('main#portfolioView')) {
-    // Published cases load above the examples, moving fragment destinations.
     const target=document.getElementById(location.hash.slice(1));
-    if(!target?.matches('.pf-case'))return refreshPublishedPortfolio();
-    const visit=new AbortController();
-    for(const event of ['wheel','touchstart','keydown','pointerdown','hashchange']){
-      window.addEventListener(event,()=>visit.abort(),{passive:true,signal:visit.signal});
-    }
-    try{
-      await refreshPublishedPortfolio();
-      if(!visit.signal.aborted)target.scrollIntoView({behavior:'instant'});
-    }finally{visit.abort()}
-    return;
+    return loadPortfolioAtAnchor(false,target?.matches('.pf-case')?target:null);
   }
   bind();
 if(LIVE){await loadLive();db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{if(ev==='PASSWORD_RECOVERY'){authMode='newpass';location.hash='#portal';route();renderPortal()}else if(ev==='SIGNED_OUT'){user=null;isStaff=false;cases=[];renderPortal();renderAdmin()}else if(ev==='SIGNED_IN'&&s?.user&&s.user.id!==user?.id){user=s.user;await checkStaff();await refreshCases();route()}},0)})}else renderPublic();

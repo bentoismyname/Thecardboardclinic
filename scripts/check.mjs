@@ -6,7 +6,7 @@ new vm.Script(source);
 const nodes=new Map();const document={querySelector(sel){if(!nodes.has(sel))nodes.set(sel,{innerHTML:'',textContent:''});return nodes.get(sel);},querySelectorAll(){return []}};
 const context={window:{},document,console,crypto:{randomUUID:()=> 'test-id'},localStorage:{getItem:()=>null,setItem(){}},FormData:class{constructor(form){this.fields=form.fields}get(key){return this.fields[key]??null}has(key){return !!this.fields[key]}}};
 vm.createContext(context);
-vm.runInContext(source.replace("init().catch(e=>", "window.test={priceFor,estimateTreatments,repairCostExample,applyRates:x=>prices=x,getRates:()=>prices,scopeSnapshot,caseConsent,consentReady,renderRestoredCount,updateCase,setCases:x=>cases=x,setConsents:x=>consents=x};return;init().catch(e=>"),context);
+vm.runInContext(source.replace("init().catch(e=>", "window.test={loadPortfolioAtAnchor,priceFor,estimateTreatments,repairCostExample,applyRates:x=>prices=x,getRates:()=>prices,scopeSnapshot,caseConsent,consentReady,renderRestoredCount,updateCase,setCases:x=>cases=x,setConsents:x=>consents=x};return;init().catch(e=>"),context);
 const t=context.window.test;
 assert.equal(t.priceFor('dent',199.99),50);assert.equal(t.priceFor('dent',200),60);assert.equal(t.priceFor('dent',1000),75);assert.equal(t.priceFor('dent',5000),null);assert.equal(t.priceFor('surface',10000),25);assert.equal(t.estimateTreatments(['surface','dent'],1000),100);
 // The worked example follows active staff prices and never quotes an inactive treatment.
@@ -29,4 +29,23 @@ t.setConsents([agreement]);assert.equal(t.consentReady(card),true);assert.equal(
 t.setConsents([]);await assert.rejects(t.updateCase({dataset:{id:'c1'},fields:{stage:'7',quote_status:'issued',market_value:'1000',quote_amount:'75',quote_notes:''}}),/signed and staff-verified consent/);
 for(const file of ['index.html','brand.css','assets/logo.png','assets/icon.png','assets/collector-workbench.webp'])assert.ok(fs.existsSync(file),file);
 assert.ok(!fs.readFileSync('index.html','utf8').includes('By The Cardboard Collective'));
-console.log('Passed: script syntax, pricing boundaries, flat-rate exclusion, unique card counter, consent scope and treatment gate, brand assets.');
+// A deep link should follow the inserted cases unless the visitor has moved on.
+const events=new EventTarget();
+context.AbortController=AbortController;
+context.window.addEventListener=events.addEventListener.bind(events);
+const gallery={querySelectorAll:()=>[],insertAdjacentHTML(){}};
+nodes.set('#homePortfolioCases',gallery);
+nodes.set('#portfolioView .pf-published',gallery);
+let movements=0;
+const target={scrollIntoView:()=>movements++};
+await t.loadPortfolioAtAnchor(true,target);
+assert.equal(movements,1);
+for(const event of ['wheel','touchstart','keydown','pointerdown','hashchange']){
+  const pending=t.loadPortfolioAtAnchor(true,target);
+  events.dispatchEvent(new Event(event));
+  await pending;
+  assert.equal(movements,1,event);
+}
+await t.loadPortfolioAtAnchor(false,target);
+assert.equal(movements,2);
+console.log('Passed: script syntax, gallery and homepage anchors, pricing boundaries, flat-rate exclusion, unique card counter, consent scope and treatment gate, brand assets.');
