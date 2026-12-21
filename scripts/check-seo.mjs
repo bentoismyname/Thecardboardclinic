@@ -6,6 +6,8 @@ const guide = '/pokemon-card-repair-cost-singapore/';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const pages = new Map();
+const studies = JSON.parse(readFileSync('scripts/case-studies.json','utf8'));
+const bucket = read('index.html').match(/supabaseUrl:"(https:\/\/[a-z0-9]+\.supabase\.co)"/)[1]+'/storage/v1/object/public/portfolio-public/';
 // The owner-only monitor needs public OAuth disclosures outside the search index.
 const monitorDocs = ['index-monitor/', 'index-monitor/privacy/', 'index-monitor/terms/'];
 for (const path of monitorDocs) {
@@ -50,8 +52,13 @@ for (const [url, html] of pages) {
   assert.equal(meta('og:image'), meta('twitter:image'));
   assert.equal(meta('og:image:alt'), meta('twitter:image:alt'));
   const image = new URL(meta('og:image'));
-  assert.equal(image.origin, site);
-  assert.ok(existsSync('dist' + image.pathname), image.href);
+  const study = studies.find(s => url === site+'/portfolio/'+s.slug+'/');
+  if (study && image.origin !== site) {
+    assert.equal(image.href, bucket + study.photos[0][0]);
+  } else {
+    assert.equal(image.origin, site);
+    assert.ok(existsSync('dist' + image.pathname), image.href);
+  }
 
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(([, data]) => {
@@ -68,9 +75,31 @@ for (const [url, html] of pages) {
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     [guide]: ['WebPage','BreadcrumbList'],
     '/blog/': ['Blog']
-  }[path] || ['BlogPosting', 'BreadcrumbList'];
+  }[path] || [study ? 'Article' : 'BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
-  assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+  assert.equal(meta('og:type'), types.has('BlogPosting') || types.has('Article') ? 'article' : 'website');
+  if (study) {
+    const article = schemas.find(schema => schema['@type'] === 'Article');
+    const photos = [...html.matchAll(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)" fetchpriority="high">/g)];
+    assert.equal(article.url,url);
+    assert.equal(article.isPartOf['@id'],site+'/portfolio/#gallery');
+    assert.equal(article.datePublished,meta('article:published_time'));
+    assert.equal(article.contentLocation.name,'Singapore');
+    assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${article.dateModified}</lastmod>`));
+    assert.ok(pages.get(site+'/portfolio/').includes(`href="${path}"`));
+    assert.equal(photos.length,2);
+    assert.equal(article.image.length,2);
+    for (const [i,[file,width,height,alt]] of study.photos.entries()) {
+      const src=file.startsWith('/')?file:bucket+file;
+      assert.ok(file.endsWith(i?'-after.webp':'-before.webp') || file.endsWith(i?'-after.jpg':'-before.jpg'));
+      assert.deepEqual(photos[i].slice(1),[src,String(width),String(height),alt]);
+      assert.equal(article.image[i].contentUrl,new URL(src,site).href);
+      assert.ok(html.includes(`href="${src}" class="study-photo"`));
+    }
+    assert.equal(article.image[0].contentUrl,image.href);
+    assert.ok(html.includes('href="https://wa.me/6598221113?text=') && html.includes(`href="${guide}"`));
+    assert.doesNotMatch(html,/supabaseAnonKey|portfolio-private|@gmail\.com/);
+  }
   if (path === guide) {
     const pageInfo = schemas.find(s => s['@type'] === 'WebPage');
     assert.equal(pageInfo.url, url);

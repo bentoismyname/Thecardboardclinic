@@ -104,6 +104,28 @@ function renderPortfolio(entries=portfolio,list=$('#portfolioView .pf-published'
  const published=entries.filter(entry=>entry.is_published);
  list.querySelectorAll('.pf-case[data-cms]').forEach(card=>card.remove());
  list.insertAdjacentHTML('afterbegin',published.map(p=>`<article class="pf-case" data-cms><header class="pf-head"><h3>${esc(p.card_name)}</h3><p>${esc(p.issue_summary)}</p></header><div class="pf-pair">${[['Before',p.before_path,'pf-before'],['After',p.after_path,'pf-after']].map(([label,path,cls])=>`<figure><img src="${esc(portfolioImage(path))}" alt="${esc(p.card_name)} ${label.toLowerCase()} treatment" loading="lazy"><figcaption class="pf-tag ${cls}">${label}</figcaption></figure>`).join('')}</div></article>`).join(''));
+ const studies=new Map($$('#case-studies a[data-repair]').map(link=>[link.dataset.repair,link]));
+ list.querySelectorAll('.pf-case[data-cms]').forEach((card,index)=>{
+   card.querySelectorAll('.pf-pair img').forEach(img=>{
+     const unavailable=()=>{
+       const note=document.createElement('span');
+       note.className='pf-unavailable';
+       note.textContent='Photo unavailable';
+       img.replaceWith(note);
+     };
+     if(img.complete && !img.naturalWidth)unavailable();
+     else img.addEventListener('error',unavailable,{once:true});
+   });
+   const study=studies.get(published[index].before_path);
+   if(!study)return;
+   const note=document.createElement('p');
+   note.className='case-note';
+   const link=document.createElement('a');
+   link.href=study.href;
+   link.textContent='Read the '+study.textContent.replace('↗','').trim()+' case study';
+   note.append(link);
+   card.append(note);
+ });
 }
 async function refreshPublishedPortfolio(preview=false){
   const list=$(preview?'#homePortfolioCases':'#portfolioView .pf-published');

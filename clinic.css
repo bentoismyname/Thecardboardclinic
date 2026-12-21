@@ -578,6 +578,7 @@ html body .cc-link:hover{background:#1f7a4a;transform:translateY(-1px)}
 .pf-pair{background:none;gap:4px}
 .pf-pair figure{position:relative;display:block}
 .pf-pair img{height:auto;aspect-ratio:3/4;object-fit:cover}
+.pf-unavailable{display:grid;place-items:center;aspect-ratio:3/4;background:#e9eeeb;color:#445c56;text-align:center;padding:10px;font-size:14px}
 .pf-examples .pf-pair img{aspect-ratio:534/788;object-fit:contain}
 .pf-tag{position:absolute;left:10px;bottom:10px;margin:0;padding:5px 10px;font-size:10px;border-radius:4px !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pf-before{background:rgba(239,231,220,.92)}.pf-after{background:rgba(225,238,233,.92)}
@@ -857,3 +858,10 @@ label.pick-row{cursor:pointer}
 .home-portfolio:has(.portfolio-grid:empty):has([role="status"][hidden]){display:none}
 .home-portfolio .pf-case{min-width:0;overflow-wrap:anywhere}
 @media(max-width:820px){.repair-guides{row-gap:24px}.home-portfolio{margin-top:0}}
+
+.study-index{margin:0 0 44px;scroll-margin-top:96px;padding:28px 0;border-block:1px solid #c7d7d0}
+.study-index h2{font-size:clamp(26px,3vw,38px);margin:0 0 14px}
+.study-index div{display:flex;flex-wrap:wrap;gap:8px 26px}
+.study-index a{font-size:16px;font-weight:700;line-height:1.6;color:#175c59;text-decoration:underline;text-underline-offset:4px;padding-block:8px}
+.study-index a span{display:inline-block;margin-left:4px}
+@media(max-width:600px){.study-index div{align-items:start;flex-direction:column;gap:2px}}

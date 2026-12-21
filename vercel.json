@@ -7,6 +7,7 @@
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:directory/index.html", "destination": "/:directory/", "permanent": true },
+    { "source": "/portfolio/:slug/index.html", "destination": "/portfolio/:slug/", "permanent": true },
     { "source": "/blog/:slug/index.html", "destination": "/blog/:slug/", "permanent": true }
   ]
 }

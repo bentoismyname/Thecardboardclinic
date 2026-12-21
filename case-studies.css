@@ -1,0 +1,49 @@
+.study-intro,.study-story{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(32px,5vw,78px);padding-block:clamp(38px,5vw,76px)}
+.study .crumb{margin-bottom:clamp(24px,3vw,42px);flex-wrap:wrap}
+.study h1{font-size:clamp(42px,4.6vw,68px);line-height:1.04;overflow-wrap:break-word}
+.study h1 em{display:block;width:auto;color:var(--ink);background:none;font-weight:800}
+.study .card-number{white-space:nowrap}
+.study-lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin-top:24px}
+.study-date{font-size:14px;margin-top:20px}
+.comparison-photos{padding:clamp(12px,1.3vw,20px);border-radius:20px}
+.comparison-photos>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.study-photo{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#162729;text-decoration:none;cursor:zoom-in}
+.study-photo>span{display:flex;padding:7px 14px;justify-content:space-between;background:var(--ink);font-size:14px;color:#fff}
+.study-photo+ .study-photo>span{background:#216354}
+.study-photo:hover>span{text-decoration:underline}
+.study-photo img{width:100%;margin:auto;object-fit:contain}
+.comparison-photos figcaption{display:block;font-size:15px;line-height:1.5;margin:14px 4px 2px}
+.study-story{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;padding-block:clamp(48px,7vw,100px)}
+.study-story p{font-size:17px;line-height:1.74}
+.study-story p+h2{margin-top:38px}
+.study h2{font-size:clamp(26px,2.7vw,37px);line-height:1.14}
+.study aside{background:var(--teal)}
+.study aside p{font-size:16px}
+.study-more{justify-content:flex-start;flex-wrap:wrap;gap:14px 26px;padding-block:36px;font-size:15px;border-bottom:1px solid var(--rule)}
+#photo-viewer{width:fit-content;max-width:96vw;max-height:96dvh;border:none;padding:0;border-radius:14px;color:white;background:#132927}
+#photo-viewer::backdrop{background:rgba(8,22,20,.87)}
+#photo-viewer>div:first-child{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#photo-viewer strong{margin-right:auto}
+#photo-viewer button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);padding:10px;border-radius:8px;border:0;cursor:pointer;min-height:44px}
+#photo-viewer img{max-height:calc(96dvh - 64px);max-width:96vw;object-fit:contain;width:auto;margin:auto}
+html:has(#photo-viewer[open]){overflow:hidden}
+@media(max-width:900px){
+ .study-intro,.study-story{grid-template-columns:1fr;gap:28px}
+ .study h1 em{display:inline}
+ .study h1{font-size:clamp(36px,7vw,52px)}
+ .study .crumb{margin-bottom:22px}
+ .study-lead,.study-date{margin-top:14px}
+ .comparison-photos{max-width:620px;margin-inline:auto}
+ .study-more{gap:12px 24px}
+}
+@media(max-width:480px){
+ .study-intro{padding-block:24px 34px;gap:20px}
+ .study-story{padding-block:36px}
+ .study-story p{font-size:16px}
+ .comparison-photos{padding:10px}
+ .comparison-photos figcaption{font-size:14px}
+ .study-photo>span{padding:7px 10px;font-size:13px}
+ .study .kicker{font-size:11px}
+ .study aside{padding:22px 18px}
+ .study-more{flex-direction:column;align-items:start}
+}

@@ -1,9 +1,10 @@
+import {studies, studyList, studyPath} from './scripts/case-studies.mjs';
 import {mkdir, copyFile, cp, rm, readFile, writeFile} from 'node:fs/promises';
 import {buildServices} from './scripts/services.mjs';
 
 await rm('dist', {recursive: true, force: true});
 await mkdir('dist', {recursive: true});
-for (const file of ['index.html','brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js']) {
+for (const file of ['brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js','case-studies.css','case-photos.js']) {
   await copyFile(file, 'dist/' + file);
 }
 await cp('assets', 'dist/assets', {recursive: true});
@@ -13,7 +14,8 @@ await mkdir('dist/admin', {recursive: true});
 await writeFile('dist/admin/index.html', '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Staff sign in</title><script>location.replace("/#admin")</script><a href="/#admin">Staff sign in</a>');
 
 // Share the header, gallery and footer with /#portfolio, without copying the other views.
-const homepage = await readFile('index.html', 'utf8');
+const homepage = (await readFile('index.html', 'utf8')).replace('<!-- Case study directory -->', studyList());
+await writeFile('dist/index.html', homepage);
 for (const {path,html} of buildServices(homepage)) {
   await mkdir('dist' + path, {recursive:true});
   await writeFile('dist' + path + 'index.html', html);
@@ -47,6 +49,7 @@ const schema = {
   url, name: title, description, inLanguage: 'en-SG',
   isPartOf: {'@id': home + '#website'},
   publisher: {'@id': home + '#business', '@type': 'Organization', name: 'Cardboard Clinic', url: home},
+  hasPart: studies.map(study => ({'@type':'Article','@id':new URL(studyPath(study),home).href+'#study',name:study.short})),
   primaryImageOfPage: {'@type': 'ImageObject', contentUrl: image},
   image: [...gallery.matchAll(/<img src="(assets\/cases\/[^"]+)"/g)].map(([, path]) => home + path),
   breadcrumb: {

@@ -1,3 +1,4 @@
+import {studyPages} from './case-studies.mjs';
 import {priceGuide, pricePath} from './price-guide.mjs';
 const home = 'https://www.thecardboardclinic.com/';
 const brand = 'Cardboard Clinic';
@@ -113,7 +114,11 @@ function servicePage(kind, config) {
     <p><a class="guide-link" href="${pricePath}">Compare repair costs by card value</a></p><a class="btn light" href="/#pricing">Estimate your cost →</a>
   </aside>
 </div></section>
-<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p></div>
+<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p>
+  ${kind === 'cleaning'
+    ? '<p><a href="/portfolio/pokemon-card-surface-haze-cleaning/">Read the surface cleaning case study</a>.</p>'
+    : '<p>See how we treated a <a href="/portfolio/boss-pikachu-dent-repair/">Boss Pikachu indentation</a> and a <a href="/portfolio/charizard-ex-276-xy-p-corner-lift/">lifted Charizard EX corner</a>.</p>'}
+  </div>
   <div class="faq">${faq}</div>
 </section>
 <section class="contact"><div class="wrap"><div><h2>Show us your card</h2>
@@ -123,7 +128,10 @@ function servicePage(kind, config) {
   return pageLayout({kind, s, config, title, url, image, schema, content});
 }
 
-function pageLayout({kind, s, config, title, url, image, schema, content}) {
+function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
+  const headAssets = articleDate
+    ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
+    : config + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).map(([id,href]) =>
     `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${id === 'cleaning' ? 'Cleaning' : 'Restoration'}</a>`).join('');
   return `<!doctype html>
@@ -136,20 +144,20 @@ function pageLayout({kind, s, config, title, url, image, schema, content}) {
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#175c59">
 <link rel="icon" href="/assets/favicon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="${brand}"><meta property="og:locale" content="en_SG">
+<meta property="og:type" content="${articleDate ? 'article' : 'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:locale" content="en_SG">
 <meta property="og:title" content="${title}"><meta property="og:url" content="${url}">
 <meta property="og:description" content="${escape(s.description)}">
 <meta property="og:image" content="${image}"><meta property="og:image:alt" content="${s.alt}">
 <meta property="og:image:width" content="${s.width}"><meta property="og:image:height" content="${s.height}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}">
+${articleDate ? '<meta property="article:published_time" content="'+articleDate+'">' : ''}
+<meta name="twitter:card" content="${articleDate ? 'summary' : 'summary_large_image'}"><meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${escape(s.description)}">
 <meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${s.alt}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/services.css">
-${config}
-<script src="/service-prices.js" defer></script>
+${headAssets}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -169,5 +177,9 @@ export function buildServices(homepage) {
   if (!config) throw new Error('Missing public website configuration');
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config)}));
   pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
+  const origin = config.match(/supabaseUrl:"(https:\/\/[a-z0-9]+\.supabase\.co)"/)?.[1];
+  if (!origin) throw new Error('Missing public portfolio host');
+  const bucket = origin + '/storage/v1/object/public/portfolio-public/';
+  pages.push(...studyPages({home,brand,whatsapp,paths,bucket,pageLayout,escape}));
   return pages;
 }

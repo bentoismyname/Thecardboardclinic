@@ -39,7 +39,7 @@ dict(
 
 <h2>Can I press out a card dent at home?</h2>
 <p>A stack of books puts pressure on the whole card, including the raised edges around a dent. Steam can leave water marks, and heat can damage the finish on a foil card. Keep the card supported while you photograph it and avoid pressing the dent with a fingernail.</p>
-<p>Compare the outline of your dent with this <a href="/portfolio/#edge-dent">edge dent before and after treatment</a>. A similar shape can still have a different outcome depending on the depth of the impact and the condition of the coating.</p>
+<p>Compare the outline of your dent with this <a href="/portfolio/pokemon-card-edge-dent/">edge dent before and after treatment</a>. A similar shape can still have a different outcome depending on the depth of the impact and the condition of the coating.</p>
 
 <h2 id="repair-cost">How much does Pokémon card dent repair cost in Singapore?</h2>
 <p>Check the <a href="/pokemon-card-restoration-singapore/#prices">starting rate for dent reduction</a>. For a closer estimate, enter the card’s current ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Dent / Indent Reduction</strong>.</p>
@@ -82,7 +82,7 @@ dict(
 
 <h2>The four kinds of crease</h2>
 <h3>1. Light surface creases</h3>
-<p>The line shows mainly under angled light and the print looks intact. Reducing the ridge can soften the shadow, as in the <a href="/portfolio/#surface-crease">surface crease example</a>.</p>
+<p>The line shows mainly under angled light and the print looks intact. Reducing the ridge can soften the shadow, as in the <a href="/portfolio/pokemon-card-surface-crease/">surface crease example</a>.</p>
 <h3>2. Hard creases</h3>
 <p>You can see the fold straight on, sometimes on both faces of the card. Even if the ridge sits flatter after treatment, a line may remain where the paper fibres broke.</p>
 <h3>3. Creases with whitening or cracked ink</h3>
@@ -342,6 +342,9 @@ for p in POSTS:
 # Publication dates belong to the posts, not the live homepage or portfolio.
 urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
+with open('scripts/case-studies.json', encoding='utf-8') as source:
+    for study in json.load(source):
+        entries.append(f"  <url><loc>{SITE}/portfolio/{study['slug']}/</loc><lastmod>{study['date']}</lastmod></url>")
 for p in POSTS:
     lastmod = p.get("modified", p["published"])
     entries.append(f"  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{lastmod}</lastmod></url>")

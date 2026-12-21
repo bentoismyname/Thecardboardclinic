@@ -16,6 +16,10 @@ The build renders the Singapore cleaning and restoration pages from `scripts/ser
 
 The Singapore repair cost guide at `/pokemon-card-repair-cost-singapore/` uses `scripts/price-guide.mjs` and the shared service page layout. Its examples combine active public rates with the same ungraded value bands as the homepage calculator. Check both the live table and its fallback when changing pricing logic. Keep the agreed handover wording consistent with the homepage and both services.
 
+Each entry in `scripts/case-studies.json` creates a public article under `/portfolio/`. The two image entries are ordered before, then after. Use approved public portfolio filenames or existing public case assets. Check that both images load, review their captions and keep customer details out of the text. Regenerate the sitemap with `python3 -I scripts/blog.py` and run the checks before publishing.
+
+The articles are static. Hiding a gallery item in the staff dashboard does not unpublish the associated article. To withdraw a story, remove its entry and incoming links, regenerate the sitemap, redeploy and check the old article URL.
+
 The staff sign-in shortcut at `/admin/` has a `noindex` tag and stays out of the sitemap. Leave that shortcut crawlable so search engines can read the tag. Access to records still depends on authentication and database permissions.
 
 ## Features retained from v6
