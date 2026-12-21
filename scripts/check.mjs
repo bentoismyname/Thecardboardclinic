@@ -49,3 +49,37 @@ for(const event of ['wheel','touchstart','keydown','pointerdown','hashchange']){
 await t.loadPortfolioAtAnchor(false,target);
 assert.equal(movements,2);
 console.log('Passed: script syntax, gallery and homepage anchors, pricing boundaries, flat-rate exclusion, unique card counter, consent scope and treatment gate, brand assets.');
+
+// Use the main calculator as the reference for the price guide, including flat-rate care.
+const priceScript = fs.readFileSync('service-prices.js','utf8');
+async function testGuide(data, bands) {
+  const values=[100,350,1500];
+  const rows=['surface','dent','crease'].map(service => ({
+    hidden:true, dataset:{service}, cells:values.map(()=>({})), querySelectorAll(){return this.cells}
+  }));
+  const table={hidden:true,querySelectorAll:()=>values.map(value=>({dataset:{value}}))};
+  const nodes={'#rate-examples':table,'#example-help':{},'#example-note':{},'#combined-example':{}};
+  await vm.runInNewContext(priceScript,{
+    URL,window:{CARDBOARD_CLINIC_CONFIG:{supabaseUrl:'https://example.test',supabaseAnonKey:'mock'}},
+    document:{querySelector:s=>nodes[s],querySelectorAll:()=>rows},
+    fetch:async u=>({ok:!!data,json:async()=>u.pathname.endsWith('pricing_tiers')?bands:data})
+  });
+  return {table,rows,nodes,values};
+}
+const liveBands=[{min_value:0,max_value:199.99,multiplier:1},{min_value:200,max_value:999.99,multiplier:1.2},{min_value:1000,max_value:4999.99,multiplier:1.5}];
+const examples=await testGuide(originalRates,liveBands);
+assert.equal(examples.table.hidden,false);
+for(const row of examples.rows){
+  assert.equal(row.hidden,false);
+  row.cells.forEach((cell,i)=>assert.equal(cell.textContent,'S$'+t.priceFor(row.dataset.service,examples.values[i])));
+}
+assert.match(examples.nodes['#combined-example'].textContent,/S\$85 /);
+const changed=await testGuide([{code:'dent',category:'restore',base:'70.00'}],liveBands);
+assert.equal(changed.rows[1].cells[1].textContent,'S$84');
+assert.equal(changed.rows[0].hidden,true);
+assert.equal(changed.nodes['#combined-example'].textContent,undefined);
+for(const missing of [await testGuide(null,liveBands),await testGuide([],liveBands),await testGuide(originalRates,[])]){
+  assert.equal(missing.table.hidden,true);
+  assert.ok(!missing.nodes['#example-help'].hidden);
+}
+console.log('Passed: Singapore price comparisons, changed rates, disabled services and offline fallback.');

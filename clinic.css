@@ -389,6 +389,7 @@ header .navlinks a,header .navlinks button{font-size:12.5px !important}
 .gp-table,.gp-how{background:rgba(9,44,42,.5) !important}
 .gp-total{background:rgba(12,56,54,.94)}
 .pricing-area .section-intro p{color:#cfe3dc}
+.pricing-area .section-intro a{color:white;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .gp-thead,.gp-value>span:first-child,.gp-total-label,.gp-how-title,.pricing-area .eyebrow{color:#bfe0d6 !important}
 .gp-t small,.gp-hint,.gp-small,.gp-steps small,.gp-note,.gp-total small{color:#b5cfc8}
 

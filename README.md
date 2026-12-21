@@ -14,6 +14,8 @@ Edit posts in `scripts/blog.py`, then run `python3 -I scripts/blog.py` and commi
 
 The build renders the Singapore cleaning and restoration pages from `scripts/services.mjs`. Their copy and case photos are static. `service-prices.js` reads active public base rates and leaves the estimator link available if rates cannot load.
 
+The Singapore repair cost guide at `/pokemon-card-repair-cost-singapore/` uses `scripts/price-guide.mjs` and the shared service page layout. Its examples combine active public rates with the same ungraded value bands as the homepage calculator. Check both the live table and its fallback when changing pricing logic. Keep the agreed handover wording consistent with the homepage and both services.
+
 The staff sign-in shortcut at `/admin/` has a `noindex` tag and stays out of the sitemap. Leave that shortcut crawlable so search engines can read the tag. Access to records still depends on authentication and database permissions.
 
 ## Features retained from v6

@@ -327,7 +327,7 @@ def index():
 <a href="/pokemon-card-restoration-singapore/">Card restoration</a>
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
-<a href="/#pricing">Repair costs in SGD</a>
+<a href="/pokemon-card-repair-cost-singapore/">Repair costs in SGD</a>
 </nav></section>
 <section class="bl-grid">{cards}</section>
 </main>
@@ -340,7 +340,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/"]
+urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 for p in POSTS:
     lastmod = p.get("modified", p["published"])

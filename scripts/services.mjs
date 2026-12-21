@@ -1,3 +1,4 @@
+import {priceGuide, pricePath} from './price-guide.mjs';
 const home = 'https://www.thecardboardclinic.com/';
 const brand = 'Cardboard Clinic';
 const whatsapp = 'https://wa.me/6598221113';
@@ -86,14 +87,45 @@ function servicePage(kind, config) {
         {'@type':'ListItem',position:2,name:s.service,item:url}]}
     ]
   };
-  const nav = Object.entries(paths).map(([id,href]) =>
-    `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${id === 'cleaning' ? 'Cleaning' : 'Restoration'}</a>`).join('');
   const photos = ['before','after'].map(side =>
     `<div><img src="${photo}-${side}.webp" width="534" height="788" alt="${escape(s[side])}" fetchpriority="high"><span>${side}</span></div>`).join('');
   const rates = s.prices.map(([code,label]) =>
     `<div data-service="${code}" hidden><dt>${label}</dt><dd></dd></div>`).join('');
   const topics = s.issues.map(([heading,text]) => `<div><h3>${heading}</h3><p>${text}</p></div>`).join('\n');
   const faq = s.faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n');
+  const content = `<section class="wrap hero">
+  <div>
+    <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>${s.service}</nav>
+    <h1>${s.service} <em>in Singapore</em></h1>
+    <p>${s.lead}</p>
+    <div class="actions"><a class="btn" href="${chat}">Free WhatsApp assessment <span aria-hidden="true">↗</span></a><a class="more" href="#prices">See prices ↓</a></div>
+  </div>
+  <figure><div class="pair">${photos}</div>
+    <figcaption><strong>${s.caption}</strong><a href="/portfolio/#${s.caseId}">View in portfolio →</a></figcaption>
+  </figure>
+</section>
+<section class="care"><div class="wrap split">
+  <div class="issues"><h2>${s.section}</h2><p>${s.intro}</p>${topics}</div>
+  <aside id="prices"><span class="kicker">Singapore dollars · per card</span>
+    <h2>${kind === 'cleaning' ? 'Cleaning' : 'Restoration'} prices</h2>
+    <dl><div><dt>Photo assessment</dt><dd>Free</dd></div>${rates}</dl>
+    <p>${s.pricing}</p>
+    <p><a class="guide-link" href="${pricePath}">Compare repair costs by card value</a></p><a class="btn light" href="/#pricing">Estimate your cost →</a>
+  </aside>
+</div></section>
+<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p></div>
+  <div class="faq">${faq}</div>
+</section>
+<section class="contact"><div class="wrap"><div><h2>Show us your card</h2>
+<p>Send the front, back and a close-up on WhatsApp. ${s.photoTip}</p>
+<p>For an in-person inspection, we’ll agree on a <a href="${pricePath}#handover">meeting place and time in Singapore</a> with you. You’ll receive a quote and approve the work before treatment starts.</p></div>
+<a class="btn" href="${chat}">WhatsApp +65 9822 1113 <span aria-hidden="true">↗</span></a></div></section>`;
+  return pageLayout({kind, s, config, title, url, image, schema, content});
+}
+
+function pageLayout({kind, s, config, title, url, image, schema, content}) {
+  const nav = Object.entries(paths).map(([id,href]) =>
+    `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${id === 'cleaning' ? 'Cleaning' : 'Restoration'}</a>`).join('');
   return `<!doctype html>
 <html lang="en-SG">
 <head>
@@ -125,32 +157,7 @@ ${config}
 <nav aria-label="Main">${nav}<a href="/portfolio/">Portfolio</a><a href="/blog/">Guides</a></nav>
 <a class="login" href="/#portal">Log in</a></div></header>
 <main id="main">
-<section class="wrap hero">
-  <div>
-    <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>${s.service}</nav>
-    <h1>${s.service} <em>in Singapore</em></h1>
-    <p>${s.lead}</p>
-    <div class="actions"><a class="btn" href="${chat}">Free WhatsApp assessment <span aria-hidden="true">↗</span></a><a class="more" href="#prices">See prices ↓</a></div>
-  </div>
-  <figure><div class="pair">${photos}</div>
-    <figcaption><strong>${s.caption}</strong><a href="/portfolio/#${s.caseId}">View in portfolio →</a></figcaption>
-  </figure>
-</section>
-<section class="care"><div class="wrap split">
-  <div class="issues"><h2>${s.section}</h2><p>${s.intro}</p>${topics}</div>
-  <aside id="prices"><span class="kicker">Singapore dollars · per card</span>
-    <h2>${kind === 'cleaning' ? 'Cleaning' : 'Restoration'} prices</h2>
-    <dl><div><dt>Photo assessment</dt><dd>Free</dd></div>${rates}</dl>
-    <p>${s.pricing}</p><a class="btn light" href="/#pricing">Estimate your cost →</a>
-  </aside>
-</div></section>
-<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p></div>
-  <div class="faq">${faq}</div>
-</section>
-<section class="contact"><div class="wrap"><div><h2>Show us your card</h2>
-<p>Send the front, back and a close-up on WhatsApp. ${s.photoTip}</p>
-<p>We’ll let you know if an in-person inspection in Singapore would help. You’ll receive a quote and approve the work before treatment starts.</p></div>
-<a class="btn" href="${chat}">WhatsApp +65 9822 1113 <span aria-hidden="true">↗</span></a></div></section>
+${content}
 </main>
 <footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="/blog/">Care guides</a></nav></footer>
 </body></html>\n`;
@@ -160,5 +167,7 @@ export function buildServices(homepage) {
   // Reuse the public pricing configuration already served by the homepage.
   const config = homepage.match(/<script>window\.CARDBOARD_CLINIC_CONFIG=.*?<\/script>/)?.[0];
   if (!config) throw new Error('Missing public website configuration');
-  return Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config)}));
+  const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config)}));
+  pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
+  return pages;
 }

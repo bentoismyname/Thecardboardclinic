@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 
 const site = 'https://www.thecardboardclinic.com';
+const guide = '/pokemon-card-repair-cost-singapore/';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const pages = new Map();
@@ -65,10 +66,23 @@ for (const [url, html] of pages) {
     '/portfolio/': ['ImageGallery'],
     '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    [guide]: ['WebPage','BreadcrumbList'],
     '/blog/': ['Blog']
   }[path] || ['BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') ? 'article' : 'website');
+  if (path === guide) {
+    const pageInfo = schemas.find(s => s['@type'] === 'WebPage');
+    assert.equal(pageInfo.url, url);
+    assert.equal(pageInfo.publisher['@id'],site + '/#business');
+    assert.ok(html.includes('id="handover"') && html.includes('href="/#pricing"'));
+    assert.ok(html.includes('href="https://wa.me/6598221113?text='));
+    assert.match(html, /<table id="rate-examples" hidden>/);
+    assert.deepEqual([...html.matchAll(/data-value="(\d+)"/g)].map(m=>Number(m[1])),[100,350,1500]);
+    for (const from of ['/', '/portfolio/', '/blog/', '/pokemon-card-cleaning-singapore/', '/pokemon-card-restoration-singapore/']) {
+      assert.ok(pages.get(site + from).includes(`href="${guide}"`), `${from} missing price guide`);
+    }
+  }
   if (types.has('Service')) services.set(url, schemas.find(s => s['@type'] === 'Service'));
   if (types.has('WebPage') && types.has('Service')) {
     const service = services.get(url);
