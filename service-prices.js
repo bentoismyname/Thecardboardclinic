@@ -8,9 +8,16 @@
   async function read(name, params) {
     const endpoint = new URL('/rest/v1/' + name, cfg.supabaseUrl);
     for (const [key,value] of Object.entries(params)) endpoint.searchParams.set(key,value);
-    const response = await fetch(endpoint, {
-      headers:{apikey:cfg.supabaseAnonKey}, credentials:'omit', redirect:'error'
+    const load = () => fetch(endpoint, {
+      headers:{apikey:cfg.supabaseAnonKey}, credentials:'omit', redirect:'error',
+      signal:globalThis.AbortSignal?.timeout?.(6000)
     });
+    let response = await load().catch(() => null);
+    // One retry for a dropped connection, timeout or temporary server failure.
+    if (!response || response.status === 408 || response.status >= 500) {
+      await new Promise(resolve => setTimeout(resolve, 750));
+      response = await load();
+    }
     if (!response.ok) throw Error('Unavailable rates');
     return response.json();
   }

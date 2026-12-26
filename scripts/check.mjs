@@ -83,3 +83,23 @@ for(const missing of [await testGuide(null,liveBands),await testGuide([],liveBan
   assert.ok(!missing.nodes['#example-help'].hidden);
 }
 console.log('Passed: Singapore price comparisons, changed rates, disabled services and offline fallback.');
+
+for (const [status, attempts, recovers] of [[0,2,true],[503,2,true],[503,2,false],[403,1,false],[429,1,false]]) {
+  let calls=0;
+  const price={}, row={hidden:true,dataset:{service:'dent'},querySelector:()=>price};
+  await vm.runInNewContext(priceScript,{
+    URL, setTimeout:fn=>fn(),
+    window:{CARDBOARD_CLINIC_CONFIG:{supabaseUrl:'https://example.test',supabaseAnonKey:'mock'}},
+    document:{querySelector:()=>null,querySelectorAll:()=>[row]},
+    fetch:async()=>{
+      calls++;
+      if(calls===2 && recovers) return {ok:true,json:async()=>[{code:'dent',base:70}]};
+      if(!status) throw new TypeError('Network error');
+      return {ok:false,status};
+    }
+  });
+  assert.equal(calls,attempts);
+  assert.equal(row.hidden,!recovers);
+  assert.equal(price.textContent,recovers?'From S$70':undefined);
+}
+console.log('Passed: repair rate recovery, retry limit and unavailable prices.');
