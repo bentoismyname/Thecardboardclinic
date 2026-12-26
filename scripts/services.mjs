@@ -5,10 +5,70 @@ const brand = 'Cardboard Clinic';
 const whatsapp = 'https://wa.me/6598221113';
 const paths = {
   cleaning: '/pokemon-card-cleaning-singapore/',
-  restoration: '/pokemon-card-restoration-singapore/'
+  restoration: '/pokemon-card-restoration-singapore/',
+  dent: '/pokemon-card-dent-repair-singapore/',
+  crease: '/pokemon-card-crease-repair-singapore/'
 };
+const labels = {cleaning:'Cleaning', restoration:'Restoration', dent:'Dent repair', crease:'Crease repair'};
 const services = {
+  dent: {
+    title: 'Pokémon Card Dent Repair in Singapore',
+    service: 'Pokémon card dent repair',
+    description: 'See before and after photos of a Pokémon card edge dent, check dent reduction prices in SGD and request a free photo assessment in Singapore.',
+    lead: 'A small dip in the foil or a notch along the edge? Show us where the light catches. We’ll check whether the dent can be reduced and what may still show afterwards.',
+    photo: '02', image: 'cases/case-02-before.webp', width: 534, height: 788,
+    alt: 'Small dent just below the registered mark on a Pokémon card',
+    before: 'A narrow pressure mark in the blue border below the ® symbol',
+    after: 'The same border with a softer shadow after dent reduction',
+    caption: 'Edge dent', caseId: 'edge-dent',
+    observation: 'In the photo above, follow the blue strip below the ® symbol. The dent casts a lighter shadow after treatment. If you collect for display, consider how visible the mark is from the front at your usual viewing angle.',
+    examples: 'Compare this <a href="/portfolio/pokemon-card-edge-dent/">edge dent</a> with the <a href="/portfolio/boss-pikachu-dent-repair/">indentation on a Boss Pikachu card</a>.',
+    section: 'Where is the dent?',
+    intro: 'An impact near a corner can affect several layers. A small dip in the middle of the artwork may only show when you tilt the card. Here’s what we check before quoting.',
+    issues: [
+      ['A spot on the artwork', 'Look for a small shadow that changes sides when you move the light. If the print is intact, reducing the dip may make it less noticeable. A puncture or missing foil will remain visible.'],
+      ['A dent along the border', 'Show us the edge in profile as well as the front and back. A compressed edge and a lifted layer can occur together. We’ll explain if the lift needs separate <a href="' + paths.restoration + '">restoration work</a>.'],
+      ['A line that continues across the card', 'A long ridge with a matching line on the other side can indicate a fold. See our <a href="' + paths.crease + '">crease repair assessment</a> before choosing a service.']
+    ],
+    prices: [['dent','Dent reduction']],
+    pricing: 'The starting rate is per card. If you see several dents, show them together in one photo. We’ll check their depth and the card’s ungraded value before quoting for the work.',
+    photoTip: 'Move a lamp from left to right and take a photo from each side. Keep the card still so we can compare the shadows.',
+    faq: [
+      ['Can you remove a binder ring dent?', 'A shallow impression may improve. A sharp ring impact can crush the edge or crack the print. Include a close-up of the back directly behind the mark so we can assess the depth.'],
+      ['Should I press the dent out myself?', 'Avoid rubbing the spot or pressing it with a tool. A second pressure mark or a polished patch can be harder to address. See <a href="/blog/can-a-dented-pokemon-card-be-fixed/">how to photograph the dent</a>.'],
+      ['Is repair worth it before grading?', 'We can assess the visible dent, but we can’t predict a grade. If grading is your goal, tell us before treatment and <a href="/blog/card-restoration-and-grading/#psa">review the grading risks</a>.']
+    ]
+  },
+  crease: {
+    title: 'Pokémon Card Crease Repair in Singapore',
+    service: 'Pokémon card crease repair',
+    description: 'Compare a Pokémon card crease before and after treatment in Singapore. Check minor and complex repair prices in SGD and get a free photo assessment.',
+    lead: 'A fine ridge can cast a dark line across a card. A hard fold can also split the print. We’ll help you tell the difference before you decide whether to repair it.',
+    photo: '03', image: 'cases/case-03-before.webp', width: 534, height: 788,
+    alt: 'Fine surface crease beneath the Pokémon logo before treatment',
+    before: 'A fine crease below the Pokémon lettering catches the light',
+    after: 'The same area below the lettering with the ridge less visible',
+    caption: 'Surface crease', caseId: 'surface-crease',
+    observation: 'Look just below the logo in the two photos. The shadow along the ridge softened after treatment. On a card with a white line through the artwork, flattening the ridge would still leave that break in the colour.',
+    examples: 'See the <a href="/portfolio/pokemon-card-surface-crease/">surface crease case study</a> for a closer look at this card.',
+    section: 'What can crease repair change?',
+    intro: 'We check how far the line travels, whether it shows on both faces and whether the ink is intact. These details help us distinguish a minor crease from a deeper fold.',
+    issues: [
+      ['A fine ridge on one face', 'A line that fades as you move the light may be a shallow surface crease. Minor crease reduction can soften the ridge. An isolated dip may need <a href="' + paths.dent + '">dent repair</a> instead.'],
+      ['A fold across both faces', 'A matching ridge on the reverse suggests a deeper bend. We assess it individually. A hard fold can leave a permanent line even if the card sits flatter.'],
+      ['White lines or split layers', 'Missing ink or foil stays visible. We don’t recolour the artwork. If the layers are opening at the edge, leave them undisturbed and send an edge-on photo for a <a href="' + paths.restoration + '">restoration assessment</a>.']
+    ],
+    prices: [['crease','Minor crease reduction'],['complex','Complex crease or split layers']],
+    pricing: 'We confirm which rate applies after checking the fold and the card’s current ungraded value. If the main concern is missing colour, we may suggest leaving the card as it is.',
+    photoTip: 'Show both ends of the crease in one frame, then photograph the same area on the reverse. Avoid flexing the card to make the line stand out.',
+    faq: [
+      ['Can a creased holo card look smooth again?', 'A shallow ridge can become less obvious under normal light. A break in the reflective layer can still catch the light when you tilt the card. We’ll explain what we expect to remain.'],
+      ['Should I flatten a folded corner before handover?', 'Leave it as it is. Bending the corner back can widen a split. See <a href="/blog/creased-trading-card-repair/">how to recognise different creases</a> and photograph the fold without pressing it.'],
+      ['Could crease repair affect PSA grading?', 'Yes. Crease pressing can affect eligibility for a numerical grade. If you intend to submit the card, <a href="/blog/card-restoration-and-grading/#psa">check the grading guidance</a> before approving work.']
+    ]
+  },
   cleaning: {
+    examples: '<a href="/portfolio/pokemon-card-surface-haze-cleaning/">Read the surface cleaning case study</a>.',
     title: 'Pokémon Card Cleaning in Singapore',
     description: 'Compare a Pokémon card before and after surface cleaning in Singapore. See what can be removed, check cleaning prices and get a free photo assessment.',
     service: 'Pokémon card cleaning',
@@ -36,6 +96,7 @@ const services = {
     ]
   },
   restoration: {
+    examples: 'See how we treated a <a href="/portfolio/boss-pikachu-dent-repair/">Boss Pikachu indentation</a> and a <a href="/portfolio/charizard-ex-276-xy-p-corner-lift/">lifted Charizard EX corner</a>.',
     title: 'Pokémon Card Restoration in Singapore',
     description: 'Get a free Pokémon card restoration assessment in Singapore. Compare before-and-after photos, explore dent and crease repair and estimate costs in SGD.',
     service: 'Pokémon card restoration',
@@ -49,8 +110,8 @@ const services = {
     section: 'What can restoration improve?',
     intro: 'We look at the shape of the card, the condition of the print and whether the layers are still together. Two marks that look alike from above may need very different care.',
     issues: [
-      ['Dents and pressure marks', 'A shallow indent may soften. A deep impact can break paper fibres and leave a permanent mark. <a href="/blog/can-a-dented-pokemon-card-be-fixed/">See how to photograph a dent</a>.'],
-      ['Creases and folds', 'A fine ridge may become less visible under angled light. A hard fold that has cracked the ink can leave a white line. <a href="/blog/creased-trading-card-repair/">Compare crease types</a>.'],
+      ['Dents and pressure marks', 'A shallow indent may soften with <a href="' + paths.dent + '">dent repair</a>. A deep impact can break paper fibres and leave a permanent mark. <a href="/blog/can-a-dented-pokemon-card-be-fixed/">See how to photograph a dent</a>.'],
+      ['Creases and folds', '<a href="' + paths.crease + '">Crease repair</a> may soften a fine ridge under angled light. A hard fold that has cracked the ink can leave a white line. <a href="/blog/creased-trading-card-repair/">Compare crease types</a>.'],
       ['Lifted edges and corners', 'A lifted layer may sit flatter after treatment. We don’t trim edges, repaint white corners or add fillers. <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Check for corner lift</a>.'],
       ['Warped or curled cards', 'For a bowed foil card, we’ll ask about storage and changes in humidity before recommending treatment. <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Check a warped card</a>.']
     ],
@@ -108,22 +169,21 @@ function servicePage(kind, config) {
 <section class="care"><div class="wrap split">
   <div class="issues"><h2>${s.section}</h2><p>${s.intro}</p>${topics}</div>
   <aside id="prices"><span class="kicker">Singapore dollars · per card</span>
-    <h2>${kind === 'cleaning' ? 'Cleaning' : 'Restoration'} prices</h2>
+    <h2>${labels[kind]} prices</h2>
     <dl><div><dt>Photo assessment</dt><dd>Free</dd></div>${rates}</dl>
+    <p class="rate-help">If a rate is missing, ask us for a quote on WhatsApp.</p>
     <p>${s.pricing}</p>
     <p><a class="guide-link" href="${pricePath}">Compare repair costs by card value</a></p><a class="btn light" href="/#pricing">Estimate your cost →</a>
   </aside>
 </div></section>
 <section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p>
-  ${kind === 'cleaning'
-    ? '<p><a href="/portfolio/pokemon-card-surface-haze-cleaning/">Read the surface cleaning case study</a>.</p>'
-    : '<p>See how we treated a <a href="/portfolio/boss-pikachu-dent-repair/">Boss Pikachu indentation</a> and a <a href="/portfolio/charizard-ex-276-xy-p-corner-lift/">lifted Charizard EX corner</a>.</p>'}
+  <p>${s.examples}</p>
   </div>
   <div class="faq">${faq}</div>
 </section>
 <section class="contact"><div class="wrap"><div><h2>Show us your card</h2>
 <p>Send the front, back and a close-up on WhatsApp. ${s.photoTip}</p>
-<p>For an in-person inspection, we’ll agree on a <a href="${pricePath}#handover">meeting place and time in Singapore</a> with you. You’ll receive a quote and approve the work before treatment starts.</p></div>
+<p>For an in-person inspection, we’ll agree on a <a href="${pricePath}#handover">public meeting place and time in Singapore</a> with you. You’ll receive a quote and approve the work before treatment starts.</p></div>
 <a class="btn" href="${chat}">WhatsApp +65 9822 1113 <span aria-hidden="true">↗</span></a></div></section>`;
   return pageLayout({kind, s, config, title, url, image, schema, content});
 }
@@ -133,7 +193,7 @@ function pageLayout({kind, s, config, title, url, image, schema, content, articl
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).map(([id,href]) =>
-    `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${id === 'cleaning' ? 'Cleaning' : 'Restoration'}</a>`).join('');
+    `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${labels[id]}</a>`).join('');
   return `<!doctype html>
 <html lang="en-SG">
 <head>

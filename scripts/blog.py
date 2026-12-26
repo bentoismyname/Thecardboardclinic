@@ -42,7 +42,7 @@ dict(
 <p>Compare the outline of your dent with this <a href="/portfolio/pokemon-card-edge-dent/">edge dent before and after treatment</a>. A similar shape can still have a different outcome depending on the depth of the impact and the condition of the coating.</p>
 
 <h2 id="repair-cost">How much does Pokémon card dent repair cost in Singapore?</h2>
-<p>Check the <a href="/pokemon-card-restoration-singapore/#prices">starting rate for dent reduction</a>. For a closer estimate, enter the card’s current ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Dent / Indent Reduction</strong>.</p>
+<p>Check the <a href="/pokemon-card-dent-repair-singapore/#prices">starting rate for dent reduction</a>. For a closer estimate, enter the card’s current ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Dent / Indent Reduction</strong>.</p>
 <p>If the same knock left a dent and a lifted corner, send a photo showing both marks together. We’ll check whether the corner needs separate work before quoting.</p>
 
 <div class="bl-note"><strong>Thinking about grading?</strong> Grading companies make their own decisions, and some treatments may lead a grader to treat a card as altered. Read <a href="/blog/card-restoration-and-grading/">our guide to restoration and grading</a> before you decide, and ask us about your specific card.</div>
@@ -91,7 +91,7 @@ dict(
 <p>Check the edge where the fold ends. If you see a gap between layers or a corner lifting away, avoid squeezing it shut. Take an edge-on photo so we can assess the split.</p>
 
 <h2 id="repair-cost">What does crease repair cost in Singapore?</h2>
-<p>Compare the <a href="/pokemon-card-restoration-singapore/#prices">rates for minor and complex crease reduction</a>. For a fine surface line, enter the card’s ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Minor Crease Reduction</strong>. For a deep fold or split layers, send photos first so we can check which rate applies.</p>
+<p>Compare the <a href="/pokemon-card-crease-repair-singapore/#prices">rates for minor and complex crease reduction</a>. For a fine surface line, enter the card’s ungraded value in the <a href="/#pricing">repair calculator</a> and select <strong>Minor Crease Reduction</strong>. For a deep fold or split layers, send photos first so we can check which rate applies.</p>
 <p>If you’re planning to submit the card for grading, read <a href="/blog/card-restoration-and-grading/#psa">how PSA treats crease pressing</a> before deciding whether the improvement in appearance is worth the cost.</p>
 
 <h2 id="assessment">How to photograph a crease for assessment</h2>
@@ -325,6 +325,8 @@ def index():
 <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Lifted corners</a>
 <a href="/pokemon-card-cleaning-singapore/">Pokémon card cleaning</a>
 <a href="/pokemon-card-restoration-singapore/">Card restoration</a>
+<a href="/pokemon-card-dent-repair-singapore/">Dent repair</a>
+<a href="/pokemon-card-crease-repair-singapore/">Crease repair</a>
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
 <a href="/pokemon-card-repair-cost-singapore/">Repair costs in SGD</a>
@@ -340,7 +342,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/"]
+urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('scripts/case-studies.json', encoding='utf-8') as source:
     for study in json.load(source):

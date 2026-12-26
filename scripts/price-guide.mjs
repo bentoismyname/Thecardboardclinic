@@ -61,13 +61,13 @@ export function priceGuide({home, brand, whatsapp, paths, config}) {
       <img src="/assets/cases/case-02-before.webp" width="534" height="788" alt="Small dent between the yellow lettering and the card edge" loading="lazy">
       <h3>Dent near a corner</h3>
       <p>If you see a dip near a raised edge, photograph both together. One impact can leave two marks. Ask whether the <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">lifted corner</a> needs separate work before adding both charges.</p>
-      <a href="/portfolio/#edge-dent">Compare the edge dent →</a>
+      <a href="${paths.dent}">See dent repair options →</a>
     </article>
     <article>
       <img src="/assets/cases/case-03-before.webp" width="534" height="788" alt="Fine crease running beneath the Pokémon logo" loading="lazy">
       <h3>Crease through the print</h3>
       <p>A faint ridge may qualify for minor crease reduction. A fold with split layers needs an individual <a href="${paths.restoration}">restoration quote</a>. Missing colour will still be visible.</p>
-      <a href="/blog/creased-trading-card-repair/">Identify the type of crease →</a>
+      <a href="${paths.crease}">See crease repair options →</a>
     </article>
   </div>
 </div></section>

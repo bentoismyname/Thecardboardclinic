@@ -73,6 +73,8 @@ for (const [url, html] of pages) {
     '/portfolio/': ['ImageGallery'],
     '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    '/pokemon-card-dent-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    '/pokemon-card-crease-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     [guide]: ['WebPage','BreadcrumbList'],
     '/blog/': ['Blog']
   }[path] || [study ? 'Article' : 'BlogPosting', 'BreadcrumbList'];
@@ -141,7 +143,8 @@ for (const [url, html] of pages) {
       assert.equal(new Set(photos).size, 2);
       assert.match(figure, />Before<[\s\S]*>After</);
       assert.ok(html.indexOf(figure) < html.indexOf('<h2'), url);
-      assert.ok(html.includes('href="/pokemon-card-restoration-singapore/#prices"'), url);
+      const repair = path.includes('dented') ? 'dent' : 'crease';
+      assert.ok(html.includes(`href="/pokemon-card-${repair}-repair-singapore/#prices"`), url);
       assert.ok(html.includes('href="/#pricing"'), url);
     }
   }
@@ -161,6 +164,15 @@ for (const [url, html] of pages) {
 }
 const home = pages.get(site + '/');
 const hero = home.match(/<div class="hero-copy">([\s\S]*?)<\/section>/)[1];
+for (const [repair, photo, codes] of [['dent','02',['dent']], ['crease','03',['crease','complex']]]) {
+  const path = '/pokemon-card-' + repair + '-repair-singapore/';
+  const page = pages.get(site + path);
+  assert.deepEqual([...page.matchAll(/data-service="([^"]+)"/g)].map(m=>m[1]), codes);
+  assert.deepEqual(services.get(site + path).image, ['before','after'].map(side =>
+    site + '/assets/cases/case-' + photo + '-' + side + '.webp'));
+  assert.ok(page.includes(encodeURIComponent('Pokémon card ' + repair + ' repair')));
+  assert.ok(pages.get(site + guide).includes('href="' + path + '"'));
+}
 const related = services.get(site + '/').isRelatedTo;
 for (const [url, service] of services) {
   if (url === site + '/') continue;

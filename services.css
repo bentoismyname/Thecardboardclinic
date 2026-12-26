@@ -51,6 +51,7 @@ aside h2{font-size:clamp(29px,3vw,36px)}
 dl{margin:26px 0 16px}
 dl div:not([hidden]){display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid #ffffff40;padding:12px 0}
 dd{font-weight:700;margin:0;white-space:nowrap;color:#ffddba}
+dl:not(:has([data-service][hidden])) + .rate-help{display:none}
 aside p{color:#deece9;font-size:15px}
 .btn.light{color:#164d49;background:var(--paper);margin-top:22px}
 .btn.light:hover{background:var(--mint)}
@@ -67,7 +68,11 @@ details[open] summary::after{content:'−'}
 .contact a{flex:none}
 footer{padding-block:32px}
 @media(max-width:900px){
-  .bar nav,footer nav{gap:16px}
+  .bar{flex-wrap:wrap;gap:0;padding-top:8px}
+  .bar nav{order:3;width:100%;gap:8px}
+  .bar nav a{white-space:nowrap}
+  footer nav{gap:16px}
+  html{scroll-padding-top:125px}
   .hero,.care .split,.questions{grid-template-columns:1fr}
   .wrap{width:min(89%,670px)}
   figure{max-width:540px}
@@ -76,11 +81,12 @@ footer{padding-block:32px}
   h1 em{display:inline}
 }
 @media(max-width:680px){
-  .bar{min-height:64px;gap:14px}
+  .bar{min-height:64px}
   .logo{width:110px}
-  .login,.bar nav a:nth-child(n+3){display:none}
+  .bar nav a:nth-child(n+5){display:none}
+  .login{padding:5px 14px;font-size:13px}
   .bar nav a,footer nav a,figcaption,figcaption a{font-size:13px}
-  .bar nav{gap:13px}
+  .bar nav{gap:5px}
   .hero,.split{padding-block:36px;gap:28px}
   .actions{margin-top:22px;gap:14px}
   .btn{padding:12px 15px;font-size:14px;gap:8px}
@@ -91,7 +97,7 @@ footer{padding-block:32px}
   .contact .wrap{padding-block:36px}
   footer nav{flex-wrap:wrap;gap:8px 16px}
 }
-@media(max-width:365px){.logo{width:92px}.actions .btn{width:100%}.bar nav{gap:9px}h1{font-size:35px}}
+@media(max-width:365px){.logo{width:92px}.actions .btn{width:100%}.bar nav a{font-size:12px}h1{font-size:35px}}
 
 /* Singapore examples and in-person handover */
 .guide-link,.comparison a{color:#ffdfbf}
