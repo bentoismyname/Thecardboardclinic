@@ -1,3 +1,4 @@
+import {testimonials,testimonialsPath} from './testimonials.mjs';
 import {assessmentPages,assessmentPath} from './assessment.mjs';
 import {damageServices, damageGuide, damagePath} from './damage.mjs';
 import {aboutPage, aboutPath} from './about.mjs';
@@ -195,7 +196,7 @@ function servicePage(kind, config, s) {
 }
 
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
-  const headAssets = ['about','damage'].includes(kind) ? '' : articleDate
+  const headAssets = kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
@@ -233,7 +234,7 @@ ${headAssets}
 <main id="main">
 ${content}
 </main>
-<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="${damagePath}">Damage guide</a><a href="/blog/">Care guides</a></nav></footer>
+<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="${testimonialsPath}">Collector reviews</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="${damagePath}">Damage guide</a><a href="/blog/">Care guides</a></nav></footer>
 </body></html>\n`;
 }
 
@@ -246,6 +247,7 @@ export function buildServices(homepage) {
   const bucket = origin + '/storage/v1/object/public/portfolio-public/';
   const all = {...services,...damageServices(paths,bucket,escape)};
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config,all[kind])}));
+  pages.push({path:testimonialsPath,html:pageLayout(testimonials({home,brand,whatsapp,config}))});
   pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
   pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
   pages.push({path:damagePath,html:pageLayout(damageGuide({home,brand,whatsapp,paths,bucket,escape}))});

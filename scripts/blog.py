@@ -350,7 +350,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('scripts/case-studies.json', encoding='utf-8') as source:
     for study in json.load(source):

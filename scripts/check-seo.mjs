@@ -38,6 +38,7 @@ for (const [url, html] of pages) {
     assert.equal(matches.length, 1, `${url} expected one ${pattern}`);
     return matches[0][1];
   }
+  assert.equal(html.split('src="/measurement.js"').length,2,url);
   const meta = name => one(new RegExp(`<meta (?:name|property)="${name}" content="([^"]+)"`, 'g'));
   const title = one(/<title>([^<]+)<\/title>/g);
   const description = meta('description');
@@ -73,6 +74,7 @@ for (const [url, html] of pages) {
   const expected = {
     '/': ['WebSite', 'LocalBusiness', 'Service'],
     '/portfolio/': ['ImageGallery'],
+    '/testimonials/': ['CollectionPage','BreadcrumbList'],
     '/about/': ['AboutPage','BreadcrumbList'],
     '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
