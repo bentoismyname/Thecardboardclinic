@@ -1,3 +1,4 @@
+import {assessmentPages,assessmentPath} from './assessment.mjs';
 import {damageServices, damageGuide, damagePath} from './damage.mjs';
 import {aboutPage, aboutPath} from './about.mjs';
 import {studyPages} from './case-studies.mjs';
@@ -181,6 +182,7 @@ function servicePage(kind, config, s) {
   </aside>
 </div></section>
 <section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. These photos appear with the collector’s permission. Read <a href="/about/#standards">how we assess results and explain limits</a>.</p>
+  <p><a href="${assessmentPath}">Check whether your card can be fixed</a> and get a preliminary estimate.</p>
   <p>${s.examples}</p>${s.comparison || ""}
   </div>
   <div class="faq">${faq}</div>
@@ -195,7 +197,7 @@ function servicePage(kind, config, s) {
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
   const headAssets = ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
-    : config + '\n<script src="/service-prices.js" defer></script>';
+    : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
     `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${labels[id]}</a>`).join('');
   return `<!doctype html>
@@ -247,6 +249,7 @@ export function buildServices(homepage) {
   pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
   pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
   pages.push({path:damagePath,html:pageLayout(damageGuide({home,brand,whatsapp,paths,bucket,escape}))});
+  pages.push(...assessmentPages({home,brand,paths,whatsapp,config,pageLayout}));
   pages.push(...studyPages({home,brand,whatsapp,paths,bucket,pageLayout,escape}));
   return pages;
 }

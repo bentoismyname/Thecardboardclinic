@@ -105,6 +105,7 @@ export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
     <h1>Pokémon card damage <em>visual guide</em></h1>
     <p>Choose the sign you see. Compare five repairs from our Singapore workbench and a side-view drawing. Tap a photo to inspect it at full size.</p>
     <nav class="sign-links" aria-label="Choose a visible sign">${signs.map(([id,label])=>`<a href="#${id}">${label} ↓</a>`).join('')}</nav></section>
+    <nav class="sign-links more-signs" aria-label="More damage guides"><a href="/pokemon-card-repair-assessment-singapore/">Free card repair assessment</a> <a href="/pokemon-card-whitening-singapore/">White edges</a> <a href="/pokemon-card-scratches-singapore/">Foil scratches</a> <a href="/water-damaged-pokemon-cards-singapore/">Water damage</a></nav>
     ${sections}</div>
     <section class="contact"><div class="wrap"><div><h2>Seeing more than one mark?</h2>
     <p>Send the front, back and a close-up in side light for a free assessment. We’ll explain what may improve and what could remain. Check <a href="/pokemon-card-repair-cost-singapore/">repair costs in Singapore dollars</a> before arranging a public meetup.</p></div>

@@ -78,6 +78,10 @@ for (const [url, html] of pages) {
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-dent-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-crease-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    '/pokemon-card-repair-assessment-singapore/': ['WebPage','BreadcrumbList'],
+    '/pokemon-card-whitening-singapore/': ['WebPage','BreadcrumbList'],
+    '/pokemon-card-scratches-singapore/': ['WebPage','BreadcrumbList'],
+    '/water-damaged-pokemon-cards-singapore/': ['WebPage','BreadcrumbList'],
     [edge]: ['WebPage','Service','BreadcrumbList'],
     [warp]: ['WebPage','Service','BreadcrumbList'],
     [damage]: ['WebPage','ItemList','BreadcrumbList'],
@@ -186,6 +190,9 @@ for (const [repair, photo, codes] of [['dent','02',['dent']], ['crease','03',['c
   assert.ok(page.includes(encodeURIComponent('Pokémon card ' + repair + ' repair')));
   assert.ok(pages.get(site + guide).includes('href="' + path + '"'));
 }
+const assessment = pages.get(site+'/pokemon-card-repair-assessment-singapore/');
+assert.equal(new Set([...assessment.matchAll(/data-mark="([^"]+)"/g)].map(m=>m[1])).size,8);
+assert.ok(assessment.includes('/assessment.js') && assessment.includes('/service-prices.js'));
 const visual = pages.get(site+damage);
 for (const item of studies) {
   assert.ok(visual.includes(`href="/portfolio/${item.slug}/"`));

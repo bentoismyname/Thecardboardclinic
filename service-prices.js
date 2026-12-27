@@ -2,9 +2,10 @@
 (async function showRates() {
   const cfg = window.CARDBOARD_CLINIC_CONFIG;
   if (!cfg?.supabaseUrl || !cfg.supabaseAnonKey) return;
+  const assessment = document.querySelector('#assessment');
   const table = document.querySelector('#rate-examples');
   const rows = Array.from(document.querySelectorAll('[data-service]'));
-  const codes = rows.map(row => row.dataset.service);
+  const codes = assessment ? ['surface','warp','edge','dent','crease'] : rows.map(row => row.dataset.service);
   async function read(name, params) {
     const endpoint = new URL('/rest/v1/' + name, cfg.supabaseUrl);
     for (const [key,value] of Object.entries(params)) endpoint.searchParams.set(key,value);
@@ -25,9 +26,13 @@
   try {
     const [services,tiers] = await Promise.all([
       read('pricing_services',{select:'code,base,category',active:'eq.true',code:'in.(' + codes.join(',') + ')'}),
-      table ? read('pricing_tiers',{select:'min_value,max_value,multiplier',order:'id.asc'}) : []
+      (table || assessment) ? read('pricing_tiers',{select:'min_value,max_value,multiplier',order:'id.asc'}) : []
     ]);
     const rates = new Map(services.map(r => [r.code,r]));
+    if (assessment) {
+      assessment.dispatchEvent(new CustomEvent('clinic-rates',{detail:{rates,tiers}}));
+      return;
+    }
     const values = table ? Array.from(table.querySelectorAll('[data-value]'), th=>Number(th.dataset.value)) : [];
     const bands = values.map(value => tiers.find(b => b.min_value != null && value >= Number(b.min_value)
       && (b.max_value == null || value <= Number(b.max_value))));
