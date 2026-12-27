@@ -72,6 +72,10 @@ for (const [url, html] of pages) {
   const types = new Set(schemas.map(schema => schema['@type']));
   const path = new URL(url).pathname;
   const expected = {
+    '/pokemon-card-pre-grading-singapore/': ['WebPage','BreadcrumbList'],
+    '/pokemon-card-centering-calculator/': ['WebPage','BreadcrumbList','WebApplication'],
+    '/pokemon-card-grading-checklist/': ['WebPage','BreadcrumbList'],
+
     '/': ['WebSite', 'LocalBusiness', 'Service'],
     '/portfolio/': ['ImageGallery'],
     '/pokemon-card-repair-cost-vs-value-singapore/': ['WebPage','BreadcrumbList'],

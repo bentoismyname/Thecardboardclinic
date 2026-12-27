@@ -170,7 +170,7 @@ dict(
  slug="card-restoration-and-grading",
  title="Does Card Restoration Affect PSA Grading?",
  published="2026-11-27",
- modified="2026-12-20",
+ modified="2026-12-28",
  seo_title="Does Card Restoration Affect PSA Grading? | Cardboard Clinic",
  desc="Considering repairs before sending a Pokémon or sports card to PSA, BGS or CGC? Learn why treatment may affect grading and what to ask before you decide.",
  kicker="Grading",
@@ -192,6 +192,10 @@ dict(
 </ul>
 <p>If a numerical grade is your priority, check the grader’s current rules before anyone works on the card. Ask for a record of any previous work and disclose it when submitting. BGS and CGC set their own standards.</p>
 
+<h2>Should I clean my Pokémon card before PSA grading?</h2>
+<p>If grading is your goal, pause before trying to remove a mark. Look at the card under two light angles. Is the line on the sleeve, in the foil or on the surface? A dent that casts a shadow needs a different assessment from a fingerprint. Rubbing the spot could leave a new scratch.</p>
+<p>Photograph the mark first. Avoid solvents, polishing and pressing. If the card has already been treated, record what was done and check with the grading company before paying submission fees. Compare our <a href="/portfolio/pokemon-card-surface-haze-cleaning/">surface haze photos</a> to see how reflections change under light. Photos alone cannot establish grading eligibility.</p>
+<p><a href="/pokemon-card-pre-grading-singapore/">Pre-grading assessment</a> · <a href="/pokemon-card-centering-calculator/">Centering calculator</a> · <a href="/pokemon-card-grading-checklist/">Grading checklist</a></p>
 <h2>What we will and won't do</h2>
 <ul>
 <li>We <strong>do not</strong> trim, recolour, repaint or add fillers to cards.</li>
@@ -351,7 +355,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "pokemon-card-repair-cost-vs-value-singapore/", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "pokemon-card-pre-grading-singapore/", "pokemon-card-centering-calculator/", "pokemon-card-grading-checklist/", "pokemon-card-repair-cost-vs-value-singapore/", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('index.html', encoding='utf-8') as source:
     bucket = re.search(r'supabaseUrl:"(https://[a-z0-9]+\.supabase\.co)"',source.read()).group(1) + '/storage/v1/object/public/portfolio-public/'

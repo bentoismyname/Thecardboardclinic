@@ -1,0 +1,35 @@
+.grade{padding-block:36px 70px;max-width:1060px}
+.grade h1{font-size:clamp(36px,5vw,62px);max-width:940px}
+.grade>p{max-width:72ch;font-size:18px}
+.grade h2{margin-top:44px;font-size:clamp(27px,3vw,38px)}
+.grade .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.grade button,.grade input,.grade textarea{font:inherit;accent-color:var(--teal)}
+.grade button,.grade label.btn{cursor:pointer;font-weight:700;font-size:15px;position:relative}
+.grade button:not(.btn){background:transparent;padding:10px;color:var(--teal);border:1px solid var(--rule);border-radius:10px}
+.grade .btn{border:0}
+.grade .btn:focus-within{outline:3px solid #b85821;outline-offset:4px}
+.grade input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.onward{border-top:1px solid var(--rule);padding-top:26px;justify-content:space-between}
+.examples,.station{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:28px 0}
+.examples>div,#sheet,.station{background:white;border-radius:24px;border:1px solid var(--rule);padding:clamp(16px,2.3vw,32px)}
+.examples h2{margin:0;font-size:28px}
+.examples img{border-radius:12px;margin-bottom:20px;width:100%}
+#sheet{margin:26px 0;max-width:780px}
+#sheet label,.task b{display:block;font-weight:700}
+#sheet label.task{display:flex;gap:15px;border-top:1px solid var(--rule);padding:16px 0;font-weight:400;cursor:pointer}
+.task input{width:22px;height:22px;flex-shrink:0}
+.task:has(:checked){background:#edf8ee}
+#sheet textarea,#sheet input[type=text]{display:block;width:100%;margin:8px 0 16px;border:1px solid #79958e;border-radius:8px;padding:10px}
+.board canvas{width:100%;display:block;touch-action:none;cursor:crosshair;border-radius:16px}
+.readout,.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.readout{background:var(--teal);color:white;padding:18px;border-radius:16px}
+.readout strong{display:block;font:900 clamp(19px,2.2vw,30px) var(--round);font-variant-numeric:tabular-nums}
+.station fieldset{min-width:0;margin:0;border:1px solid var(--rule);border-radius:14px;padding:10px}
+.station legend{font-weight:700}
+.station input[type=range]{display:block;width:100%;height:28px;margin:0 0 4px}
+.level{display:flex;gap:10px;align-items:center;margin:18px 0;white-space:nowrap}
+.level input{min-width:0}
+#photoStatus{font-size:14px}
+.printed{display:none}
+@media(max-width:850px){.examples,.station{grid-template-columns:1fr;gap:18px}.board{max-width:390px;margin:auto}.grade .toolbar{gap:8px}.grade .toolbar>*{flex:auto;width:auto}.station .toolbar>*{font-size:13px;padding:9px}.station{font-size:14px}.readout{padding:12px}.grade .pairs{gap:6px}.station fieldset{padding:6px}}
+@media print{body:has(#sheet){background:white;font-size:11pt;line-height:1.35}body:has(#sheet) :is(header,footer,nav,.toolbar,.skip,.kicker,.grade>p),#sheet textarea,#sheet input[type=text]{display:none!important}.grade:has(#sheet){padding:0;width:100%}.grade:has(#sheet) h1{font-size:22pt}#sheet{border:none;padding:0}#sheet label.task{padding:9px 0;break-inside:avoid}.printed{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;margin-bottom:10px}}
