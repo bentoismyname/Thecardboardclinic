@@ -24,7 +24,7 @@ export function damageServices(paths,bucket,escape) {
       width,height,alt,cover:photoURL(file,bucket),
       images:corner.photos.map(([f])=>photoURL(f,bucket)),figure:pair(corner,bucket,escape,false),
       section:'What happened to the border?',
-      intro:'One knock can leave several marks. Start with the outline, then look at the colour.',
+      intro:'Look at the same corner from above and at table height. Does the white area stay the same when you move the light, or does a thin shadow travel with it? A flat patch of missing colour and a lifted layer need different decisions.',
       issues:[
         ['A raised lip','A sliver of the top layer may cast a shadow over the edge. Leave it in place. Pushing it down or adding glue can damage the finish.'],
         ['A small dip','If the layers sit together but a short section is pressed inward, compare our <a href="'+paths.dent+'">edge dent example</a>. Include the dip and the surrounding edge in one photo.'],
@@ -33,7 +33,7 @@ export function damageServices(paths,bucket,escape) {
       prices:[['edge','Edge or corner lift']],
       pricing:'The quote depends on your card’s ungraded value and the condition of the layers. Tell us if more than one corner is affected.',
       observation:'On Charizard EX 276/XY-P, follow the silver edge above the name. The after photo is closer. A fine line remained even after the edge sat flatter.',
-      examples:'Use our <a href="'+damagePath+'">visual damage guide</a> to compare a lifted edge with a crease or dent.',
+      examples:'Use our <a href="'+damagePath+'">visual damage guide</a> to compare a lifted edge with a crease or dent. For a different example, compare the <a href="/portfolio/pokemon-card-yellow-edge/">pale flecks on this yellow border</a>.',
       photoTip:'Take one close-up from above and another looking along the affected edge. Leave the card in its sleeve if the corner could catch.',
       faq:[
         ['Can you fix whitening on a Pokémon card?','Missing ink stays missing. If a lifted flap also casts a shadow, reducing the lift may change the outline while the white spot remains.'],
@@ -59,7 +59,7 @@ export function damageServices(paths,bucket,escape) {
       prices:[['warp','Warping or curling']],
       pricing:'We consider the ungraded value, severity of the bow and any other damage. A mild curl may only need a more stable storage environment.',
       observation:'The portfolio photos below show a surface crease for comparison. Look for a narrow vertical line below the yellow N. A smooth warp is easier to see along the full edge.',
-      examples:'Compare all the signs in our <a href="'+damagePath+'">visual damage guide</a>.',
+      examples:'For a useful side view, keep the lens level with the table and show both ends of the long edge in the same frame. Don’t hold the ends down. Compare the shape with our <a href="'+damagePath+'">visual damage guide</a>.',
       comparison:pair(crease,bucket,escape),
       photoTip:'Lower the camera to table height and include both ends against a straight background. Let the card rest naturally. Tell us how it was stored.',
       faq:[
@@ -73,8 +73,8 @@ export function damageServices(paths,bucket,escape) {
 
 export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
   const url = home + damagePath.slice(1);
-  const title = 'Pokémon Card Damage Guide for Singapore Collectors | '+brand;
-  const s = {description:'Identify dents, corner lift, creases, haze and warping with five Pokémon card before-and-after comparisons and a side-view diagram from Cardboard Clinic Singapore.',
+  const title = 'Pokémon Card Damage Library Singapore | '+brand;
+  const s = {description:'Filter real card close-ups by surface, edge or shape. Zoom in on dents, corner lift and creases, and use a side view to recognise warping in Singapore.',
     width:534,height:788,alt:crease.photos[0][3]};
   const signs = [
     ['corner','Raised corner','Corner lift',corner,'Look along the border. A small lip can cast a shadow even when the print is intact. A flat white fleck may be lost colour.'],
@@ -87,7 +87,7 @@ export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
   const sections = signs.map(([id,,name,item,tip],i)=>{
     const kind = item?.category || 'warp';
     const visual = item ? pair(item,bucket,escape,i>0) : '<figure>'+diagram+'<figcaption>Side view · illustration</figcaption></figure>';
-    return `<section id="${id}" class="split sign">
+    return `<section data-tags="${({corner:'edge',border:'edge pressure',haze:'surface',warp:'shape',crease:'shape pressure',dent:'pressure'})[id]}" id="${id}" class="split sign">
       <div><span class="kicker">0${i+1} / 06</span><h2>${name}</h2><p>${tip}</p>
       <p><strong>${item?'In these photos':'In Singapore'}</strong> · ${item?item.caption:'Tell us if the curl changed after you moved the card between an air-conditioned room and a more humid space.'}</p>
       <div class="actions"><a href="${paths[kind]}">${({edge:'Corner and edge repair',dent:'Dent repair',warp:'Warp repair',crease:'Crease repair',cleaning:'Surface cleaning',restoration:'Card restoration'})[kind]} →</a><a href="#signs">Back to signs ↑</a></div></div>
@@ -102,13 +102,15 @@ export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
   ]};
   const content = `<div class="wrap">
     <section class="damage-intro" id="signs"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Damage guide</nav>
-    <h1>Pokémon card damage <em>visual guide</em></h1>
-    <p>Choose the sign you see. Compare five repairs from our Singapore workbench and a side-view drawing. Tap a photo to inspect it at full size.</p>
+    <h1>Pokémon card damage <em>library</em></h1>
+    <p>Compare ten portfolio examples and a side-view illustration. Choose the closest sign, then open a photo to zoom in. Differences in lighting can change how a mark looks.</p>
+    <div hidden><label for="library-filter">Filter examples</label><br><select id="library-filter"><option value="all">All signs</option><option value="edge">Edges and corners</option><option value="surface">Surface and foil</option><option value="pressure">Dents and creases</option><option value="shape">Bends and folds</option></select><output id="lib-count" aria-live="polite"></output></div>
+    <dialog id="magnify" aria-label="Inspect portfolio photo"><button type="button">Close ×</button><label>Zoom <input type="range" min="100" max="400" step="25" value="100"><output>100%</output></label><div tabindex="0" aria-label="Scroll to inspect the enlarged photo"><img alt=""></div><p></p></dialog>
     <nav class="sign-links" aria-label="Choose a visible sign">${signs.map(([id,label])=>`<a href="#${id}">${label} ↓</a>`).join('')}</nav></section>
     <nav class="sign-links more-signs" aria-label="More damage guides"><a href="/pokemon-card-repair-assessment-singapore/">Free card repair assessment</a> <a href="/pokemon-card-whitening-singapore/">White edges</a> <a href="/pokemon-card-scratches-singapore/">Foil scratches</a> <a href="/water-damaged-pokemon-cards-singapore/">Water damage</a></nav>
     ${sections}
-    <h2>More close-ups from the workbench</h2>
-    ${studies.filter(item=>item.combined||item.assessment||item.slug==='akali-rogue-assassin-corner-lift').map(item=>`<section class="split sign"><div><h3>${item.short}</h3><p>${item.intro}</p><p>${item.caption}</p></div>${pair(item,bucket,escape)}</section>`).join('')}</div>
+    <h2 id="extra-signs">More close-ups from the workbench</h2>
+    ${studies.filter(item=>item.combined||item.assessment||item.slug==='akali-rogue-assassin-corner-lift').map(item=>`<section id="detail-${item.slug}" data-tags="${item.category==='edge'?'edge':item.category==='crease'?'shape pressure':'surface'}" class="split sign"><div><h3>${item.short}</h3><p>${item.intro}</p><p>${item.caption}</p><a href="#signs">Back to filters ↑</a></div>${pair(item,bucket,escape)}</section>`).join('')}</div>
     <section class="contact"><div class="wrap"><div><h2>Seeing more than one mark?</h2>
     <p>Send the front, back and a close-up in side light for a free assessment. We’ll explain what may improve and what could remain. Check <a href="/pokemon-card-repair-cost-singapore/">repair costs in Singapore dollars</a> before arranging a public meetup.</p></div>
     <a class="btn" href="${whatsapp}?text=Hi%2C%20can%20you%20help%20identify%20this%20card%20damage%3F">Ask on WhatsApp ↗</a></div></section>`;

@@ -1,0 +1,6 @@
+.cc-resources{width:min(91%,1080px);margin:32px auto 46px;padding:24px 0;border-block:1px solid #b6cdc3;color:#163e3a;font:16px/1.5 'DM Sans',system-ui,sans-serif}
+.cc-resources strong{font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.cc-resources div{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:12px}
+.cc-resources a{font-weight:600;color:#165956;text-decoration:underline;text-underline-offset:4px}
+.cc-resources a:hover{color:#943e1c}
+@media print{.cc-resources{display:none}}

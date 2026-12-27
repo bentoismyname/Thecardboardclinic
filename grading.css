@@ -33,3 +33,21 @@
 .printed{display:none}
 @media(max-width:850px){.examples,.station{grid-template-columns:1fr;gap:18px}.board{max-width:390px;margin:auto}.grade .toolbar{gap:8px}.grade .toolbar>*{flex:auto;width:auto}.station .toolbar>*{font-size:13px;padding:9px}.station{font-size:14px}.readout{padding:12px}.grade .pairs{gap:6px}.station fieldset{padding:6px}}
 @media print{body:has(#sheet){background:white;font-size:11pt;line-height:1.35}body:has(#sheet) :is(header,footer,nav,.toolbar,.skip,.kicker,.grade>p),#sheet textarea,#sheet input[type=text]{display:none!important}.grade:has(#sheet){padding:0;width:100%}.grade:has(#sheet) h1{font-size:22pt}#sheet{border:none;padding:0}#sheet label.task{padding:9px 0;break-inside:avoid}.printed{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;margin-bottom:10px}}
+.fieldwork>h2{font-size:clamp(26px,3vw,36px);margin-top:42px}
+.fieldwork .examples>section,#gc-results{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:clamp(18px,3vw,32px)}
+#grade-cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:5%;margin-block:38px}
+#grade-cost label{display:block;font-weight:700;margin-top:18px}
+#grade-cost input{display:block;width:100%;padding:12px;background:white;border-radius:9px;border:1px solid #70998e;color:var(--ink)}
+#grade-cost small{display:block;color:var(--muted);font-weight:400}
+#grade-cost h2{font-size:30px}
+#grade-cost label+h2{margin-top:36px}
+#gc-results{background:var(--mint);overflow-wrap:anywhere;position:sticky;top:94px}
+#gc-detail[hidden]{display:none}
+#gc-detail dl{display:grid;grid-template-columns:1fr auto;gap:10px;color:var(--ink)}
+#gc-detail dd{margin:0;font-weight:700;text-align:right}
+#gc-detail table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+#gc-detail th,#gc-detail td{padding:12px 2px;border-bottom:1px solid #acc8bb}
+#gc-detail th:first-child,#gc-detail caption{text-align:left}
+@media(max-width:800px){#grade-cost{grid-template-columns:100%;gap:26px}#gc-results{position:static;font-size:14px}}
+#gc-detail dd{color:var(--ink);white-space:normal}
+#gc-detail dl{grid-template-columns:1fr minmax(0,1fr)}

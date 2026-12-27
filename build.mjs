@@ -1,10 +1,11 @@
+import {related} from './scripts/related.mjs';
 import {studies, studyList, studyPath, photoURL} from './scripts/case-studies.mjs';
 import {mkdir, copyFile, cp, rm, readFile, writeFile} from 'node:fs/promises';
 import {buildServices} from './scripts/services.mjs';
 
 await rm('dist', {recursive: true, force: true});
 await mkdir('dist', {recursive: true});
-for (const file of ['brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js','assessment.js','testimonials.js','measurement.js','value.js','grading.js','grading.css','collector.css','condition.js','case-studies.css','case-photos.js']) {
+for (const file of ['brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js','assessment.js','testimonials.js','measurement.js','value.js','grading.js','resources.css','grading-cost.js','library.js','grading.css','collector.css','condition.js','case-studies.css','case-photos.js']) {
   await copyFile(file, 'dist/' + file);
 }
 await cp('assets', 'dist/assets', {recursive: true});
@@ -82,6 +83,6 @@ const sitemap = await readFile('dist/sitemap.xml','utf8');
 for (const [,link] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const file = 'dist'+new URL(link).pathname+'index.html';
   const html = await readFile(file,'utf8');
-  await writeFile(file,html.replace('</head>','<script defer src="/measurement.js"></script>\n</head>'));
+  await writeFile(file,related(new URL(link).pathname,html).replace('</head>','<script defer src="/measurement.js"></script>\n</head>'));
 }
 console.log('Static site built in dist/');

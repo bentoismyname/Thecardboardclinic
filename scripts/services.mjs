@@ -1,3 +1,4 @@
+import {fieldPages} from './fieldwork.mjs';
 import {collectorPages} from './collect.mjs';
 import {gradingPages} from './grading.mjs';
 import {valuePage,valuePath} from './value.mjs';
@@ -200,7 +201,10 @@ function servicePage(kind, config, s) {
 }
 
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
-  const headAssets = kind==='collect' ? '<link rel="stylesheet" href="/grading.css"><link rel="stylesheet" href="/collector.css"><script src="/condition.js" defer></script>' : kind==='grading' ? '<link rel="stylesheet" href="/grading.css"><script src="/grading.js" defer></script>' : kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
+  const headAssets = kind==='damage' ? '<script src="/library.js" defer></script>'
+    : kind==='costs' ? '<link rel="stylesheet" href="/grading.css"><script src="/grading-cost.js" defer></script>'
+    : kind==='partners' ? '<link rel="stylesheet" href="/grading.css">'
+    : kind==='collect' ? '<link rel="stylesheet" href="/grading.css"><link rel="stylesheet" href="/collector.css"><script src="/condition.js" defer></script>' : kind==='grading' ? '<link rel="stylesheet" href="/grading.css"><script src="/grading.js" defer></script>' : kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : kind==='value' ? '<script src="/value.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
@@ -251,6 +255,7 @@ export function buildServices(homepage) {
   const bucket = origin + '/storage/v1/object/public/portfolio-public/';
   const all = {...services,...damageServices(paths,bucket,escape)};
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config,all[kind])}));
+  for(const item of fieldPages({home,whatsapp})) pages.push({path:item.path,html:pageLayout(item)});
   for(const item of collectorPages({home,whatsapp})) pages.push({path:item.path,html:pageLayout(item)});
   for(const item of gradingPages({home,whatsapp})) pages.push({path:item.path,html:pageLayout(item)});
   pages.push({path:valuePath,html:pageLayout(valuePage({home,brand,config,whatsapp}))});

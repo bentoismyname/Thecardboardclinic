@@ -7,7 +7,7 @@ const scratch = '/pokemon-card-scratches-singapore/';
 const water = '/water-damaged-pokemon-cards-singapore/';
 const guides = [
   {
-    path:white, label:'White edges', title:'Pokémon Card Whitening in Singapore | Can It Be Fixed?',
+    path:white, label:'White edges', title:'Can Pokémon Card Whitening Be Fixed? Singapore',
     heading:'White edges on a Pokémon card', emphasis:'Can the colour come back?',
     description:'Check a white dot or worn Pokémon card border against corner lift, glare and edge dents. Learn what Singapore collectors can photograph before a trade.',
     lead:'A white speck on the blue back can be exposed paper, a reflection or a raised fibre. If the printed layer is gone, the white area will remain. We don’t repaint, trim or fill corners.',
@@ -23,7 +23,7 @@ const guides = [
     related:'/pokemon-card-corner-edge-repair-singapore/',more:'See corner lift options',choice:'white'
   },
   {
-    path:scratch,label:'Foil scratches',title:'Pokémon Card Scratches and Holo Lines in Singapore',
+    path:scratch,label:'Foil scratches',title:'Pokémon Card Scratches vs Holo Lines | Singapore',
     heading:'Scratches on Pokémon cards',emphasis:'Check the foil in side light',
     description:'Compare a holo scratch, print line and surface haze on a Pokémon card. See what cleaning can improve and how to document a mark for a Singapore buyer.',
     lead:'A fine line may disappear when you tilt a holo card. That alone can’t tell you whether it’s a scratch or a print line. Cleaning can remove some surface dirt. It can’t replace scratched foil.',
@@ -39,7 +39,7 @@ const guides = [
     related:'/pokemon-card-cleaning-singapore/',more:'What surface cleaning covers',choice:'scratch'
   },
   {
-    path:water,label:'Water damage',title:'Water-Damaged Pokémon Cards in Singapore | First Steps',
+    path:water,label:'Water damage',title:'Wet Pokémon Cards in Singapore | First Steps',
     heading:'Water-damaged Pokémon cards',emphasis:'What to do after a spill',
     description:'See what to do if Pokémon cards get wet in Singapore. Identify tide marks, ripples and separating layers, and learn when to leave a stuck sleeve in place.',
     lead:'After a spill, avoid rubbing the print or peeling apart stuck cards. A smooth curl, a wavy edge and a dried stain each call for a different assessment.',

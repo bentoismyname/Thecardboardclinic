@@ -71,7 +71,10 @@ for (const [url, html] of pages) {
     });
   const types = new Set(schemas.map(schema => schema['@type']));
   const path = new URL(url).pathname;
+  assert.ok(html.includes('class="cc-resources"'),url);
   const expected = {
+    '/partnerships/':['WebPage','BreadcrumbList'],
+    '/pokemon-card-grading-cost-calculator-singapore/':['WebPage','BreadcrumbList','WebApplication'],
     '/pokemon-card-tools/': ['CollectionPage','BreadcrumbList'],
     '/pokemon-card-condition-checker/': ['WebPage','BreadcrumbList','WebApplication'],
     '/pokemon-card-condition-guide/': ['WebPage','BreadcrumbList'],

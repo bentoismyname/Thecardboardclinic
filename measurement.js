@@ -15,7 +15,7 @@
   settings.style.cssText='display:block;margin:12px auto 28px;background:#f8f6f0;color:#164d49;border:0;border-radius:8px;text-decoration:underline;padding:9px;cursor:pointer;font:14px system-ui';
   panel.setAttribute('aria-label','Optional analytics');
   panel.style.cssText='position:fixed;bottom:14px;left:14px;width:min(390px,calc(100vw - 28px));box-sizing:border-box;padding:18px;background:white;color:#143f3c;box-shadow:0 4px 24px #103f3c33;border:1px solid #b9d2c8;border-radius:16px;font:15px/1.45 system-ui;z-index:10000;max-height:70vh;overflow:auto';
-  panel.innerHTML='<strong>Allow optional analytics?</strong><div style="margin:8px 0 14px">With your consent, Google Analytics uses cookies to measure public page visits, tool use and WhatsApp clicks. We exclude card values and messages. Change your choice at the bottom of the page. <a style="color:#175c59;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a></div>';
+  panel.innerHTML='<strong>Allow optional analytics?</strong><div style="margin:8px 0 14px">With your consent, Google Analytics uses cookies to measure public page visits, referrals, tool use, download requests and WhatsApp clicks. We exclude photos, notes, card values and messages. Change your choice at the bottom of the page. <a style="color:#175c59;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a></div>';
   let loaded=false;
   const send=(...args)=>{if(choice==='yes' && !privateView())gtag(...args)};
   function gtag(){window.dataLayer.push(arguments)}
@@ -78,13 +78,27 @@
   window.addEventListener('pageshow',sync);
   sync();
   const used=new Set();
+  function once(name){
+    if(!used.has(name)){used.add(name);send('event',name)}
+  }
   document.addEventListener('change',e=>{
     if(!e.isTrusted||choice!=='yes'||privateView())return;
+    const t=e.target;
+    if(t.closest('#meter'))once('centering_used');
+    if(t.closest('#sheet')&&t.type==='checkbox'&&t.checked)once('grading_checklist_used');
+    if(t.closest('#record')&&t.tagName==='SELECT'&&[...document.querySelectorAll('#record select')].every(f=>f.value!==''))once('condition_completed');
+    if(t.closest('#grade-cost')&&t.form?.checkValidity())once('grading_cost_used');
+    if(t.id==='library-filter')once('damage_library_used');
     const name=e.target.closest('#assessment')?'assessment_used':e.target.closest('#value-tool')||e.target.matches('#gpValue,.gp-check,#calcValue,#calcTreatments input')?'calculator_used':'';
-    if(name&&!used.has(name)){used.add(name);send('event',name)}
+    if(name)once(name);
   });
   document.addEventListener('click',e=>{
     if(!e.isTrusted||privateView())return;
+    if(choice!=='yes')return;
+    const action=new Map([['download','condition_download'],['printReport','condition_print'],['print','checklist_print'],['save','centering_download']]).get(e.target.id);
+    if(action)send('event',action);
+    if(e.target.matches?.('#meter canvas, #rotate, #save'))once('centering_used');
+    if(e.target.matches?.('.sign .pair img'))once('damage_library_used');
     const link=e.target.closest('a[href]');
     if(!link||link.origin!=='https://wa.me'||link.pathname!=='/6598221113')return;
     const placement=link.closest('#assessment')?'assessment':link.closest('#value-tool')?'value_calculator':link.closest('#pricing')?'pricing':link.classList.contains('wa-float')?'floating':'page';

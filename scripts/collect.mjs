@@ -43,6 +43,7 @@ const tools=[
  [check,'Condition checker','Record seven observations and save a condition report.'],
  ['/pokemon-card-damage-guide-singapore/','Visual damage guide','Compare your mark with close-ups from real cards.'],
  ['/pokemon-card-centering-calculator/','Centering calculator','Measure border ratios from a photo on your device.'],
+ ['/pokemon-card-grading-cost-calculator-singapore/','Grading cost calculator','Compare grading fees with three resale scenarios in SGD.'],
  ['/pokemon-card-grading-checklist/','Grading checklist','Print a sheet to take to a submission counter.'],
  ['/pokemon-card-repair-assessment-singapore/','Repair assessment','Explore options for a particular kind of damage.'],
  ['/#pricing','Repair price calculator','Estimate the cost in Singapore dollars.'],
