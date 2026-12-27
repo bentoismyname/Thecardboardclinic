@@ -26,6 +26,7 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
     const headline = item.name+' '+item.work;
     const name = escape(item.name).replace(/\d+\/[A-Z]+-[A-Z]+/g,'<span class="card-number">$&</span>');
     const service = paths[item.category];
+    const treatment = {dent:'dent repair', crease:'crease repair', restoration:'restoration', cleaning:'cleaning'}[item.category];
     const chat = whatsapp+'?text='+encodeURIComponent('Hi Cardboard Clinic, could you assess '+item.enquiry+'? I can send photos of both sides and a close-up.');
     const images = item.photos.map(([file,width,height,alt],i) => {
       const src = photoURL(file,bucket);
@@ -62,7 +63,7 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
     <span class="kicker">Cardboard Clinic · Singapore</span>
     <h1>${name} <em>${item.work}</em></h1>
     <p class="study-lead">${item.intro}</p>
-    <p class="study-date">Published <time datetime="${item.date}">${date}</time></p>
+    <p class="study-date">By <a href="/about/">Cardboard Clinic</a> · Published <time datetime="${item.date}">${date}</time></p>
   </div>
   <figure class="comparison-photos">
     <div>${pair}</div>
@@ -78,6 +79,7 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
       <p>${item.treatment}</p>
       <h2>${item.resultHeading}</h2>
       <p>${item.result}</p>
+      <p>Shared with the collector’s permission. Read <a href="/about/#standards">how we evaluate before and after photos</a>.</p>
       <p><a href="${item.guide}">${item.guideText} →</a></p>
     </div>
     <aside>
@@ -89,8 +91,8 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
   </div>
 </section>
 <section class="contact"><div class="wrap"><div>
-  <h2>Card ${item.category} in Singapore</h2>
-  <p>Check our <a href="${service}#prices">${item.category} rates in SGD</a> and send photos for a first assessment. If we need to inspect the card in person, we’ll agree on a <a href="${pricePath}#handover">meeting place and time in Singapore</a> with you.</p>
+  <h2>Card ${treatment} in Singapore</h2>
+  <p>Check our <a href="${service}#prices">${treatment} rates in SGD</a> and send photos for a first assessment. If we need to inspect the card in person, we’ll agree on a <a href="${pricePath}#handover">public meeting place and time in Singapore</a> with you.</p>
   <p>Results depend on the card. If you plan to submit yours for grading, <a href="/blog/card-restoration-and-grading/#psa">review the grading risks</a> before treatment.</p>
 </div><a href="${pricePath}" class="btn">Compare repair costs <span aria-hidden="true">→</span></a></div></section>
 </article>

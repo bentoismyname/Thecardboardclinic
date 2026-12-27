@@ -1,3 +1,4 @@
+import {aboutPage, aboutPath} from './about.mjs';
 import {studyPages} from './case-studies.mjs';
 import {priceGuide, pricePath} from './price-guide.mjs';
 const home = 'https://www.thecardboardclinic.com/';
@@ -176,20 +177,20 @@ function servicePage(kind, config) {
     <p><a class="guide-link" href="${pricePath}">Compare repair costs by card value</a></p><a class="btn light" href="/#pricing">Estimate your cost →</a>
   </aside>
 </div></section>
-<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. We share these photos with the collector’s permission.</p>
+<section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. These photos appear with the collector’s permission. Read <a href="/about/#standards">how we assess results and explain limits</a>.</p>
   <p>${s.examples}</p>
   </div>
   <div class="faq">${faq}</div>
 </section>
 <section class="contact"><div class="wrap"><div><h2>Show us your card</h2>
 <p>Send the front, back and a close-up on WhatsApp. ${s.photoTip}</p>
-<p>For an in-person inspection, we’ll agree on a <a href="${pricePath}#handover">public meeting place and time in Singapore</a> with you. You’ll receive a quote and approve the work before treatment starts.</p></div>
+<p>For an in-person inspection, we’ll agree on a <a href="${pricePath}#handover">public meeting place and time in Singapore</a> with you. We’ll confirm the price in SGD and verify your signed approval for each card before treatment starts.</p></div>
 <a class="btn" href="${chat}">WhatsApp +65 9822 1113 <span aria-hidden="true">↗</span></a></div></section>`;
   return pageLayout({kind, s, config, title, url, image, schema, content});
 }
 
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
-  const headAssets = articleDate
+  const headAssets = kind === 'about' ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).map(([id,href]) =>
@@ -227,7 +228,7 @@ ${headAssets}
 <main id="main">
 ${content}
 </main>
-<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="/blog/">Care guides</a></nav></footer>
+<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="/blog/">Care guides</a></nav></footer>
 </body></html>\n`;
 }
 
@@ -236,6 +237,7 @@ export function buildServices(homepage) {
   const config = homepage.match(/<script>window\.CARDBOARD_CLINIC_CONFIG=.*?<\/script>/)?.[0];
   if (!config) throw new Error('Missing public website configuration');
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config)}));
+  pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
   pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
   const origin = config.match(/supabaseUrl:"(https:\/\/[a-z0-9]+\.supabase\.co)"/)?.[1];
   if (!origin) throw new Error('Missing public portfolio host');

@@ -252,7 +252,7 @@ def head(title, desc, url, image, alt, size, extra_ld, published=None):
 <nav class="bl-nav"><a class="bl-hide" href="/#pricing">Pricing</a><a class="bl-hide" href="/portfolio/">Portfolio</a><a class="on" href="/blog/">Blog</a><a class="bl-login" href="/#portal">Log in</a></nav></div></header>
 """
 
-FOOT = f"""<footer class="bl-foot"><div class="wrap"><span>© 2026 Cardboard Clinic · Trading card repair in Singapore</span><span><a href="/">Home</a> · <a href="/#pricing">Pricing</a> · <a href="/portfolio/">Portfolio</a> · <a href="/blog/">Blog</a> · <a href="{WA}">WhatsApp 9822 1113</a></span></div></footer>
+FOOT = f"""<footer class="bl-foot"><div class="wrap"><span>© 2026 Cardboard Clinic · Trading card repair in Singapore</span><span><a href="/">Home</a> · <a href="/about/">About Cardboard Clinic</a> · <a href="/#pricing">Pricing</a> · <a href="/portfolio/">Portfolio</a> · <a href="/blog/">Blog</a> · <a href="{WA}">WhatsApp 9822 1113</a></span></div></footer>
 </body></html>
 """
 
@@ -298,12 +298,12 @@ def article(p, others):
 <p class="bl-crumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › {esc(p['kicker'])}</p>
 <span class="bl-eyebrow">{esc(p['kicker'])}</span>
 <h1>{esc(p['title'])}</h1>
-<p class="bl-meta">By Cardboard Clinic · {date_label}<time datetime="{display_date}">{formatted_date}</time> · <span>{max(3, round(words/220))} min read</span></p>
+<p class="bl-meta">By <a href="/about/">Cardboard Clinic</a> · {date_label}<time datetime="{display_date}">{formatted_date}</time> · <span>{max(3, round(words/220))} min read</span></p>
 <p class="bl-lede">{esc(p['lede'])}</p>
 {hero_img}
 {body}
 <section class="bl-faq"><h2>Common questions</h2>{faq}</section>
-<section class="bl-cta"><h2>Got a card that needs some help?</h2><p>Send clear photos of the front, back and the problem area. The first photo assessment is free, and you get a clear price before any work starts.</p><a class="bl-btn" href="{WA}">WhatsApp us · 9822 1113</a><a class="bl-btn alt" href="/#pricing">See prices</a></section>
+<section class="bl-cta"><h2>Got a card that needs some help?</h2><p>Send clear photos of the front, back and the problem area. The first photo assessment is free, and we verify your signed approval for the quoted work before we begin.</p><a class="bl-btn" href="{WA}">WhatsApp us · 9822 1113</a><a class="bl-btn alt" href="/#pricing">See prices</a></section>
 <section class="bl-more"><h2>More from the blog</h2><ul>{more}</ul></section>
 </main>
 """ + FOOT
@@ -320,7 +320,7 @@ def index():
     return head("Pokémon and Trading Card Care Guides | Cardboard Clinic",
                 "Compare dents, creases and lifted corners, learn how to store trading cards in Singapore’s humidity and check PSA’s rules before considering restoration.",
                 url, "/assets/og-image.jpg", "Illustration of gloved hands cleaning a Pokémon card at the workbench", (1200, 675), ld) + f"""<main class="wrap">
-<section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading.</p>
+<section class="bl-hero"><span class="bl-eyebrow">Cardboard Clinic blog</span><h1>Trading card care guides</h1><p>How to spot damage, store your cards in Singapore’s humidity and decide whether to repair a card before grading. Our guides draw on <a href="/portfolio/#case-studies">real repairs</a>. Learn <a href="/about/#standards">how we assess a result</a> before comparing your card.</p>
 <nav class="bl-topics" aria-label="Common card care questions">
 <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Lifted corners</a>
 <a href="/pokemon-card-cleaning-singapore/">Pokémon card cleaning</a>
@@ -342,7 +342,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('scripts/case-studies.json', encoding='utf-8') as source:
     for study in json.load(source):

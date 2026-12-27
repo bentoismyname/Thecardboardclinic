@@ -836,6 +836,7 @@ label.pick-row{cursor:pointer}
 .repair-topics{list-style:none;margin:0;padding:0}
 .repair-topics li+li{margin-top:20px;padding-top:20px;border-top:1px solid #c8d4ca}
 .repair-topics a{font:800 20px/1.28 var(--display);color:var(--ink)}
+.repair-topics p a{font:inherit;font-weight:700;color:#175c59}
 .repair-topics a:hover{color:#104b48}
 .repair-topics p{margin:6px 0 0;color:#526d68}
 .repair-topics a,#process p a,#faq details a,.ft-brand a,#gpGrid>p a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

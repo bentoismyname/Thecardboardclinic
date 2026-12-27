@@ -181,7 +181,8 @@ async function publishPortfolio(form){
 
 function renderReviews(){
   const published=reviews.filter(review=>review.is_published);
-  $('#reviewList').innerHTML=published.length?published.map(review=>`<article class="review-card"><span class="eyebrow">Collector review</span><p class="quote">“${esc(review.review_text)}”</p><strong>${esc(review.display_name)}</strong><small>${esc(review.review_source||'Previously received review')}</small></article>`).join(''):`<div class="review-placeholder"><strong>Collector feedback will appear here.</strong></div>`;
+  $('#reviews').hidden = published.length === 0;
+  $('#reviewList').innerHTML=published.map(review=>`<article class="review-card"><span class="eyebrow">Collector review</span><p class="quote">“${esc(review.review_text)}”</p><strong>${esc(review.display_name)}</strong><small>${esc(review.review_source||'Previously received review')}</small></article>`).join('');
 }
 // Loading the portfolio inserts cards above both the homepage prices and the gallery examples.
 // Re-align the destination only if the visitor hasn't started navigating or scrolling elsewhere.

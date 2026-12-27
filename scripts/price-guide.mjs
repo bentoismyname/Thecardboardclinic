@@ -88,7 +88,7 @@ export function priceGuide({home, brand, whatsapp, paths, config}) {
   <span class="kicker">Meeting by arrangement</span>
   <h2>How to hand over a card in Singapore</h2>
   <p>Send a full photo of the front, one of the back and a close-up of the mark. For a dent or crease, shine a light across the card from the side.</p>
-  <p>We’ll discuss what could improve, then agree on a meeting place and time with you in Singapore. Wait for confirmation before travelling. You’ll receive a quote and approve the treatment before we begin.</p>
+  <p>We’ll discuss what could improve, then agree on a public meeting place and time with you in Singapore. Wait for confirmation before travelling. We verify your signed approval for each quote before work starts. See <a href="/about/#handover">how to follow your card through to return</a>.</p>
 </div><a href="${chat}" class="btn">Free WhatsApp assessment <span aria-hidden="true">↗</span></a></div></section>`;
   return {s, config, title, url, image, schema, content};
 }

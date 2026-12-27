@@ -71,6 +71,7 @@ for (const [url, html] of pages) {
   const expected = {
     '/': ['WebSite', 'LocalBusiness', 'Service'],
     '/portfolio/': ['ImageGallery'],
+    '/about/': ['AboutPage','BreadcrumbList'],
     '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-dent-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
@@ -81,6 +82,9 @@ for (const [url, html] of pages) {
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') || types.has('Article') ? 'article' : 'website');
   if (study) {
+    const target = site + '/pokemon-card-' + ({dent:'dent-repair', crease:'crease-repair'}[study.category] || study.category) + '-singapore/';
+    assert.ok(html.includes('href="' + new URL(target).pathname + '#prices"'),url);
+    assert.equal(schemas.find(s=>s['@type']==='Article').about['@id'],target+'#service');
     const article = schemas.find(schema => schema['@type'] === 'Article');
     const photos = [...html.matchAll(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)" fetchpriority="high">/g)];
     assert.equal(article.url,url);
@@ -173,6 +177,23 @@ for (const [repair, photo, codes] of [['dent','02',['dent']], ['crease','03',['c
   assert.ok(page.includes(encodeURIComponent('Pokémon card ' + repair + ' repair')));
   assert.ok(pages.get(site + guide).includes('href="' + path + '"'));
 }
+// Measure reachability from the public homepage, excluding hidden app views.
+const depth = new Map([[site+'/',0]]);
+for (const [url, distance] of depth) {
+  const html = pages.get(url).replace(/<section id="portfolioView"[\s\S]*?<footer /, '<footer ');
+  if (url !== site+'/about/') assert.ok(html.includes('href="/about/"'),url);
+  for (const [,href] of html.matchAll(/<a\b[^>]*? href="(\/[^"]*)"/g)) {
+    const target = new URL(href,site);
+    const key = target.origin + target.pathname;
+    if (pages.has(key) && !depth.has(key)) depth.set(key,distance+1);
+  }
+}
+assert.equal(depth.size,pages.size,'Every sitemap URL should be reachable from home');
+assert.ok(Math.max(...depth.values()) <= 2);
+const about = pages.get(site+'/about/');
+assert.doesNotMatch(about,/supabaseAnonKey|service-prices.js|@gmail\.com/);
+assert.ok(about.includes('id="handover"') && about.includes('id="standards"'));
+console.log('Homepage link depth:', [...new Set(depth.values())].map(d=>[d,[...depth.values()].filter(n=>n===d).length]));
 const related = services.get(site + '/').isRelatedTo;
 for (const [url, service] of services) {
   if (url === site + '/') continue;
