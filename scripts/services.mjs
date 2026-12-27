@@ -1,3 +1,4 @@
+import {collectorPages} from './collect.mjs';
 import {gradingPages} from './grading.mjs';
 import {valuePage,valuePath} from './value.mjs';
 import {testimonials,testimonialsPath} from './testimonials.mjs';
@@ -199,7 +200,7 @@ function servicePage(kind, config, s) {
 }
 
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
-  const headAssets = kind==='grading' ? '<link rel="stylesheet" href="/grading.css"><script src="/grading.js" defer></script>' : kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
+  const headAssets = kind==='collect' ? '<link rel="stylesheet" href="/grading.css"><link rel="stylesheet" href="/collector.css"><script src="/condition.js" defer></script>' : kind==='grading' ? '<link rel="stylesheet" href="/grading.css"><script src="/grading.js" defer></script>' : kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : kind==='value' ? '<script src="/value.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
@@ -237,7 +238,7 @@ ${headAssets}
 <main id="main">
 ${content}
 </main>
-<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="${testimonialsPath}">Collector reviews</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="${damagePath}">Damage guide</a><a href="/pokemon-card-pre-grading-singapore/">Pre-grading</a><a href="/pokemon-card-centering-calculator/">Centering tool</a><a href="/blog/">Care guides</a></nav></footer>
+<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="${testimonialsPath}">Collector reviews</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="${damagePath}">Damage guide</a><a href="/pokemon-card-tools/">Collector toolkit</a><a href="/pokemon-card-pre-grading-singapore/">Pre-grading</a><a href="/pokemon-card-centering-calculator/">Centering tool</a><a href="/blog/">Care guides</a></nav></footer>
 </body></html>\n`;
 }
 
@@ -250,6 +251,7 @@ export function buildServices(homepage) {
   const bucket = origin + '/storage/v1/object/public/portfolio-public/';
   const all = {...services,...damageServices(paths,bucket,escape)};
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config,all[kind])}));
+  for(const item of collectorPages({home,whatsapp})) pages.push({path:item.path,html:pageLayout(item)});
   for(const item of gradingPages({home,whatsapp})) pages.push({path:item.path,html:pageLayout(item)});
   pages.push({path:valuePath,html:pageLayout(valuePage({home,brand,config,whatsapp}))});
   pages.push({path:testimonialsPath,html:pageLayout(testimonials({home,brand,whatsapp,config}))});

@@ -1,0 +1,26 @@
+.collection .crumb{flex-wrap:wrap}
+.collection h1{max-width:24ch}
+.collection .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;margin-top:24px}
+.collection .tiles a{display:block;background:white;border:1px solid var(--rule);border-radius:18px;padding:23px;text-decoration:none;font-weight:400}
+.collection .tiles a:first-child{background:var(--teal);color:white}
+.collection .tiles a:hover{box-shadow:inset 0 0 0 2px #54978b}
+.collection .tiles small{letter-spacing:2px;font-weight:700}
+.collection .tiles strong{display:block;font:900 23px/1.2 var(--round);margin:15px 0 8px}
+.collection .story,#record{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:start;margin:32px 0}
+.collection figure{margin:0;background:white;border-radius:18px;border:1px solid var(--rule);padding:14px}
+.collection figure img{width:100%;border-radius:12px;max-height:470px;object-fit:contain}
+.collection figcaption{display:block;padding:16px 6px 5px;color:var(--muted)}
+.collection figcaption a,#next a{display:block;margin-top:6px;text-decoration:underline}
+.collection .story h2,#summary h2{font-size:clamp(25px,3vw,32px);margin-top:30px}
+.collection .story h2:first-child{margin-top:0}
+.collection article p{font-size:18px}
+#record label{display:block;font-weight:700;font-size:18px}
+#record small{display:block;font-weight:400;color:var(--muted)}
+#record :is(select,input,textarea){width:100%;background:white;color:var(--ink);padding:11px 14px;margin:7px 0 18px;border:1px solid #86aca3;border-radius:10px;font:inherit}
+#summary{background:var(--mint);padding:clamp(17px,2.4vw,30px);border-radius:22px;overflow-wrap:anywhere;min-width:0}
+#summary progress{width:100%;accent-color:var(--teal)}
+#summary button:disabled{opacity:.55;cursor:default}
+#log{white-space:pre-wrap;font-size:15px;line-height:1.85;border-top:1px solid #abc8bf;margin-top:16px;padding-top:12px}
+@media(min-width:851px) and (min-height:890px){#summary,.collection .story figure{position:sticky;top:100px}}
+@media(max-width:850px){.collection .story,#record{grid-template-columns:minmax(0,1fr);gap:24px}.collection .crumb{gap:5px}}
+@media print{body:has(#record) :is(header,footer,nav,.toolbar,.examples,.skip,#next,#record>div,.collection>p,.collection>h2,button,progress){display:none!important}#record{display:block;margin:10px 0}#summary{padding:0;background:white;position:static}#summary:after{content:'Self-reported observations only. No grade, authentication or valuation.'}.collection{padding:0}.collection h1{font-size:24pt}}

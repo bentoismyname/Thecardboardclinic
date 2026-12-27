@@ -342,6 +342,7 @@ def index():
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
 <a href="/pokemon-card-repair-cost-singapore/">Repair costs in SGD</a>
+<a href="/pokemon-card-tools/">Collector toolkit</a> · <a href="/pokemon-card-condition-checker/">Check card condition</a>
 <a href="/pokemon-card-repair-cost-vs-value-singapore/">Is repair worth it?</a>
 </nav></section>
 <section class="bl-grid">{cards}</section>
@@ -355,7 +356,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "pokemon-card-pre-grading-singapore/", "pokemon-card-centering-calculator/", "pokemon-card-grading-checklist/", "pokemon-card-repair-cost-vs-value-singapore/", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "pokemon-card-tools/", "pokemon-card-condition-checker/", "pokemon-card-condition-guide/", "damaged-pokemon-card-value/", "buying-damaged-pokemon-cards-singapore/", "inspect-pokemon-cards-before-buying/", "how-to-photograph-pokemon-cards/", "pokemon-card-factory-defects-vs-damage/", "pokemon-card-pre-grading-singapore/", "pokemon-card-centering-calculator/", "pokemon-card-grading-checklist/", "pokemon-card-repair-cost-vs-value-singapore/", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('index.html', encoding='utf-8') as source:
     bucket = re.search(r'supabaseUrl:"(https://[a-z0-9]+\.supabase\.co)"',source.read()).group(1) + '/storage/v1/object/public/portfolio-public/'
