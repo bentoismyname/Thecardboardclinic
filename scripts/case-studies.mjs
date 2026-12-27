@@ -7,16 +7,21 @@ const labels = ['Before','After'];
 
 // Only use the approved public portfolio bucket. Keep the source photos at their original URLs.
 export function photoURL(file, bucket) {
+  if (/^\/assets\/cases\/[a-z-]+-before-after\.jpg$/.test(file)) return file;
   if (/^\/assets\/cases\/case-\d+-(before|after)\.webp$/.test(file)) return file;
   if (!/^[0-9a-f-]{36}-(before|after)\.jpg$/.test(file)) throw Error('Unexpected case photo');
   return bucket + file;
 }
 
 export function studyList() {
-  return `<nav class="study-index" id="case-studies" aria-label="Pokémon repair case studies">
-    <h2>Pokémon repair case studies</h2>
-    <div>${studies.map(item=>`<a href="${studyPath(item)}" data-repair="${item.photos[0][0]}">${item.short} <span aria-hidden="true">↗</span></a>`).join('')}</div>
-  </nav>`;
+  return `<nav class="study-index" id="case-studies" aria-label="Trading card case studies">
+    <h2>Trading card case studies</h2>
+    <div>${studies.map(item=>`<a href="${studyPath(item)}" data-repair="${item.photos[0][0]}" data-photos="${encodeURIComponent(JSON.stringify(item.photos))}">${item.short} <span aria-hidden="true">↗</span></a>`).join('')}</div>
+  </nav>
+  <div class="pf-cases photo-stories">${studies.filter(item=>item.combined||item.detail).map(item=>{
+    const [src,w,h,alt]=item.detail||item.photos[0];
+    return `<article class="pf-case"><a href="${studyPath(item)}"><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">${item.short} →</a></article>`;
+  }).join('')}</div>`;
 }
 
 export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, escape}) {
@@ -28,29 +33,29 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
     const service = paths[item.category];
     const treatment = {edge:'corner and edge repair', dent:'dent repair', crease:'crease repair', restoration:'restoration', cleaning:'cleaning'}[item.category];
     const chat = whatsapp+'?text='+encodeURIComponent('Hi Cardboard Clinic, could you assess '+item.enquiry+'? I can send photos of both sides and a close-up.');
-    const images = item.photos.map(([file,width,height,alt],i) => {
+    const images = [...item.photos,...(item.detail?[item.detail]:[])].map(([file,width,height,alt],i) => {
       const src = photoURL(file,bucket);
       const contentUrl = new URL(src,home).href;
-      return {src,width,height,alt,label:labels[i],contentUrl};
+      return {src,width,height,alt,label:item.combined?"Before and after":labels[i]||"Detail",contentUrl};
     });
     const schema = {
       '@context':'https://schema.org',
       '@graph':[
         {'@type':'Article','@id':url+'#study',url,mainEntityOfPage:url,headline,
-          description:item.description,articleSection:'Pokémon card repair case studies',inLanguage:'en-SG',
-          datePublished:item.date,dateModified:item.date,
+          description:item.description,articleSection:'Trading card case studies',inLanguage:'en-SG',
+          datePublished:item.date,dateModified:item.modified||item.date,
           author:{'@type':'Organization','@id':home+'#business',name:brand,url:home},
           publisher:{'@type':'Organization','@id':home+'#business',name:brand,url:home,logo:home+'assets/logo.png'},
           isPartOf:{'@id':gallery+'#gallery'},about:{'@type':'Service','@id':new URL(service,home).href+'#service'},
           contentLocation:{'@type':'Place',name:'Singapore'},
-          image:images.map(({contentUrl,width,height,alt})=>({'@type':'ImageObject',url:contentUrl,contentUrl,width,height,caption:alt}))},
+          image:images.map(({contentUrl,width,height,alt,label})=>({'@type':'ImageObject',name:item.short+' · '+label,isPartOf:{'@id':url+'#study'},url:contentUrl,contentUrl,width,height,caption:alt}))},
         {'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[
           {'@type':'ListItem',position:1,name:'Home',item:home},
           {'@type':'ListItem',position:2,name:'Portfolio',item:gallery},
           {'@type':'ListItem',position:3,name:headline,item:url}]}
       ]
     };
-    const pair = images.map(({src,width,height,alt,label})=>`<a href="${src}" class="study-photo" aria-label="Enlarge ${label.toLowerCase()} photo">
+    const pair = images.slice(0,2).map(({src,width,height,alt,label})=>`<a href="${src}" class="study-photo" data-stage="${label}" aria-label="Enlarge ${label.toLowerCase()} photo">
       <span>${label}<span aria-hidden="true">↗</span></span>
       <img src="${src}" width="${width}" height="${height}" alt="${escape(alt)}" fetchpriority="high">
     </a>`).join('');
@@ -73,13 +78,17 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
 <section class="care">
   <div class="wrap study-story">
     <div>
-      <span class="kicker">Assessment and treatment</span>
+      <span class="kicker">${item.combined?"Photo comparison":item.assessment?"Photo assessment":"Assessment and treatment"}</span>
       <h2>${item.heading}</h2>
       <p>${item.condition}</p>
       <p>${item.treatment}</p>
+      ${item.detail?`<figure class="detail-photo"><a href="${item.detail[0]}"><img src="${item.detail[0]}" width="${item.detail[1]}" height="${item.detail[2]}" loading="lazy" alt="${escape(item.detail[3])}"></a><figcaption>${item.detailCaption||"Case 05 · Find VEN on each side, then trace the curve to the tiny pale spot on the lower edge. Tap to see the full comparison."}</figcaption></figure>`:''}
       <h2>${item.resultHeading}</h2>
       <p>${item.result}</p>
-      <p>Shared with the collector’s permission. Read <a href="/about/#standards">how we evaluate before and after photos</a>.</p>
+      <p>${item.combined?"The exact treatment is unconfirmed. ":"Shared with the collector’s permission. "}Read <a href="/about/#standards">how we evaluate before and after photos</a>.</p>
+      <h2>Is treatment worth the cost?</h2>
+      <p>${item.decision}</p>
+      <p><a href="/pokemon-card-repair-cost-vs-value-singapore/#${item.category==='cleaning'?'surface':item.category==='restoration'?'quote':item.category}">Compare the fee with your card’s value →</a></p>
       <p><a href="${item.guide}">${item.guideText} →</a></p>
     </div>
     <aside>
@@ -96,7 +105,7 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
   <p>Results depend on the card. If you plan to submit yours for grading, <a href="/blog/card-restoration-and-grading/#psa">review the grading risks</a> before treatment.</p>
 </div><a href="${pricePath}" class="btn">Compare repair costs <span aria-hidden="true">→</span></a></div></section>
 </article>
-<nav class="wrap study-more" aria-label="Other Pokémon repair case studies">
+<nav class="wrap study-more" aria-label="Other trading card case studies">
   <a href="/portfolio/#case-studies">All case studies</a>${related}
 </nav>
 <dialog id="photo-viewer" aria-labelledby="photo-stage">

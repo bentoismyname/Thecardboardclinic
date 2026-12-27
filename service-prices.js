@@ -2,10 +2,11 @@
 (async function showRates() {
   const cfg = window.CARDBOARD_CLINIC_CONFIG;
   if (!cfg?.supabaseUrl || !cfg.supabaseAnonKey) return;
-  const assessment = document.querySelector('#assessment');
+  const calculator = document.querySelector('#value-tool');
+  const assessment = calculator || document.querySelector('#assessment');
   const table = document.querySelector('#rate-examples');
   const rows = Array.from(document.querySelectorAll('[data-service]'));
-  const codes = assessment ? ['surface','warp','edge','dent','crease'] : rows.map(row => row.dataset.service);
+  const codes = calculator ? ['surface','residue','edge','warp','dent','crease'] : assessment ? ['surface','warp','edge','dent','crease'] : rows.map(row => row.dataset.service);
   async function read(name, params) {
     const endpoint = new URL('/rest/v1/' + name, cfg.supabaseUrl);
     for (const [key,value] of Object.entries(params)) endpoint.searchParams.set(key,value);
@@ -66,6 +67,7 @@
         money(dent) + ' comes to ' + money(clean + dent) + ' before any adjustments.';
     }
   } catch {
+    if(calculator) calculator.dispatchEvent(new CustomEvent('clinic-rates',{detail:{rates:new Map(),tiers:[]}}));
     // Do not substitute demo prices for the current clinic rates.
   }
 })();

@@ -37,6 +37,7 @@ export function priceGuide({home, brand, whatsapp, paths, config}) {
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Repair costs</nav>
     <h1>Pokémon card repair costs <em>in Singapore</em></h1>
     <p>We assess photos for free. Surface cleaning has a flat rate per card. For a dent, crease or lifted corner, the price depends on what your card is worth ungraded.</p>
+    <p><a href="/pokemon-card-repair-cost-vs-value-singapore/">Calculate the break-even value after repair →</a></p>
     <div class="actions"><a href="/#pricing" class="btn">Estimate my card’s cost <span aria-hidden="true">→</span></a><a class="more" href="#handover">How to hand over a card</a></div>
   </div>
   <aside class="comparison" aria-label="Example repair prices">

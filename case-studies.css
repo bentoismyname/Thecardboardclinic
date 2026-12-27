@@ -47,3 +47,8 @@ html:has(#photo-viewer[open]){overflow:hidden}
  .study aside{padding:22px 18px}
  .study-more{flex-direction:column;align-items:start}
 }
+.comparison-photos>div:has(>.study-photo:only-child){grid-template-columns:1fr;max-width:380px;margin:auto}
+#photo-viewer button[hidden]{display:none}
+.detail-photo{max-width:530px;margin:26px 0}
+.detail-photo img{border-radius:14px}
+.detail-photo figcaption{display:block;margin:12px 0 0}

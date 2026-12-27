@@ -8,7 +8,7 @@ const diagram = '<img src="/assets/card-profile.svg" width="560" height="380" al
 function pair(study, bucket, escape, lazy=true) {
   const photos = study.photos.map(([file,w,h,alt],i)=>{
     const src = photoURL(file,bucket);
-    return `<div><a href="${src}"><img src="${src}" width="${w}" height="${h}" alt="${escape(alt)}" ${lazy?'loading="lazy"':'fetchpriority="high"'}></a><span>${i?'After':'Before'}</span></div>`;
+    return `<div><a href="${src}"><img src="${src}" width="${w}" height="${h}" alt="${escape(alt)}" ${lazy?'loading="lazy"':'fetchpriority="high"'}></a><span>${study.combined?'Before and after':i?'After':'Before'}</span></div>`;
   });
   return `<figure><div class="pair">${photos.join('')}</div><figcaption><strong>${study.short}</strong><a href="${studyPath(study)}">View case →</a></figcaption></figure>`;
 }
@@ -90,7 +90,7 @@ export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
     return `<section id="${id}" class="split sign">
       <div><span class="kicker">0${i+1} / 06</span><h2>${name}</h2><p>${tip}</p>
       <p><strong>${item?'In these photos':'In Singapore'}</strong> · ${item?item.caption:'Tell us if the curl changed after you moved the card between an air-conditioned room and a more humid space.'}</p>
-      <div class="actions"><a href="${paths[kind]}">${({edge:'Corner and edge repair',dent:'Dent repair',warp:'Warp repair',crease:'Crease repair',cleaning:'Surface cleaning'})[kind]} →</a><a href="#signs">Back to signs ↑</a></div></div>
+      <div class="actions"><a href="${paths[kind]}">${({edge:'Corner and edge repair',dent:'Dent repair',warp:'Warp repair',crease:'Crease repair',cleaning:'Surface cleaning',restoration:'Card restoration'})[kind]} →</a><a href="#signs">Back to signs ↑</a></div></div>
       ${visual}</section>`;
   }).join('\n');
   const schema = {'@context':'https://schema.org','@graph':[
@@ -106,7 +106,9 @@ export function damageGuide({home,brand,whatsapp,paths,bucket,escape}) {
     <p>Choose the sign you see. Compare five repairs from our Singapore workbench and a side-view drawing. Tap a photo to inspect it at full size.</p>
     <nav class="sign-links" aria-label="Choose a visible sign">${signs.map(([id,label])=>`<a href="#${id}">${label} ↓</a>`).join('')}</nav></section>
     <nav class="sign-links more-signs" aria-label="More damage guides"><a href="/pokemon-card-repair-assessment-singapore/">Free card repair assessment</a> <a href="/pokemon-card-whitening-singapore/">White edges</a> <a href="/pokemon-card-scratches-singapore/">Foil scratches</a> <a href="/water-damaged-pokemon-cards-singapore/">Water damage</a></nav>
-    ${sections}</div>
+    ${sections}
+    <h2>More close-ups from the workbench</h2>
+    ${studies.filter(item=>item.combined||item.assessment||item.slug==='akali-rogue-assassin-corner-lift').map(item=>`<section class="split sign"><div><h3>${item.short}</h3><p>${item.intro}</p><p>${item.caption}</p></div>${pair(item,bucket,escape)}</section>`).join('')}</div>
     <section class="contact"><div class="wrap"><div><h2>Seeing more than one mark?</h2>
     <p>Send the front, back and a close-up in side light for a free assessment. We’ll explain what may improve and what could remain. Check <a href="/pokemon-card-repair-cost-singapore/">repair costs in Singapore dollars</a> before arranging a public meetup.</p></div>
     <a class="btn" href="${whatsapp}?text=Hi%2C%20can%20you%20help%20identify%20this%20card%20damage%3F">Ask on WhatsApp ↗</a></div></section>`;

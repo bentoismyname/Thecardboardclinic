@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.thecardboardclinic.com/</loc></url>
+  <url><loc>https://www.thecardboardclinic.com/pokemon-card-repair-cost-vs-value-singapore/</loc></url>
   <url><loc>https://www.thecardboardclinic.com/testimonials/</loc></url>
   <url><loc>https://www.thecardboardclinic.com/pokemon-card-repair-assessment-singapore/</loc></url>
   <url><loc>https://www.thecardboardclinic.com/pokemon-card-whitening-singapore/</loc></url>
@@ -17,11 +18,16 @@
   <url><loc>https://www.thecardboardclinic.com/pokemon-card-repair-cost-singapore/</loc></url>
   <url><loc>https://www.thecardboardclinic.com/pokemon-card-dent-repair-singapore/</loc></url>
   <url><loc>https://www.thecardboardclinic.com/pokemon-card-crease-repair-singapore/</loc></url>
-  <url><loc>https://www.thecardboardclinic.com/portfolio/boss-pikachu-dent-repair/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.thecardboardclinic.com/portfolio/charizard-ex-276-xy-p-corner-lift/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-edge-dent/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-surface-crease/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-surface-haze-cleaning/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/boss-pikachu-dent-repair/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/01a7ddde-2f92-4fde-8ea2-2d6306f8cf4d-before.jpg</image:loc></image:image><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/c4cb9657-5957-429b-b55a-156dd68232c3-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/charizard-ex-276-xy-p-corner-lift/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/d5cb6780-da34-4f03-accc-91c537ce1cf4-before.jpg</image:loc></image:image><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/a07b46f5-0b7a-4a81-85b0-47db080678fc-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-edge-dent/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-02-before.webp</image:loc></image:image><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-02-after.webp</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-surface-crease/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-03-before.webp</image:loc></image:image><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-03-after.webp</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-surface-haze-cleaning/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-04-before.webp</image:loc></image:image><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/case-04-after.webp</image:loc></image:image><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/pokemon-surface-haze-before-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/articuno-ex-crease-assessment/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/f211b35e-c66c-4744-9e25-7da2a432375e-before.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/akali-rogue-assassin-corner-lift/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/e1650899-9099-441b-a837-eaeccb3901ac-before.jpg</image:loc></image:image><image:image><image:loc>https://rmhbajjfbzbvmqkhklho.supabase.co/storage/v1/object/public/portfolio-public/a1b101a5-f6bd-4196-9bb4-78dc32d09a2c-after.jpg</image:loc></image:image><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/akali-corner-lift-before-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/foil-border-close-up/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/foil-border-close-up-before-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-yellow-edge/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/pokemon-yellow-edge-before-after.jpg</image:loc></image:image></url>
+  <url><loc>https://www.thecardboardclinic.com/portfolio/pokemon-card-artwork-surface-mark/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://www.thecardboardclinic.com/assets/cases/pokemon-artwork-mark-before-after.jpg</image:loc></image:image></url>
   <url><loc>https://www.thecardboardclinic.com/blog/can-a-dented-pokemon-card-be-fixed/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://www.thecardboardclinic.com/blog/creased-trading-card-repair/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://www.thecardboardclinic.com/blog/store-trading-cards-singapore-humidity/</loc><lastmod>2026-12-21</lastmod></url>

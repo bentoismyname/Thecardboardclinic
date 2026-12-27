@@ -1,10 +1,10 @@
-import {studies, studyList, studyPath} from './scripts/case-studies.mjs';
+import {studies, studyList, studyPath, photoURL} from './scripts/case-studies.mjs';
 import {mkdir, copyFile, cp, rm, readFile, writeFile} from 'node:fs/promises';
 import {buildServices} from './scripts/services.mjs';
 
 await rm('dist', {recursive: true, force: true});
 await mkdir('dist', {recursive: true});
-for (const file of ['brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js','assessment.js','testimonials.js','measurement.js','case-studies.css','case-photos.js']) {
+for (const file of ['brand.css','app.js','scroll-hero.css','clinic.css','scroll-hero.js','reveal.js','buttons.js','robots.txt','sitemap.xml','services.css','service-prices.js','assessment.js','testimonials.js','measurement.js','value.js','case-studies.css','case-photos.js']) {
   await copyFile(file, 'dist/' + file);
 }
 await cp('assets', 'dist/assets', {recursive: true});
@@ -44,6 +44,7 @@ const metadata = {
   'og:image': image, 'og:image:alt': alt, 'og:image:width': '1672', 'og:image:height': '941',
   'twitter:title': title, 'twitter:description': description, 'twitter:image': image, 'twitter:image:alt': alt
 };
+const bucket=homepage.match(/supabaseUrl:"(https:\/\/[a-z0-9]+\.supabase\.co)"/)[1]+'/storage/v1/object/public/portfolio-public/';
 const schema = {
   '@context': 'https://schema.org', '@type': 'ImageGallery', '@id': url + '#gallery',
   url, name: title, description, inLanguage: 'en-SG',
@@ -51,7 +52,9 @@ const schema = {
   publisher: {'@id': home + '#business', '@type': 'Organization', name: 'Cardboard Clinic', url: home},
   hasPart: studies.map(study => ({'@type':'Article','@id':new URL(studyPath(study),home).href+'#study',name:study.short})),
   primaryImageOfPage: {'@type': 'ImageObject', contentUrl: image},
-  image: [...gallery.matchAll(/<img src="(assets\/cases\/[^"]+)"/g)].map(([, path]) => home + path),
+  image: studies.flatMap(item=>[...item.photos,...(item.detail?[item.detail]:[])].map(([file,width,height,caption])=>({
+    '@type':'ImageObject',contentUrl:new URL(photoURL(file,bucket),home).href,width,height,caption
+  }))),
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [

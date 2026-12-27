@@ -80,14 +80,14 @@
   const used=new Set();
   document.addEventListener('change',e=>{
     if(!e.isTrusted||choice!=='yes'||privateView())return;
-    const name=e.target.closest('#assessment')?'assessment_used':e.target.matches('#gpValue,.gp-check,#calcValue,#calcTreatments input')?'calculator_used':'';
+    const name=e.target.closest('#assessment')?'assessment_used':e.target.closest('#value-tool')||e.target.matches('#gpValue,.gp-check,#calcValue,#calcTreatments input')?'calculator_used':'';
     if(name&&!used.has(name)){used.add(name);send('event',name)}
   });
   document.addEventListener('click',e=>{
     if(!e.isTrusted||privateView())return;
     const link=e.target.closest('a[href]');
     if(!link||link.origin!=='https://wa.me'||link.pathname!=='/6598221113')return;
-    const placement=link.closest('#assessment')?'assessment':link.closest('#pricing')?'pricing':link.classList.contains('wa-float')?'floating':'page';
+    const placement=link.closest('#assessment')?'assessment':link.closest('#value-tool')?'value_calculator':link.closest('#pricing')?'pricing':link.classList.contains('wa-float')?'floating':'page';
     send('event','whatsapp_click',{placement,transport_type:'beacon'});
   },true);
 })();

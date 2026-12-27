@@ -4,10 +4,12 @@
   if (!dialog?.showModal) return;
   const links = Array.from(document.querySelectorAll('.study-photo'));
   const swap = dialog.querySelector('.swap');
+  swap.hidden = links.length < 2;
   let selected;
   function show(index) {
+    if(!links[index])return;
     selected = index;
-    dialog.querySelector('#photo-stage').textContent = index ? 'After' : 'Before';
+    dialog.querySelector('#photo-stage').textContent = links[index].dataset.stage;
     swap.textContent = index ? 'Show before' : 'Show after';
     const original = links[index].querySelector('img').cloneNode();
     dialog.querySelector('.photo-original').replaceChildren(original);

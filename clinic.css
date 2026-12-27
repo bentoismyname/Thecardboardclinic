@@ -866,3 +866,7 @@ label.pick-row{cursor:pointer}
 .study-index a{font-size:16px;font-weight:700;line-height:1.6;color:#175c59;text-decoration:underline;text-underline-offset:4px;padding-block:8px}
 .study-index a span{display:inline-block;margin-left:4px}
 @media(max-width:600px){.study-index div{align-items:start;flex-direction:column;gap:2px}}
+.pf-case[data-cms] .pf-pair img{object-fit:contain}
+.pf-case[data-cms] .pf-pair:has(figure:only-child){grid-template-columns:1fr;max-width:300px;margin:auto}
+.photo-stories .pf-case a{display:block;color:#175c59;text-align:center;padding-bottom:16px;font-weight:700}
+.photo-stories img{display:block;width:100%;height:auto;margin-bottom:14px}

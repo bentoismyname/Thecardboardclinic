@@ -103,8 +103,20 @@ function renderPortfolio(entries=portfolio,list=$('#portfolioView .pf-published'
  if(!list)return;
  const published=entries.filter(entry=>entry.is_published);
  list.querySelectorAll('.pf-case[data-cms]').forEach(card=>card.remove());
- list.insertAdjacentHTML('afterbegin',published.map(p=>`<article class="pf-case" data-cms><header class="pf-head"><h3>${esc(p.card_name)}</h3><p>${esc(p.issue_summary)}</p></header><div class="pf-pair">${[['Before',p.before_path,'pf-before'],['After',p.after_path,'pf-after']].map(([label,path,cls])=>`<figure><img src="${esc(portfolioImage(path))}" alt="${esc(p.card_name)} ${label.toLowerCase()} treatment" loading="lazy"><figcaption class="pf-tag ${cls}">${label}</figcaption></figure>`).join('')}</div></article>`).join(''));
  const studies=new Map($$('#case-studies a[data-repair]').map(link=>[link.dataset.repair,link]));
+ list.insertAdjacentHTML('afterbegin',published.map(p=>{
+   const link=studies.get(p.before_path);
+   const curated=link?JSON.parse(decodeURIComponent(link.dataset.photos)):[];
+   const views=[['Before',p.before_path,'pf-before'],['After',p.after_path,'pf-after']];
+   // The published crease after image is a zero-byte upload. A replacement will have a new filename.
+   const photos=views.filter(([,path])=>path && path!=='ce70db5f-4c44-40b0-9c55-659bfd18f019-after.jpg').map(([label,path,cls])=>{
+     const meta=curated.find(([file])=>file===path);
+     const size=meta?`width="${meta[1]}" height="${meta[2]}"`:'';
+     const alt=meta?.[3]||`${p.card_name} ${label.toLowerCase()} treatment, ${p.issue_summary}`;
+     return `<figure><img src="${esc(portfolioImage(path))}" ${size} alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption class="pf-tag ${cls}">${label}</figcaption></figure>`;
+   });
+   return `<article class="pf-case" data-cms><header class="pf-head"><h3>${esc(p.card_name)}</h3><p>${esc(p.issue_summary)}</p></header><div class="pf-pair">${photos.join('')}</div>${photos.length===1?'<p class="case-note">Only one photograph is available for this case.</p>':''}</article>`;
+ }).join(''));
  list.querySelectorAll('.pf-case[data-cms]').forEach((card,index)=>{
    card.querySelectorAll('.pf-pair img').forEach(img=>{
      const unavailable=()=>{

@@ -179,3 +179,19 @@ footer{padding-block:32px}
 .voices blockquote:before{content:'“';display:block;color:var(--teal);font:700 66px/.8 Georgia,serif;height:36px}
 .voices figcaption{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule);flex-wrap:wrap;gap:8px}
 @media(max-width:720px){.voices{grid-template-columns:1fr}}
+
+.sign .pair:has(>div:only-child){grid-template-columns:1fr;max-width:320px;margin:auto}
+
+.cost-inputs label{margin:16px 0 6px}
+.cost-inputs label:first-child{margin-top:0}
+.cost-inputs input,.cost-inputs select{width:100%;min-height:49px;height:auto;padding:11px;border:1px solid #93b5a9;border-radius:10px;background:white;font:inherit;color:inherit}
+.cost-inputs small{display:block;color:var(--muted);margin-top:5px}
+.cost-inputs{min-width:0}
+#quote-box{margin-top:16px}
+#start-over{background:none;color:var(--teal);border:0;font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;padding:12px 0}
+#value-tool aside{overflow-wrap:anywhere}
+#value-tool dd{text-align:right;white-space:normal}
+#difference{color:white;font-size:18px;font-weight:700}
+#break-even{font-size:clamp(32px,4vw,53px)}
+.jump-value{display:none}
+@media(max-width:850px){.jump-value{display:inline-block;margin-right:20px}}

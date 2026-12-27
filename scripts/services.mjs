@@ -1,3 +1,4 @@
+import {valuePage,valuePath} from './value.mjs';
 import {testimonials,testimonialsPath} from './testimonials.mjs';
 import {assessmentPages,assessmentPath} from './assessment.mjs';
 import {damageServices, damageGuide, damagePath} from './damage.mjs';
@@ -179,6 +180,7 @@ function servicePage(kind, config, s) {
     <dl><div><dt>Photo assessment</dt><dd>Free</dd></div>${rates}</dl>
     <p class="rate-help">If a rate is missing, ask us for a quote on WhatsApp.</p>
     <p>${s.pricing}</p>
+    <p><a class="guide-link" href="${valuePath}">Is this repair worth the cost?</a></p>
     <p><a class="guide-link" href="${pricePath}">Compare repair costs by card value</a></p><a class="btn light" href="/#pricing">Estimate your cost →</a>
   </aside>
 </div></section>
@@ -198,7 +200,7 @@ function servicePage(kind, config, s) {
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
   const headAssets = kind==='testimonials' ? config+'<script src="/testimonials.js" defer></script>' : ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
-    : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
+    : config + (kind === 'assessment' ? '<script src="/assessment.js" defer></script>' : kind==='value' ? '<script src="/value.js" defer></script>' : '') + '\n<script src="/service-prices.js" defer></script>';
   const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
     `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${labels[id]}</a>`).join('');
   return `<!doctype html>
@@ -247,6 +249,7 @@ export function buildServices(homepage) {
   const bucket = origin + '/storage/v1/object/public/portfolio-public/';
   const all = {...services,...damageServices(paths,bucket,escape)};
   const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config,all[kind])}));
+  pages.push({path:valuePath,html:pageLayout(valuePage({home,brand,config,whatsapp}))});
   pages.push({path:testimonialsPath,html:pageLayout(testimonials({home,brand,whatsapp,config}))});
   pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
   pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});

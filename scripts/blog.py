@@ -338,6 +338,7 @@ def index():
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
 <a href="/pokemon-card-repair-cost-singapore/">Repair costs in SGD</a>
+<a href="/pokemon-card-repair-cost-vs-value-singapore/">Is repair worth it?</a>
 </nav></section>
 <section class="bl-grid">{cards}</section>
 </main>
@@ -350,14 +351,18 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "pokemon-card-repair-cost-vs-value-singapore/", "testimonials/", "pokemon-card-repair-assessment-singapore/", "pokemon-card-whitening-singapore/", "pokemon-card-scratches-singapore/", "water-damaged-pokemon-cards-singapore/", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
+with open('index.html', encoding='utf-8') as source:
+    bucket = re.search(r'supabaseUrl:"(https://[a-z0-9]+\.supabase\.co)"',source.read()).group(1) + '/storage/v1/object/public/portfolio-public/'
 with open('scripts/case-studies.json', encoding='utf-8') as source:
     for study in json.load(source):
-        entries.append(f"  <url><loc>{SITE}/portfolio/{study['slug']}/</loc><lastmod>{study['date']}</lastmod></url>")
+        photos = study['photos'] + ([study['detail']] if study.get('detail') else [])
+        images = ''.join('<image:image><image:loc>'+html.escape((SITE if path.startswith('/') else bucket)+path)+'</image:loc></image:image>' for path,*_ in photos)
+        entries.append(f"  <url><loc>{SITE}/portfolio/{study['slug']}/</loc><lastmod>{study.get('modified',study['date'])}</lastmod>{images}</url>")
 for p in POSTS:
     lastmod = p.get("modified", p["published"])
     entries.append(f"  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{lastmod}</lastmod></url>")
-open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     "\n".join(entries) + "\n</urlset>\n")
 print("built", len(POSTS), "posts")

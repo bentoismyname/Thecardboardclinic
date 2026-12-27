@@ -84,7 +84,7 @@ function tool(paths,whatsapp) {
     <p id="estimate">Photo assessment is free.</p></div>
     <a class="btn light" id="ask" href="${whatsapp}">Ask on WhatsApp ↗</a>
     <p>WhatsApp opens a draft with your selected symptoms. Review before sending. Attach the front, back and a close-up if safe. We confirm the quote after inspection and need signed approval before treatment.</p></aside></div>
-    <h2>Before you decide</h2><p>This is an initial guide. Results vary and a grade is never guaranteed. Compare <a href="${pricePath}">repair costs by value</a> and <a href="/blog/card-restoration-and-grading/">grading risks</a>.</p></div>`;
+    <h2>Before you decide</h2><p>This is an initial guide. Results vary and a grade is never guaranteed. Use the <a href="/pokemon-card-repair-cost-vs-value-singapore/">cost vs value calculator</a> to find your break-even price. Compare <a href="${pricePath}">repair costs by value</a> and <a href="/blog/card-restoration-and-grading/">grading risks</a>.</p></div>`;
 }
 
 export function assessmentPages({home,brand,paths,whatsapp,config,pageLayout}) {

@@ -74,6 +74,7 @@ for (const [url, html] of pages) {
   const expected = {
     '/': ['WebSite', 'LocalBusiness', 'Service'],
     '/portfolio/': ['ImageGallery'],
+    '/pokemon-card-repair-cost-vs-value-singapore/': ['WebPage','BreadcrumbList'],
     '/testimonials/': ['CollectionPage','BreadcrumbList'],
     '/about/': ['AboutPage','BreadcrumbList'],
     '/pokemon-card-cleaning-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
@@ -104,11 +105,17 @@ for (const [url, html] of pages) {
     assert.equal(article.contentLocation.name,'Singapore');
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${article.dateModified}</lastmod>`));
     assert.ok(pages.get(site+'/portfolio/').includes(`href="${path}"`));
-    assert.equal(photos.length,2);
-    assert.equal(article.image.length,2);
+    assert.equal(photos.length,study.photos.length);
+    assert.equal(photos.length,study.combined||study.assessment?1:2);
+    assert.equal(article.image.length,study.photos.length+(study.detail?1:0));
+    const entry=read('sitemap.xml').split(`<loc>${url}</loc>`)[1].split('</url>')[0];
+    for(const img of article.image){
+      assert.ok(img.caption && img.width && img.height && html.includes(`src="${img.contentUrl.startsWith(site)?new URL(img.contentUrl).pathname:img.contentUrl}"`));
+      assert.ok(entry.includes(`<image:loc>${img.contentUrl}</image:loc>`));
+    }
     for (const [i,[file,width,height,alt]] of study.photos.entries()) {
       const src=file.startsWith('/')?file:bucket+file;
-      assert.ok(file.endsWith(i?'-after.webp':'-before.webp') || file.endsWith(i?'-after.jpg':'-before.jpg'));
+      assert.ok(study.combined ? file.endsWith('-before-after.jpg') : file.endsWith(i?'-after.webp':'-before.webp') || file.endsWith(i?'-after.jpg':'-before.jpg'));
       assert.deepEqual(photos[i].slice(1),[src,String(width),String(height),alt]);
       assert.equal(article.image[i].contentUrl,new URL(src,site).href);
       assert.ok(html.includes(`href="${src}" class="study-photo"`));
