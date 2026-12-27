@@ -6,7 +6,7 @@ export const studyPath = study => '/portfolio/' + study.slug + '/';
 const labels = ['Before','After'];
 
 // Only use the approved public portfolio bucket. Keep the source photos at their original URLs.
-function photoURL(file, bucket) {
+export function photoURL(file, bucket) {
   if (/^\/assets\/cases\/case-\d+-(before|after)\.webp$/.test(file)) return file;
   if (!/^[0-9a-f-]{36}-(before|after)\.jpg$/.test(file)) throw Error('Unexpected case photo');
   return bucket + file;
@@ -26,7 +26,7 @@ export function studyPages({home, brand, whatsapp, paths, bucket, pageLayout, es
     const headline = item.name+' '+item.work;
     const name = escape(item.name).replace(/\d+\/[A-Z]+-[A-Z]+/g,'<span class="card-number">$&</span>');
     const service = paths[item.category];
-    const treatment = {dent:'dent repair', crease:'crease repair', restoration:'restoration', cleaning:'cleaning'}[item.category];
+    const treatment = {edge:'corner and edge repair', dent:'dent repair', crease:'crease repair', restoration:'restoration', cleaning:'cleaning'}[item.category];
     const chat = whatsapp+'?text='+encodeURIComponent('Hi Cardboard Clinic, could you assess '+item.enquiry+'? I can send photos of both sides and a close-up.');
     const images = item.photos.map(([file,width,height,alt],i) => {
       const src = photoURL(file,bucket);

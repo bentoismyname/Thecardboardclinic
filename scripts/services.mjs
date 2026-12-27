@@ -1,3 +1,4 @@
+import {damageServices, damageGuide, damagePath} from './damage.mjs';
 import {aboutPage, aboutPath} from './about.mjs';
 import {studyPages} from './case-studies.mjs';
 import {priceGuide, pricePath} from './price-guide.mjs';
@@ -8,9 +9,11 @@ const paths = {
   cleaning: '/pokemon-card-cleaning-singapore/',
   restoration: '/pokemon-card-restoration-singapore/',
   dent: '/pokemon-card-dent-repair-singapore/',
+  edge: '/pokemon-card-corner-edge-repair-singapore/',
+  warp: '/warped-pokemon-card-repair-singapore/',
   crease: '/pokemon-card-crease-repair-singapore/'
 };
-const labels = {cleaning:'Cleaning', restoration:'Restoration', dent:'Dent repair', crease:'Crease repair'};
+const labels = {edge:'Corner and edge repair', warp:'Warp repair', cleaning:'Cleaning', restoration:'Restoration', dent:'Dent repair', crease:'Crease repair'};
 const services = {
   dent: {
     title: 'Pokémon Card Dent Repair in Singapore',
@@ -113,8 +116,8 @@ const services = {
     issues: [
       ['Dents and pressure marks', 'A shallow indent may soften with <a href="' + paths.dent + '">dent repair</a>. A deep impact can break paper fibres and leave a permanent mark. <a href="/blog/can-a-dented-pokemon-card-be-fixed/">See how to photograph a dent</a>.'],
       ['Creases and folds', '<a href="' + paths.crease + '">Crease repair</a> may soften a fine ridge under angled light. A hard fold that has cracked the ink can leave a white line. <a href="/blog/creased-trading-card-repair/">Compare crease types</a>.'],
-      ['Lifted edges and corners', 'A lifted layer may sit flatter after treatment. We don’t trim edges, repaint white corners or add fillers. <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Check for corner lift</a>.'],
-      ['Warped or curled cards', 'For a bowed foil card, we’ll ask about storage and changes in humidity before recommending treatment. <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Check a warped card</a>.']
+      ['Lifted edges and corners', 'With <a href="' + paths.edge + '">corner and edge repair</a>, a lifted layer may sit flatter after treatment. We don’t trim edges, repaint white corners or add fillers. <a href="/blog/can-a-dented-pokemon-card-be-fixed/#corner-repair">Check for corner lift</a>.'],
+      ['Warped or curled cards', 'For <a href="' + paths.warp + '">warped foil card repair</a>, we’ll ask about storage and changes in humidity before recommending treatment. <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Check a warped card</a>.']
     ],
     prices: [['edge','Edge or corner lift'],['warp','Warping or curling'],['dent','Dent reduction'],['crease','Minor crease reduction'],['complex','Complex crease or split layers']],
     pricing: 'These are base rates per card. Structural repair prices depend on the card’s current ungraded value and the work involved. Enter that value in our calculator for a closer estimate.',
@@ -129,10 +132,10 @@ const services = {
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
-function servicePage(kind, config) {
-  const s = services[kind], path = paths[kind], url = home + path.slice(1);
+function servicePage(kind, config, s) {
+  const path = paths[kind], url = home + path.slice(1);
   const title = s.title + ' | ' + brand;
-  const image = home + 'assets/' + s.image;
+  const image = s.cover || home + 'assets/' + s.image;
   const photo = '/assets/cases/case-' + s.photo;
   const chat = whatsapp + '?text=' + encodeURIComponent('Hi Cardboard Clinic, could I get a free photo assessment for ' + s.service + '?');
   const schema = {
@@ -144,13 +147,13 @@ function servicePage(kind, config) {
         areaServed:{'@type':'Country',name:'Singapore'},
         provider:{'@type':'LocalBusiness','@id':home+'#business',name:brand,url:home,telephone:'+6598221113',
           address:{'@type':'PostalAddress',addressLocality:'Singapore',addressCountry:'SG'}},
-        image:['before','after'].map(side => home + photo.slice(1) + '-' + side + '.webp')},
+        image:s.images ? s.images.map(src=>new URL(src,home).href) : ['before','after'].map(side => home + photo.slice(1) + '-' + side + '.webp')},
       {'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[
         {'@type':'ListItem',position:1,name:'Home',item:home},
         {'@type':'ListItem',position:2,name:s.service,item:url}]}
     ]
   };
-  const photos = ['before','after'].map(side =>
+  const photos = s.figure || ['before','after'].map(side =>
     `<div><img src="${photo}-${side}.webp" width="534" height="788" alt="${escape(s[side])}" fetchpriority="high"><span>${side}</span></div>`).join('');
   const rates = s.prices.map(([code,label]) =>
     `<div data-service="${code}" hidden><dt>${label}</dt><dd></dd></div>`).join('');
@@ -163,9 +166,9 @@ function servicePage(kind, config) {
     <p>${s.lead}</p>
     <div class="actions"><a class="btn" href="${chat}">Free WhatsApp assessment <span aria-hidden="true">↗</span></a><a class="more" href="#prices">See prices ↓</a></div>
   </div>
-  <figure><div class="pair">${photos}</div>
+  ${s.figure || `<figure><div class="pair">${photos}</div>
     <figcaption><strong>${s.caption}</strong><a href="/portfolio/#${s.caseId}">View in portfolio →</a></figcaption>
-  </figure>
+  </figure>`}
 </section>
 <section class="care"><div class="wrap split">
   <div class="issues"><h2>${s.section}</h2><p>${s.intro}</p>${topics}</div>
@@ -178,7 +181,7 @@ function servicePage(kind, config) {
   </aside>
 </div></section>
 <section class="wrap split questions"><div><span class="kicker">From the workbench</span><h2>Before you decide</h2><p>${s.observation}</p><p>Each card is different. These photos appear with the collector’s permission. Read <a href="/about/#standards">how we assess results and explain limits</a>.</p>
-  <p>${s.examples}</p>
+  <p>${s.examples}</p>${s.comparison || ""}
   </div>
   <div class="faq">${faq}</div>
 </section>
@@ -190,10 +193,10 @@ function servicePage(kind, config) {
 }
 
 function pageLayout({kind, s, config, title, url, image, schema, content, articleDate}) {
-  const headAssets = kind === 'about' ? '' : articleDate
+  const headAssets = ['about','damage'].includes(kind) ? '' : articleDate
     ? '<link rel="stylesheet" href="/case-studies.css">\n<script src="/case-photos.js" defer></script>'
     : config + '\n<script src="/service-prices.js" defer></script>';
-  const nav = Object.entries(paths).map(([id,href]) =>
+  const nav = Object.entries(paths).filter(([id])=>!["edge","warp"].includes(id)).map(([id,href]) =>
     `<a href="${href}"${kind === id ? ' aria-current="page"' : ''}>${labels[id]}</a>`).join('');
   return `<!doctype html>
 <html lang="en-SG">
@@ -228,7 +231,7 @@ ${headAssets}
 <main id="main">
 ${content}
 </main>
-<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="/blog/">Care guides</a></nav></footer>
+<footer class="wrap"><a href="/">Cardboard Clinic Singapore</a><nav aria-label="Footer"><a href="/about/">About Cardboard Clinic</a><a href="/#pricing">Price calculator</a><a href="/#queue">Current queue</a><a href="${damagePath}">Damage guide</a><a href="/blog/">Care guides</a></nav></footer>
 </body></html>\n`;
 }
 
@@ -236,12 +239,14 @@ export function buildServices(homepage) {
   // Reuse the public pricing configuration already served by the homepage.
   const config = homepage.match(/<script>window\.CARDBOARD_CLINIC_CONFIG=.*?<\/script>/)?.[0];
   if (!config) throw new Error('Missing public website configuration');
-  const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config)}));
-  pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
-  pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
   const origin = config.match(/supabaseUrl:"(https:\/\/[a-z0-9]+\.supabase\.co)"/)?.[1];
   if (!origin) throw new Error('Missing public portfolio host');
   const bucket = origin + '/storage/v1/object/public/portfolio-public/';
+  const all = {...services,...damageServices(paths,bucket,escape)};
+  const pages = Object.entries(paths).map(([kind,path]) => ({path,html:servicePage(kind,config,all[kind])}));
+  pages.push({path:aboutPath,html:pageLayout(aboutPage({home,brand,whatsapp,paths}))});
+  pages.push({path:pricePath,html:pageLayout(priceGuide({home,brand,whatsapp,paths,config}))});
+  pages.push({path:damagePath,html:pageLayout(damageGuide({home,brand,whatsapp,paths,bucket,escape}))});
   pages.push(...studyPages({home,brand,whatsapp,paths,bucket,pageLayout,escape}));
   return pages;
 }

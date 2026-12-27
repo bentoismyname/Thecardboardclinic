@@ -131,3 +131,23 @@ footer{padding-block:32px}
   .comparison th,.comparison td{font-size:clamp(12px,3.5vw,15px);padding:10px 0 10px 4px}
   .comparison thead th:first-child{white-space:normal}
 }
+
+/* Photo comparisons and damage guide */
+.pair span{pointer-events:none}
+.pair a{display:block}
+.questions figure{margin-top:24px}
+.damage-intro{padding:clamp(36px,5vw,72px) 0}
+.damage-intro p{max-width:65ch;font-size:18px}
+.sign-links,footer nav{flex-wrap:wrap}
+.sign-links{justify-content:flex-start;gap:10px;margin-top:24px}
+.sign-links a{padding:10px 16px;border:1px solid var(--rule);background:var(--mint);border-radius:24px;text-decoration:none}
+.sign-links a:hover,.sign-links a:focus-visible{background:var(--ink);color:white}
+.sign{border-top:1px solid var(--rule);padding-block:clamp(32px,4vw,56px)}
+.sign:target .kicker{color:#98481f}
+.sign h2{margin-top:12px}
+.sign .actions{justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:760px){
+  .sign{grid-template-columns:1fr;gap:20px}
+  .sign-links{display:grid;grid-template-columns:1fr 1fr}
+  .sign-links a{padding:11px 4px;font-size:14px;text-align:center}
+}

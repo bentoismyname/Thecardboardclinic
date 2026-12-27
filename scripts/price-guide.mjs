@@ -75,6 +75,7 @@ export function priceGuide({home, brand, whatsapp, paths, config}) {
   <div><span class="kicker">Before you spend</span><h2>Is the repair worth it?</h2>
     <p>Look up recent sales of the same card number, language and finish in similar condition. Use that ungraded price in the <a href="/#pricing">calculator</a>. A listing for a graded copy can put your card in a different price band.</p>
     <p>If a replacement costs less, consider what matters about this particular card. A childhood favourite may be worth keeping even if a faint line remains.</p>
+    <p>For a raised tip, see <a href="${paths.edge}">corner and edge repair</a>. For a bow across the whole card, see <a href="${paths.warp}">warp treatment</a>.</p>
     <p>Planning to grade it? Check <a href="/blog/card-restoration-and-grading/#psa">how treatment may affect PSA grading</a> before you decide.</p>
   </div>
   <div class="faq">

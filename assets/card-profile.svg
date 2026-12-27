@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380">
+<title>Side view of a smooth warp and a sharp fold</title>
+<rect width="560" height="380" rx="22" fill="#faf9f4"/>
+<g fill="#143f3c" font-family="Arial,sans-serif" font-size="24" font-weight="bold">
+<text x="38" y="54">Warp · gradual curve</text>
+<text x="38" y="240">Crease · abrupt change</text></g>
+<path d="M36 155H524M36 341H524" stroke="#869e98" stroke-width="2" stroke-dasharray="6 6"/>
+<g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 145Q280 42 512 145" stroke="#175c59"/>
+<path d="M48 331L340 272 512 331" stroke="#ad582e"/>
+</g></svg>

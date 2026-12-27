@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 
 const site = 'https://www.thecardboardclinic.com';
+const edge = '/pokemon-card-corner-edge-repair-singapore/', warp = '/warped-pokemon-card-repair-singapore/', damage = '/pokemon-card-damage-guide-singapore/';
 const guide = '/pokemon-card-repair-cost-singapore/';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -53,8 +54,9 @@ for (const [url, html] of pages) {
   assert.equal(meta('og:image:alt'), meta('twitter:image:alt'));
   const image = new URL(meta('og:image'));
   const study = studies.find(s => url === site+'/portfolio/'+s.slug+'/');
-  if (study && image.origin !== site) {
-    assert.equal(image.href, bucket + study.photos[0][0]);
+  const coverStudy = url === site+edge ? studies.find(x=>x.category==='edge') : study;
+  if (coverStudy && image.origin !== site) {
+    assert.equal(image.href, bucket + coverStudy.photos[0][0]);
   } else {
     assert.equal(image.origin, site);
     assert.ok(existsSync('dist' + image.pathname), image.href);
@@ -76,13 +78,16 @@ for (const [url, html] of pages) {
     '/pokemon-card-restoration-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-dent-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
     '/pokemon-card-crease-repair-singapore/': ['WebPage', 'Service', 'BreadcrumbList'],
+    [edge]: ['WebPage','Service','BreadcrumbList'],
+    [warp]: ['WebPage','Service','BreadcrumbList'],
+    [damage]: ['WebPage','ItemList','BreadcrumbList'],
     [guide]: ['WebPage','BreadcrumbList'],
     '/blog/': ['Blog']
   }[path] || [study ? 'Article' : 'BlogPosting', 'BreadcrumbList'];
   for (const type of expected) assert.ok(types.has(type), `${url} missing ${type}`);
   assert.equal(meta('og:type'), types.has('BlogPosting') || types.has('Article') ? 'article' : 'website');
   if (study) {
-    const target = site + '/pokemon-card-' + ({dent:'dent-repair', crease:'crease-repair'}[study.category] || study.category) + '-singapore/';
+    const target = site + '/pokemon-card-' + ({edge:'corner-edge-repair',dent:'dent-repair', crease:'crease-repair'}[study.category] || study.category) + '-singapore/';
     assert.ok(html.includes('href="' + new URL(target).pathname + '#prices"'),url);
     assert.equal(schemas.find(s=>s['@type']==='Article').about['@id'],target+'#service');
     const article = schemas.find(schema => schema['@type'] === 'Article');
@@ -129,7 +134,11 @@ for (const [url, html] of pages) {
     for (const from of ['/', '/portfolio/', '/blog/']) {
       assert.ok(pages.get(site + from).includes(`href="${path}"`), `${from} missing ${path}`);
     }
-    for (const photo of service.image) assert.ok(html.includes('src="' + new URL(photo).pathname + '"'));
+    for (const photo of service.image) {
+      const src = new URL(photo);
+      if (src.origin !== site) assert.ok(path === edge && coverStudy.photos.some(([file])=>bucket+file===photo));
+      assert.ok(html.includes('src="' + (src.origin===site?src.pathname:photo) + '"'));
+    }
     assert.ok(html.includes('href="/#pricing"') && html.includes('data-service='));
   }
   const post = schemas.find(schema => schema['@type'] === 'BlogPosting');
@@ -176,6 +185,16 @@ for (const [repair, photo, codes] of [['dent','02',['dent']], ['crease','03',['c
     site + '/assets/cases/case-' + photo + '-' + side + '.webp'));
   assert.ok(page.includes(encodeURIComponent('Pokémon card ' + repair + ' repair')));
   assert.ok(pages.get(site + guide).includes('href="' + path + '"'));
+}
+const visual = pages.get(site+damage);
+for (const item of studies) {
+  assert.ok(visual.includes(`href="/portfolio/${item.slug}/"`));
+  for (const [file] of item.photos) assert.ok(visual.includes(`src="${file.startsWith('/')?file:bucket+file}"`));
+}
+for (const [path,code] of [[edge,'edge'],[warp,'warp']]) {
+  assert.ok(visual.includes(`href="${path}"`));
+  assert.ok(pages.get(site+path).includes(`data-service="${code}"`));
+  assert.ok(pages.get(site+guide).includes(`href="${path}"`));
 }
 // Measure reachability from the public homepage, excluding hidden app views.
 const depth = new Map([[site+'/',0]]);

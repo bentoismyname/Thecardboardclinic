@@ -34,7 +34,7 @@ dict(
 
 <h2 id="corner-repair">Can a lifted Pokémon card corner be repaired?</h2>
 <p>Look at the corner from the side before deciding it needs dent repair. A dent leaves a dip in the card. With a lifted corner, one layer sits above the others and may catch on the opening of a sleeve. A white speck on an otherwise flat corner can be a spot where the print has worn away.</p>
-<p>We can assess whether a lifted edge could sit flatter. If the print is missing, flattening the corner won’t restore the colour. If a line runs in from the corner and shows through on the back, check the <a href="/blog/creased-trading-card-repair/">examples of a folded or creased card</a>.</p>
+<p>See our <a href="/pokemon-card-corner-edge-repair-singapore/">corner and edge repair photos</a> to compare a lifted layer with a compressed edge. If the print is missing, flattening the corner won’t restore the colour. If a line runs in from the corner and shows through on the back, check the <a href="/blog/creased-trading-card-repair/">examples of a folded or creased card</a>.</p>
 <div class="bl-note"><strong>For a corner assessment</strong> send a close-up looking along the edge and a second photo from above. Keep the card supported. If the corner catches in a sleeve, stop before pulling it through.</div>
 
 <h2>Can I press out a card dent at home?</h2>
@@ -154,6 +154,7 @@ dict(
 <p>A slab protects against handling, but the card inside still responds to humidity over time, and condensation can form if a slab moves quickly from a cold room into warm air. Store slabs upright in a dry, steady place too.</p>
 
 <h2 id="warped-cards">Can a warped Pokémon card be repaired?</h2>
+<p>Use the <a href="/warped-pokemon-card-repair-singapore/">warped Pokémon card repair diagram</a> to compare a smooth bow with a sharp fold before sending photos.</p>
 <p>Look along the long edge without pressing the card flat. A smooth bow across the whole foil card and a sharp bend across one corner call for different assessments. If the bend has a distinct ridge or a white line, compare it with these <a href="/blog/creased-trading-card-repair/">signs of a crease</a>.</p>
 <p>For a curl, photograph the card edge-on against a straight reference such as the edge of a table. Note whether other foil cards in the same binder have curled, and whether you recently moved the binder between air conditioning and a warmer room. These details help us decide whether to start with storage changes.</p>
 <p>A mild curl from humidity often relaxes on its own after a few days in a toploader in a steady, moderately dry place. Do not try to iron it, bend it back or put it in the fridge. If the curl stays, or the card has started to warp with ripples or soft areas, <a href="WA_LINK">send us photos on WhatsApp</a>. We assess each card individually. Review the <a href="/pokemon-card-restoration-singapore/">restoration options for warped cards</a> and <a href="/#pricing">estimate the cost of warping treatment</a> using its current ungraded value.</p>
@@ -327,6 +328,9 @@ def index():
 <a href="/pokemon-card-restoration-singapore/">Card restoration</a>
 <a href="/pokemon-card-dent-repair-singapore/">Dent repair</a>
 <a href="/pokemon-card-crease-repair-singapore/">Crease repair</a>
+<a href="/pokemon-card-corner-edge-repair-singapore/">Corner and edge repair</a>
+<a href="/warped-pokemon-card-repair-singapore/">Warped card repair</a>
+<a href="/pokemon-card-damage-guide-singapore/">Visual damage guide</a>
 <a href="/blog/store-trading-cards-singapore-humidity/#warped-cards">Warped foil cards</a>
 <a href="/blog/card-restoration-and-grading/#psa">PSA grading rules</a>
 <a href="/pokemon-card-repair-cost-singapore/">Repair costs in SGD</a>
@@ -342,7 +346,7 @@ for p in POSTS:
     open(f"blog/{p['slug']}/index.html", "w").write(article(p, [o for o in POSTS if o is not p]))
 
 # Publication dates belong to the posts, not the live homepage or portfolio.
-urls = ["", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
+urls = ["", "pokemon-card-corner-edge-repair-singapore/", "warped-pokemon-card-repair-singapore/", "pokemon-card-damage-guide-singapore/", "about/", "portfolio/", "blog/", "pokemon-card-cleaning-singapore/", "pokemon-card-restoration-singapore/", "pokemon-card-repair-cost-singapore/", "pokemon-card-dent-repair-singapore/", "pokemon-card-crease-repair-singapore/"]
 entries = [f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls]
 with open('scripts/case-studies.json', encoding='utf-8') as source:
     for study in json.load(source):
