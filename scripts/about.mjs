@@ -25,7 +25,7 @@ export function aboutPage({home, brand, whatsapp, paths}) {
     <span class="kicker">Independent card repair · Singapore</span>
     <h1>About <em>Cardboard Clinic</em></h1>
     <p>We help collectors in Singapore care for Pokémon and other trading cards. When you send us a photo, tell us which mark you notice first.</p>
-    <p>Cardboard Clinic is one of <a class="guide-link" href="https://www.benjamintoh.com/#ventures">Benjamin Toh’s ventures</a>. His work spans furniture making, interior design and trading card care.</p>
+    <p>Cardboard Clinic is one of <a class="guide-link" href="https://www.benjamintoh.com/?utm_source=thecardboardclinic.com&amp;utm_medium=referral&amp;utm_campaign=benjamin_network#ventures">Benjamin Toh’s ventures</a>. His work spans furniture making, interior design and trading card care.</p>
     <p>A dent that catches the light in a display case might barely show in a binder. Tell us how you keep your card and whether you plan to grade it. Sometimes we’ll recommend leaving it alone.</p>
     <div class="actions"><a class="btn" href="#handover">How handover works ↓</a><a class="more" href="/portfolio/#case-studies">See our work →</a></div>
   </div>
