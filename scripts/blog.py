@@ -226,8 +226,9 @@ dict(
 ),
 ]
 
-import runpy
-POSTS = runpy.run_path('scripts/post_records.py')['records'](POSTS)
+import runpy, sys
+preview = date.fromisoformat(sys.argv[2]) if sys.argv[1:2] == ['--preview'] else None
+POSTS = runpy.run_path('scripts/post_records.py')['records'](POSTS, preview)
 
 def esc(s): return html.escape(s, quote=True)
 
