@@ -1,0 +1,34 @@
+{
+  "slug": "pokemon-card-binder-inventory",
+  "title": "How to Catalogue a Pokémon Card Binder Before a Trade",
+  "seo_title": "Pokémon Card Binder Inventory for Singapore Trades",
+  "desc": "Use a simple page and pocket system to find the right Pokémon card at a Singapore meetup, track duplicate copies and keep your trade list up to date.",
+  "kicker": "Collection records",
+  "image": "holder",
+  "lede": "Two collectors ask about the same Pikachu. You have three copies, one is already reserved and only one has a white spot on the back. A useful inventory lets you answer without taking all three out of their pockets.",
+  "body": [
+    "<h2>Give each copy a short code</h2>",
+    "<p>Start with the binder you take to trades. Call it T. Number the first side you see as page 1, the reverse as page 2 and so on. Count pockets from left to right across each row. In a nine-pocket page, T-04-06 means the rightmost pocket of the middle row on the fourth side.</p>",
+    "<p>Use a separate copy ID, such as P03, for the card itself. Its location can change. Keep P03 in the name of the photo file so you can still match the picture to the card after you reorganise your binder.</p>",
+    "<h2>Record what separates two similar cards</h2>",
+    "<p>Write the name, language, collector number and finish exactly as you see them. Then add one identifying detail and the trade status. Here is a sample for two copies of the same printing.</p>",
+    "<ul>",
+    "<li><strong>P03, T-04-06.</strong> Small white dot on the top left of the back. Available.</li>",
+    "<li><strong>P04, T-04-07.</strong> Fine line near the bottom border, visible under side light. Reserved for Saturday.</li>",
+    "</ul>",
+    "<p>Use the <a href=\"/pokemon-card-condition-checker/\">condition checker</a> for a longer record. Link the <a href=\"/how-to-photograph-pokemon-cards/\">front and back photos</a> to the same copy ID. Keep buyer contact details out of any list you share.</p>",
+    "<h2>Do a five-minute check before leaving home</h2>",
+    "<p>Filter your list to reserved cards. Check each pocket against its photo before packing for the meetup. If you move a card into a rigid holder, change its location to the holder label. Bring a screenshot of the list so you can check it even when reception is patchy at a busy Singapore card show.</p>",
+    "<p>After the exchange, mark the copy as traded and clear its location. If a deal falls through, update both the pocket and the availability before sharing the list again.</p>"
+  ],
+  "faq": [
+    [
+      "Do I need to catalogue every card at once?",
+      "Start with one page of cards you plan to trade. Add the next page when you photograph it or receive an enquiry."
+    ],
+    [
+      "Can I use a phone note instead of a spreadsheet?",
+      "Yes. Put one copy on each line and keep the ID first. A spreadsheet becomes useful when you want to filter by set, availability or location."
+    ]
+  ]
+}
