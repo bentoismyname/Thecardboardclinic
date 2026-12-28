@@ -15,7 +15,7 @@
   settings.style.cssText='display:block;margin:12px auto 28px;background:#f8f6f0;color:#164d49;border:0;border-radius:8px;text-decoration:underline;padding:9px;cursor:pointer;font:14px system-ui';
   panel.setAttribute('aria-label','Optional analytics');
   panel.style.cssText='position:fixed;bottom:14px;left:14px;width:min(390px,calc(100vw - 28px));box-sizing:border-box;padding:18px;background:white;color:#143f3c;box-shadow:0 4px 24px #103f3c33;border:1px solid #b9d2c8;border-radius:16px;font:15px/1.45 system-ui;z-index:10000;max-height:70vh;overflow:auto';
-  panel.innerHTML='<strong>Allow optional analytics?</strong><div style="margin:8px 0 14px">With your consent, Google Analytics uses cookies to measure public page visits, referrals, tool use, download requests and WhatsApp clicks. We exclude photos, notes, card values and messages. Change your choice at the bottom of the page. <a style="color:#175c59;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a></div>';
+  panel.innerHTML='<strong>Allow optional analytics?</strong><div style="margin:8px 0 14px">With your consent, Google Analytics uses cookies to measure public page visits, referrals, accepted enquiries, tool use, download requests and WhatsApp clicks. We exclude photos, notes, card values and messages. Change your choice at the bottom of the page. <a style="color:#175c59;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a></div>';
   let loaded=false;
   const send=(...args)=>{if(choice==='yes' && !privateView())gtag(...args)};
   function gtag(){window.dataLayer.push(arguments)}
@@ -41,6 +41,7 @@
     settings.style.display=blocked?'none':'block';
     panel.hidden=blocked||!!choice;
     if(!blocked&&choice==='yes')enable();
+    if(!blocked && choice)window.btClinicReferralChoice?.(choice==='yes');
   }
   for(const [label,value] of [['Allow analytics','yes'],['Decline','no'],['Allow this tab only','tab']]){
     const button=document.createElement('button');
@@ -76,6 +77,48 @@
   window.addEventListener('storage',e=>{if(e.key===key){choice=e.newValue;sync()}});
   window.addEventListener('hashchange',sync);
   window.addEventListener('pageshow',sync);
+// BenjaminToh.com referrals only. No personal fields, identifiers or link text in events.
+;(() => {
+  'use strict';
+  const domain = 'thecardboardclinic.com', brand = 'clinic';
+  if (location.origin !== 'https://www.' + domain || window.btPartnerEvent) return;
+  const excluded = () => /^\/(admin|manage|id|my|portal|api|index-monitor|m2d-progress-tracker)([./]|$)/i.test(location.pathname) ||
+    (location.pathname === '/book.html' && !!location.hash) ||
+    /(?:token|code|password|email|error_description)=/i.test(location.search + location.hash) ||
+    privateView();
+  if (excluded()) return;
+  const key = 'bt.partner.v1', duration = 1800000;
+  const incoming = new URL(location.origin + location.pathname + location.search).searchParams;
+  const tagged = incoming.get('utm_source') === 'benjamintoh.com' &&
+    incoming.get('utm_medium') === 'referral' && incoming.get('utm_campaign') === 'benjamin_outbound';
+  let from = '';
+  try { from = new URL(document.referrer).hostname; } catch {}
+  const arrival = tagged || from === 'www.benjamintoh.com' || from === 'benjamintoh.com';
+  const save = v => { try { if (v) sessionStorage.setItem(key, JSON.stringify(v)); else sessionStorage.removeItem(key); } catch {} };
+  let state;
+  try { state = JSON.parse(sessionStorage.getItem(key)); } catch {}
+  const valid = () => state && state.until > Date.now() && state.until <= Date.now()+duration;
+  if (!valid() || (!arrival && ((from && from !== location.hostname) || incoming.has('utm_source')))) {
+    state = null;
+    save(null);
+  }
+  if (!state && !arrival) return;
+  let active = false;
+  const event = kind => {
+    try {
+      if (!active || !valid() || excluded() || !['visit','lead','whatsapp'].includes(kind)) return;
+      const name = 'bt_' + brand + '_' + kind;
+      send('event', name, {transport_type:'beacon'});
+    } catch {} // Analytics failures cannot block the form.
+  };
+  window.btPartnerEvent = event;
+  window.btClinicReferralChoice = yes => {
+    active = yes;
+    if (!yes) { state=null; save(null); return; }
+    if (!valid()) { state={until:Date.now()+duration}; save(state); event('visit'); }
+  };
+})();
+
   sync();
   const used=new Set();
   function once(name){
@@ -102,6 +145,7 @@
     const link=e.target.closest('a[href]');
     if(!link||link.origin!=='https://wa.me'||link.pathname!=='/6598221113')return;
     const placement=link.closest('#assessment')?'assessment':link.closest('#value-tool')?'value_calculator':link.closest('#pricing')?'pricing':link.classList.contains('wa-float')?'floating':'page';
+    window.btPartnerEvent?.('whatsapp');
     send('event','whatsapp_click',{placement,transport_type:'beacon'});
   },true);
 })();

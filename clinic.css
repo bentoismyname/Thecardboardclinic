@@ -870,3 +870,13 @@ label.pick-row{cursor:pointer}
 .pf-case[data-cms] .pf-pair:has(figure:only-child){grid-template-columns:1fr;max-width:300px;margin:auto}
 .photo-stories .pf-case a{display:block;color:#175c59;text-align:center;padding-bottom:16px;font-weight:700}
 .photo-stories img{display:block;width:100%;height:auto;margin-bottom:14px}
+
+.bt-enquiry[hidden]{display:none!important}
+.bt-enquiry{max-width:610px;margin:24px auto;padding:20px clamp(16px,3vw,30px);background:#fff;border:1px solid #d3dcd7;border-radius:14px;text-align:left;color:#183430;font-size:16px;line-height:1.5;box-sizing:border-box}
+.bt-enquiry summary{cursor:pointer;font-size:18px;font-weight:650}
+.bt-enquiry p{font:inherit;font-size:15px;line-height:1.5;margin:14px 0;color:inherit}
+.bt-enquiry label{display:block;font-weight:600;margin:14px 0}
+.bt-enquiry label input,.bt-enquiry label textarea{box-sizing:border-box;display:block;min-width:0;width:100%;margin:6px 0 0;padding:12px;border-radius:6px;border:1px solid #859892;background:white;color:#192925;font:400 16px/1.45 system-ui}
+.bt-enquiry button{cursor:pointer;border:0;border-radius:24px;color:white;background:#175c59;padding:12px 22px;font:600 15px/1.4 system-ui}
+.bt-enquiry button:disabled{opacity:.6;cursor:wait}
+.bt-enquiry p:empty{display:none}
