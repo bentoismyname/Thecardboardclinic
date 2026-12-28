@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "python3 -I scripts/blog.py && npm run check",
   "outputDirectory": "dist",
   "installCommand": "echo no-install-needed",
   "framework": null,
