@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 lib = runpy.run_path('scripts/post_records.py')
-def prepare(now):
+def prepare(now, preview=False):
     files = sorted(Path('posts').glob('*.json'))
     posted = [json.loads(f.read_text()) for f in files]
     day = now.date()
@@ -15,6 +15,8 @@ def prepare(now):
     print('Queue remaining:',len(remaining),'Last publication:',last)
     if day < last + timedelta(days=3) or now.hour < 10:
         print('No release due')
+        return
+    if preview and not remaining:
         return
     if not remaining:
         raise ValueError('No unpublished drafts. Refill queue.')
@@ -32,10 +34,19 @@ if __name__=='__main__':
     if '--preview' in sys.argv:
         latest = max(datetime.fromisoformat(f.stem) for f in Path('posts').glob('*.json'))
         now = (latest+timedelta(days=3)).replace(hour=10)
-    path = prepare(now)
-    if path and '--preview' in sys.argv:
+    preview = '--preview' in sys.argv
+    path = prepare(now, preview)
+    if path and preview:
         import subprocess
-        # Build the preview in a disposable checkout only.
+        # Render all pending articles only in the disposable CI checkout.
+        # A normal scheduled release still selects just one record.
+        if os.environ.get('GITHUB_EVENT_NAME') == 'push':
+            while True:
+                now += timedelta(days=3)
+                following = prepare(now, True)
+                if not following:
+                    break
+                path = following
         subprocess.run([sys.executable,'-I','scripts/blog.py','--preview',path.stem],check=True)
     if path and os.environ.get('GITHUB_OUTPUT') and '--preview' not in sys.argv:
         with open(os.environ['GITHUB_OUTPUT'],'a') as out:
