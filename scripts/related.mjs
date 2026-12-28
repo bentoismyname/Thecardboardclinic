@@ -40,7 +40,9 @@ const topics=[
  [/corner|edge|whitening|akali|charizard/,'edge wear check'],
  [/scratch|artwork|foil|cleaning|haze/,'foil wear sell'],
  [/cost|price/,'grade buy value'],
- [/assessment|restoration/,'damage grade sell']
+ [/assessment|restoration/,'damage grade sell'],
+ [/meetups/,'water edge record'],
+ [/^\/blog\//,'tools damage record']
 ];
 export function related(path,html){
  const keys=topics.find(([re])=>re.test(path))?.[1];
